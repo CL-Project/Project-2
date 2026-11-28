@@ -1,0 +1,18 @@
+{
+  "shingle": 8,
+  "training_limit": null,
+  "n_training_shingles": 23040933,
+  "n_passages": 20734,
+  "n_relevant": 734,
+  "passage_overlap_rate": 0.8101668756631619,
+  "n_passages_overlapping": 16798,
+  "relevant_overlap_rate": 0.9059945504087193,
+  "n_relevant_overlapping": 665,
+  "held_out_control": {
+    "source": "distractor shard, disjoint by article id from train (D04)",
+    "n_sampled": 2000,
+    "overlap_rate": 0.2395,
+    "n_overlapping": 479
+  },
+  "explanation": "A passage overlaps when it shares an 8-token shingle with any Hindi training sentence, the same rule as the S28 distractor filter. The relevant rate is the one that bounds score inflation; the passage rate is pool contamination."
+}

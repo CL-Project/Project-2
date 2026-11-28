@@ -339,14 +339,73 @@ def _hf_repo_files(repository: str, path_in_repo: str) -> list[str]:
     return [entry["path"].rsplit("/", 1)[-1] for entry in entries if entry.get("type") == "file"]
 
 
+def download_head(url: str, destination: Path, *, lines: int, timeout: float = 60.0) -> None:
+    """Stream only the first ``lines`` lines of ``url`` into ``destination``.
+
+    The pretrained fastText files are frequency-sorted and nothing downstream
+    loads more than the 200k most frequent vectors (``AGENTS.md`` §10.9), so the
+    unaligned English file (6.6 GB) can be truncated instead of downloaded whole.
+    The header line carries the full vocabulary size and is kept unchanged: the
+    reader trusts the header for the dimension, and truncating after it would
+    make a lie of the first field either way, so the header is rewritten with
+    the number of vectors actually present.
+    """
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    temporary = destination.with_name(destination.name + ".part")
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    LOGGER.info("downloading the first %d lines of %s", lines, url)
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response, temporary.open("wb") as out:
+            header = response.readline().rstrip(b"\n")
+            fields = header.split()
+            if len(fields) != 2:
+                raise RuntimeError(f"{url}: unexpected header {header!r}")
+            kept = 0
+            out.write(header + b"\n")
+            for _ in range(lines - 1):
+                line = response.readline()
+                if not line:
+                    break
+                out.write(line if line.endswith(b"\n") else line + b"\n")
+                kept += 1
+    except (urllib.error.URLError, OSError) as error:
+        temporary.unlink(missing_ok=True)
+        raise RuntimeError(f"could not download {url}: {error}") from error
+
+    # Rewrite the header's vector count to match the truncated file, so a reader
+    # that trusts the header (gensim does) sees a file consistent with itself.
+    body = temporary.read_bytes()
+    newline = body.index(b"\n")
+    temporary.write_bytes(f"{kept} {fields[1].decode()}".encode() + body[newline:])
+    temporary.replace(destination)
+    LOGGER.info("wrote %s (%d vectors)", destination, kept)
+
+
 def download_fasttext(
-    config: dict[str, Any], manifest: dict[str, Any], *, force: bool, with_cc: bool
+    config: dict[str, Any], manifest: dict[str, Any], *, force: bool, with_cc: bool, with_unaligned: bool = False
 ) -> None:
     """Fetch the aligned wiki vectors (``ft_ref``) and optionally the cc vectors."""
     settings = config["fasttext_pretrained"]
     directory = REPO_ROOT / settings["dir"]
     for language, url in settings["ref"].items():
         fetch(url, directory / Path(url).name, "fasttext", manifest, force=force)
+    if with_unaligned:
+        head_lines = int(settings["head_lines"])
+        for language, url in settings["unaligned"].items():
+            target = directory / Path(url).name
+            if target.exists() and not force:
+                LOGGER.info("skip %s (already fetched)", target.name)
+                continue
+            download_head(url, target, lines=head_lines)
+            manifest["files"][relative(target)] = {
+                "url": url,
+                "group": "fasttext",
+                "downloaded_at": utc_now(),
+                "size_bytes": target.stat().st_size,
+                "sha256": sha256_of(target),
+                "license": LICENSES["fasttext"],
+                "note": f"first {head_lines} lines only (frequency-sorted head)",
+            }
     if with_cc:
         for language, url in settings["cc"].items():
             fetch(url, directory / Path(url).name, "fasttext", manifest, force=force)
@@ -467,6 +526,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="also fetch the optional Common Crawl fastText vectors for ft_cc (about 2.3 GB more)",
     )
+    parser.add_argument(
+        "--with-unaligned",
+        action="store_true",
+        help="also fetch the head of the unaligned wiki fastText vectors for X1.5 (200k vectors each)",
+    )
     parser.add_argument("--skip-models", action="store_true", help="do not pre-fetch Hugging Face weights")
     parser.add_argument("--log-level", default="INFO", choices=["DEBUG", "INFO", "WARNING", "ERROR"])
     return parser.parse_args(argv)
@@ -504,7 +568,9 @@ def main(argv: list[str] | None = None) -> int:
         elif group == "stanza":
             download_stanza(manifest)
         elif group == "fasttext":
-            download_fasttext(config, manifest, force=args.force, with_cc=args.with_cc)
+            download_fasttext(
+                config, manifest, force=args.force, with_cc=args.with_cc, with_unaligned=args.with_unaligned
+            )
         else:
             GROUP_HANDLERS[group](config, manifest, force=args.force)
 

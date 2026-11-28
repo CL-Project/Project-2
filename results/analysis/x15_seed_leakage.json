@@ -1,0 +1,23 @@
+{
+  "ft_ref": {
+    "muse_train_top1": 0.3727,
+    "n_train_pairs": 8001,
+    "muse_test_top1": 0.5446,
+    "n_test_pairs": 1963,
+    "train_minus_test": -0.1719
+  },
+  "raw_wiki": {
+    "muse_train_top1": 0.0,
+    "n_train_pairs": 8001,
+    "muse_test_top1": 0.001,
+    "n_test_pairs": 1963,
+    "train_minus_test": -0.001
+  },
+  "ft": {
+    "muse_train_top1": 0.0001,
+    "n_train_pairs": 7894,
+    "muse_test_top1": 0.0005,
+    "n_test_pairs": 1912,
+    "train_minus_test": -0.0004
+  }
+}

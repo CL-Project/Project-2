@@ -46,6 +46,14 @@ fasttext_pretrained:
   ref:
     hi: https://dl.fbaipublicfiles.com/fasttext/vectors-aligned/wiki.hi.align.vec
     en: https://dl.fbaipublicfiles.com/fasttext/vectors-aligned/wiki.en.align.vec
+  # Unaligned wiki vectors for X1.5: same corpus and training as `ref`, but no
+  # released alignment, so our own Procrustes can be fitted on them.  Only the
+  # head of each file is fetched (see `head_lines`), because the vectors are
+  # frequency-sorted and nothing here loads more than 200k of them.
+  unaligned:
+    hi: https://dl.fbaipublicfiles.com/fasttext/vectors-wiki/wiki.hi.vec
+    en: https://dl.fbaipublicfiles.com/fasttext/vectors-wiki/wiki.en.vec
+  head_lines: 200000        # includes the "<count> <dim>" header line
   cc:
     hi: https://dl.fbaipublicfiles.com/fasttext/vectors-crawl/cc.hi.300.vec.gz
     en: https://dl.fbaipublicfiles.com/fasttext/vectors-crawl/cc.en.300.vec.gz

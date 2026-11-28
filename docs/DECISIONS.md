@@ -94,6 +94,42 @@ Opened after the mid-point numbers were seen. D40 still records that the origina
 
 `report/DECISIONS.md` was a stale copy holding only D01–D10; it was removed so that `docs/DECISIONS.md` is the single source of truth (`improvement_checklist.md` X0.3). No other file referenced it.
 
+## D46 (filled): the T3b MIRACL pool is heavily contaminated (2026-11-28)
+
+`src/tasks/miracl.py` samples the pool from the whole MIRACL-hi corpus with no filter against the Wikipedia `train` shard the static systems were trained on. Measured with the same 8-token shingle rule as the S28 distractor filter (`analysis/x17_t3b_overlap.py` → `results/analysis/x17_t3b_overlap.json`):
+
+| subset | overlap with `wiki.hi.sent.txt` |
+|---|---|
+| all 20,734 pool passages | **81.0%** (16,798) |
+| the 734 judged-relevant passages | **90.6%** (665) |
+| **control**: 2,000 held-out `distractor`-shard paragraphs | 24.0% (479) |
+
+The control is what makes this interpretable: 8-token shingles fire on ordinary shared Hindi phrasing, so raw overlap alone proves nothing. Held-out Wikipedia text scores 24%; the MIRACL pool scores 81% and its relevant passages 91%. The contamination is real and the relevant rate is the one that matters, because it bounds how much of a T3b score could come from memorised text.
+
+Handling (per checklist X1.7): T3b `w2v` and `ft` rows get a contamination footnote, and the report's Limitations must state (a) this number for the static systems and (b) that LaBSE, mE5 and MuRIL also saw Wikipedia-derived data, so no T3b system is clean. Nothing is retrained with those articles removed: removal is by article title, the shards are hash-assigned, and every system would lose its training data in a different way, which would break D12's matched-token design for a diagnostic task that is optional in the first place (PLAN Appendix C cut item 1). T3 itself is not affected: its pool comes from the `distractor` shard, which is disjoint from `train` by article id (D04).
+
+## X1.5: the `ft_ref` advantage is not a corpus-size effect (2026-11-28)
+
+The report's Section 6 attributes the `ft_ref` − `ft` gap to corpus size. That was never established: the two differ in data, training setup **and** alignment method (released vectors are RCSLS-aligned, ours Procrustes). The unaligned released wiki vectors have the same data and training as `ft_ref`, so fitting our own Procrustes on them decomposes the gap. All four numbers are on the frozen T1 `hi-en` common set (1,458 queries, 112,703 candidates, CSLS k=10), `analysis/x15_decompose_ft_ref.py` → `results/analysis/x15_ft_ref_decomposition.csv`.
+
+| system | P@1 | 95% CI |
+|---|---|---|
+| `ft` (ours, Procrustes) | 0.3299 | [0.3066, 0.3553] |
+| `wiki` + our Procrustes | 0.4540 | [0.4280, 0.4801] |
+| `ft_ref` (released, RCSLS) | 0.4829 | [0.4588, 0.5076] |
+
+`ft_ref` reproduces its frozen row exactly (0.48285 both times), which is expected because it loads a fixed pretrained file and never touches our trained vectors. `ft` does **not**: the frozen row (2026-11-19) is 0.3361 and the current vectors give 0.3299, the same non-reproducibility recorded above (D09, the 2026-11-20 rebuild). Both figures are on the same frozen query set and pools; the delta between the two `ft` numbers (0.006) is an estimate of the `workers=8` retraining noise, and X1.6 measures that spread properly.
+
+Paired bootstrap (same queries):
+
+- **data and training: +0.1241** [0.0967, 0.1509], i.e. ~81% of the total +0.1529 gap;
+- **alignment method: −0.0288** [−0.0494, −0.0075], i.e. our Procrustes *loses* 0.029 against the released RCSLS alignment;
+- total: +0.1529 [0.1262, 0.1790].
+
+So the gap is dominated by data/training, not by the alignment method, and the alignment method contributes a small but real amount in `ft_ref`'s favour. "Corpus size is the strongest explanation" is therefore *not* yet supported: data and training setup are confounded with each other exactly as before, and the unaligned-vs-aligned comparison adds a measured alignment penalty of 0.029 rather than assuming one. X3.6 (scaling curve) is the experiment that would separate size from the rest; until it runs, the report must say "data and training setup", not "corpus size".
+
+**`ft_ref` was not aligned on the MUSE test pairs (checked).** Before the mapping, raw cosine top-1 on the MUSE **train** dictionary is 0.373 while on the held-out **test** dictionary it is 0.545 — the test pairs score *higher*, the opposite of what leakage would look like (`results/analysis/x15_seed_leakage.json`). The same diagnostic returns 0.000/0.001 for the unaligned vectors and `ft`, as it must for unaligned spaces. So the `hi-en_cvfreq` cell (0.726) is held out with respect to MUSE, and the checklist's worry that the released alignment might have been fitted on it is not supported. What the released alignment *was* fitted on is still not verifiable from this machine (no README is shipped with the vectors), so the report cites the fastText page for RCSLS and says the supervision is unconfirmed.
+
 ## Second-phase plumbing and frozen-row provenance (2026-11-28)
 
 `run_eval.py` gained `--static-root`, `--tag` and `--track`; `train_static.py` gained `--static-root` (X0.4). Acceptance: `--task t1_bli --system w2v --settings hi-en --static-root ~/scratch-x04/static --tag x04b` writes `t1_bli__w2v-x04b__hi-en*.csv`, records `tag=x04b track=tuned static_root=…` in `notes`, leaves `results/results.csv` byte-identical (sha256 checked before/after) and never writes `data/vectors/static/`.
