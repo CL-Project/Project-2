@@ -1,0 +1,1494 @@
+query_id,gold_ids,rank_of_best_gold,top1,top5,rr,n_candidates
+अंगूठी,"[""ring""]",17,False,False,0.058823529411764705,112703
+अंगूर,"[""grape"", ""grapes""]",1,True,True,1.0,112703
+अंटार्कटिक,"[""antarctic"", ""antarctica""]",8,False,False,0.125,112703
+अंडमान,"[""andaman""]",3,False,True,0.3333333333333333,112703
+अंतरण,"[""spacing""]",1109,False,False,0.0009017132551848512,112703
+अंदरूनी,[],112704,False,False,8.872799545712663e-06,112703
+अकादमिक,"[""academic""]",1,True,True,1.0,112703
+अक्षम,"[""destitute"", ""disabled""]",1055,False,False,0.0009478672985781991,112703
+अग्र,"[""front""]",8,False,False,0.125,112703
+अचल,"[""immovable""]",1,True,True,1.0,112703
+अजीत,"[""ajit""]",282,False,False,0.0035460992907801418,112703
+अटल,"[""adamant"", ""irrevocable"", ""obdurate"", ""resolute""]",3098,False,False,0.00032278889606197545,112703
+अठारह,"[""eighteen""]",2,False,True,0.5,112703
+अदृश्य,"[""imperceptible"", ""invisible"", ""latent""]",1,True,True,1.0,112703
+अधीनस्थ,"[""subordinate""]",1,True,True,1.0,112703
+अनगिनत,"[""countless"", ""infinite"", ""myriad""]",2,False,True,0.5,112703
+अनजाने,"[""unknowingly""]",3,False,True,0.3333333333333333,112703
+अनन्य,"[""exclusive""]",1,True,True,1.0,112703
+अनावरण,"[""unveiled""]",1,True,True,1.0,112703
+अनिरुद्ध,"[""anirudh""]",504,False,False,0.001984126984126984,112703
+अनुमोदित,"[""approved"", ""reviewed""]",1,True,True,1.0,112703
+अनुवादक,"[""translator"", ""translators""]",1,True,True,1.0,112703
+अनुवादित,"[""translated""]",1,True,True,1.0,112703
+अनुसूची,"[""schedule""]",1,True,True,1.0,112703
+अनूठा,"[""immersive"", ""quaint"", ""unique""]",1,True,True,1.0,112703
+अनूदित,"[""translated""]",1,True,True,1.0,112703
+अन्याय,"[""injustice""]",1,True,True,1.0,112703
+अपडेट,"[""update"", ""updates""]",1,True,True,1.0,112703
+अपराधियों,"[""criminals"", ""culprits"", ""offenders""]",1,True,True,1.0,112703
+अपोलो,"[""apollo""]",1,True,True,1.0,112703
+अप्रत्याशित,"[""unexpected""]",1,True,True,1.0,112703
+अभय,"[""abhay""]",11853,False,False,8.436682696363789e-05,112703
+अभिगम,"[""access""]",4,False,True,0.25,112703
+अभियान्त्रिकी,"[""engineering""]",5,False,True,0.2,112703
+अभूतपूर्व,"[""phenomenal""]",1556,False,False,0.0006426735218508997,112703
+अमरीश,[],112704,False,False,8.872799545712663e-06,112703
+अमित,"[""amit""]",305,False,False,0.003278688524590164,112703
+अमीनो,"[""amino""]",7,False,False,0.14285714285714285,112703
+अमूर्त,"[""abstract""]",2,False,True,0.5,112703
+अमृता,"[""amrita""]",19,False,False,0.05263157894736842,112703
+अमोनिया,"[""ammonia""]",53,False,False,0.018867924528301886,112703
+अम्बेडकर,"[""ambedkar""]",1,True,True,1.0,112703
+अम्मा,"[""amma""]",312,False,False,0.003205128205128205,112703
+अम्लीय,"[""acidic""]",2,False,True,0.5,112703
+अयोग्य,"[""ineligible"", ""unfit"", ""worthless""]",3,False,True,0.3333333333333333,112703
+अरविंद,"[""aravind"", ""arvind""]",52,False,False,0.019230769230769232,112703
+अरुणा,"[""aruna""]",18,False,False,0.05555555555555555,112703
+अर्ल,"[""earl""]",203,False,False,0.0049261083743842365,112703
+अलवर,"[""alwar""]",1799,False,False,0.0005558643690939411,112703
+अलाउद्दीन,"[""alauddin""]",26,False,False,0.038461538461538464,112703
+अलास्का,"[""alaska""]",1,True,True,1.0,112703
+अल्जीरिया,"[""algeria""]",1,True,True,1.0,112703
+अल्फा,"[""alfa"", ""alpha""]",45,False,False,0.022222222222222223,112703
+अवगत,"[""cognizant""]",4917,False,False,0.0002033760423022168,112703
+अवधारणाओं,"[""concepts""]",1,True,True,1.0,112703
+अश्लील,"[""porn""]",3,False,True,0.3333333333333333,112703
+असफलता,"[""failure""]",1,True,True,1.0,112703
+असीम,"[""asim"", ""endless"", ""infinitely""]",35,False,False,0.02857142857142857,112703
+असुर,"[""asura""]",215,False,False,0.004651162790697674,112703
+असुरक्षित,"[""insecure"", ""unsafe""]",4,False,True,0.25,112703
+अस्थिर,"[""capricious"", ""giddy"", ""unstable""]",1,True,True,1.0,112703
+अस्थिरता,"[""instability""]",1,True,True,1.0,112703
+अस्पतालों,"[""hospitals""]",1,True,True,1.0,112703
+आँखें,"[""eyes""]",1,True,True,1.0,112703
+आंकड़ा,"[""data""]",8,False,False,0.125,112703
+आंग्ल,"[""anglo""]",1,True,True,1.0,112703
+आंत,"[""gut"", ""intestine""]",1,True,True,1.0,112703
+आंत्र,"[""typhoid""]",1424,False,False,0.0007022471910112359,112703
+आइलैंड,"[""island""]",2635,False,False,0.0003795066413662239,112703
+आईपी,"[""ip""]",91,False,False,0.01098901098901099,112703
+आखिरकार,"[""eventually"", ""finally""]",1,True,True,1.0,112703
+आचार्यों,[],112704,False,False,8.872799545712663e-06,112703
+आटा,"[""dough"", ""flour""]",40,False,False,0.025,112703
+आणविक,"[""molecular""]",1,True,True,1.0,112703
+आतंक,"[""terror"", ""terrorism""]",1,True,True,1.0,112703
+आतंकवादियों,"[""militants"", ""terrorists""]",1,True,True,1.0,112703
+आत्मसमर्पण,"[""surrender""]",1,True,True,1.0,112703
+आदर्शों,"[""ideals""]",1,True,True,1.0,112703
+आधुनिकता,"[""modernity""]",1,True,True,1.0,112703
+आपरेशन,"[""operation""]",1,True,True,1.0,112703
+आपात,"[""emergency""]",1,True,True,1.0,112703
+आपातकाल,"[""emergency""]",1,True,True,1.0,112703
+आभासी,"[""virtual""]",3,False,True,0.3333333333333333,112703
+आभूषण,"[""jewellery"", ""jewelry""]",1,True,True,1.0,112703
+आमिर,"[""aamir"", ""amir""]",16,False,False,0.0625,112703
+आमेर,"[""amer""]",79635,False,False,1.2557292647705155e-05,112703
+आयताकार,"[""rectangle"", ""rectangular""]",1,True,True,1.0,112703
+आयुध,"[""ordnance""]",13,False,False,0.07692307692307693,112703
+आयुर्वेदिक,"[""ayurveda"", ""ayurvedic""]",1,True,True,1.0,112703
+आरोपों,"[""accusations""]",1,True,True,1.0,112703
+आर्क,"[""arc""]",15,False,False,0.06666666666666667,112703
+आर्द्रता,"[""humidity""]",1,True,True,1.0,112703
+आवंटित,"[""allotted""]",1,True,True,1.0,112703
+आश्वासन,"[""solace""]",831,False,False,0.0012033694344163659,112703
+आसमान,"[""skies"", ""sky""]",9,False,False,0.1111111111111111,112703
+आसवन,"[""distillation""]",55,False,False,0.01818181818181818,112703
+इंजीनियरों,"[""engineers""]",1,True,True,1.0,112703
+इंटरफ़ेस,"[""interface""]",2,False,True,0.5,112703
+इंटेल,"[""intel""]",91,False,False,0.01098901098901099,112703
+इंडीज,"[""indies""]",2,False,True,0.5,112703
+इंडीज़,"[""indies""]",1,True,True,1.0,112703
+इंतजार,"[""wait""]",1,True,True,1.0,112703
+इंसुलिन,"[""insulin""]",101,False,False,0.009900990099009901,112703
+इज़,"[""iz""]",6266,False,False,0.00015959144589849984,112703
+इज़राइल,"[""israel""]",1,True,True,1.0,112703
+इटावा,"[""etawah""]",4192,False,False,0.00023854961832061068,112703
+इन्टरनेट,"[""internet"", ""interrupt""]",1,True,True,1.0,112703
+इब्न,"[""ibn""]",1,True,True,1.0,112703
+इमाम,"[""imam""]",5,False,True,0.2,112703
+इयान,"[""ian""]",1,True,True,1.0,112703
+इराक़,"[""iraq""]",1,True,True,1.0,112703
+इरादे,"[""intention""]",1,True,True,1.0,112703
+इवान,"[""ivan""]",175,False,False,0.005714285714285714,112703
+इसराइल,"[""israel""]",1,True,True,1.0,112703
+इसरो,"[""isro""]",39,False,False,0.02564102564102564,112703
+इस्लामिक,"[""islamic""]",1,True,True,1.0,112703
+ईंटों,"[""brick""]",5,False,True,0.2,112703
+ईथर,"[""aether""]",567,False,False,0.001763668430335097,112703
+ईमान,"[""faith""]",93,False,False,0.010752688172043012,112703
+ईस्टर,"[""easter""]",1,True,True,1.0,112703
+ईस्टवुड,"[""eastwood""]",1472,False,False,0.0006793478260869565,112703
+उठता,"[""arise""]",388,False,False,0.002577319587628866,112703
+उठाना,"[""raising""]",21,False,False,0.047619047619047616,112703
+उड़,"[""fly""]",1,True,True,1.0,112703
+उत्कीर्ण,"[""engraving""]",163,False,False,0.006134969325153374,112703
+उत्खनन,"[""excavation""]",2,False,True,0.5,112703
+उत्तेजक,"[""provocative"", ""stimulant""]",18,False,False,0.05555555555555555,112703
+उत्तेजना,"[""excitement"", ""furore""]",8,False,False,0.125,112703
+उत्परिवर्तन,"[""mutation""]",1,True,True,1.0,112703
+उत्पादकता,"[""productivity""]",1,True,True,1.0,112703
+उत्पीड़न,"[""assault"", ""harassment""]",1,True,True,1.0,112703
+उत्प्रेरक,"[""catalyst""]",1,True,True,1.0,112703
+उदा,"[""ex""]",23186,False,False,4.312947468299836e-05,112703
+उद्धार,"[""deliver"", ""rescue""]",3749,False,False,0.00026673779674579886,112703
+उद्योगपति,"[""industrialist""]",2,False,True,0.5,112703
+उन्नयन,"[""elevation"", ""exaltation"", ""upgrade""]",14,False,False,0.07142857142857142,112703
+उपनिवेशवाद,"[""colonialism"", ""colony""]",1,True,True,1.0,112703
+उपनिवेशों,"[""colony""]",18,False,False,0.05555555555555555,112703
+उपनिषद्,"[""upanishads""]",53,False,False,0.018867924528301886,112703
+उपसर्ग,"[""prefix""]",5,False,True,0.2,112703
+उभरते,"[""emerging""]",1,True,True,1.0,112703
+उभरा,"[""bulging"", ""emerged""]",1,True,True,1.0,112703
+उमर,"[""omar"", ""umar""]",110,False,False,0.00909090909090909,112703
+उर्फ़,[],112704,False,False,8.872799545712663e-06,112703
+उर्वर,"[""exuberant""]",15055,False,False,6.642311524410495e-05,112703
+उर्वरक,"[""fertilizer""]",1,True,True,1.0,112703
+उल्टा,"[""inverted"", ""reverse""]",363,False,False,0.0027548209366391185,112703
+उल्टी,"[""vomit"", ""vomiting""]",2,False,True,0.5,112703
+उषा,"[""usha""]",8162,False,False,0.00012251899044351874,112703
+उस्ताद,"[""ustad""]",80,False,False,0.0125,112703
+ऋणात्मक,"[""negative""]",100,False,False,0.01,112703
+ऋषिकेश,"[""rishikesh""]",235,False,False,0.00425531914893617,112703
+एंजाइम,"[""enzyme""]",3,False,True,0.3333333333333333,112703
+एंटीबॉडी,"[""antibody""]",2,False,True,0.5,112703
+एंडरसन,"[""anderson""]",398,False,False,0.002512562814070352,112703
+एंडी,"[""andy""]",76,False,False,0.013157894736842105,112703
+एंड्रयू,"[""andrew""]",1,True,True,1.0,112703
+एकजुट,"[""unite""]",1,True,True,1.0,112703
+एकदिवसीय,"[""odi""]",3,False,True,0.3333333333333333,112703
+एकाधिकार,"[""monopoly""]",1,True,True,1.0,112703
+एक्यूपंक्चर,"[""acupuncture""]",38,False,False,0.02631578947368421,112703
+एक्सेस,"[""access""]",281,False,False,0.0035587188612099642,112703
+एडम,"[""adam""]",119,False,False,0.008403361344537815,112703
+एडम्स,"[""adams""]",2061,False,False,0.00048520135856380397,112703
+एथलीट,"[""athlete"", ""athletes""]",4,False,True,0.25,112703
+एथलेटिक्स,"[""athletics""]",1,True,True,1.0,112703
+एथिलीन,"[""ethylene""]",263,False,False,0.0038022813688212928,112703
+एथेंस,"[""athens""]",1,True,True,1.0,112703
+एनालॉग,"[""analog""]",2,False,True,0.5,112703
+एनिमेशन,"[""animation"", ""animations""]",1,True,True,1.0,112703
+एनी,"[""annie""]",505,False,False,0.0019801980198019802,112703
+एनीमेशन,"[""animation"", ""animations"", ""optimization""]",1,True,True,1.0,112703
+एफबीआई,"[""fbi""]",1,True,True,1.0,112703
+एमआईटी,"[""mit""]",39,False,False,0.02564102564102564,112703
+एमटीवी,"[""mtv""]",1,True,True,1.0,112703
+एमी,"[""amy"", ""emmy""]",1,True,True,1.0,112703
+एयरबस,"[""airbus""]",1,True,True,1.0,112703
+एयरवेज,"[""airways""]",7,False,False,0.14285714285714285,112703
+एलिजाबेथ,"[""elizabeth""]",1,True,True,1.0,112703
+एलेक्स,"[""alex""]",9,False,False,0.1111111111111111,112703
+एलेन,"[""ellen""]",414,False,False,0.0024154589371980675,112703
+एव,"[""av"", ""ave"", ""ew""]",7952,False,False,0.00012575452716297788,112703
+एवरेस्ट,"[""everest""]",2,False,True,0.5,112703
+एवेन्यू,"[""avenue""]",1,True,True,1.0,112703
+एसी,"[""ac""]",1,True,True,1.0,112703
+एस्टन,"[""aston""]",3,False,True,0.3333333333333333,112703
+एस्टेट,"[""estate""]",1,True,True,1.0,112703
+ऐन,"[""ain"", ""ann""]",5232,False,False,0.00019113149847094801,112703
+ऑक्सीकरण,"[""oxidation""]",1,True,True,1.0,112703
+ऑटोमोबाइल,"[""automobile"", ""automobiles""]",1,True,True,1.0,112703
+ऑपरेटर,"[""operator"", ""operators""]",1,True,True,1.0,112703
+ऑप्टिकल,"[""optical""]",1,True,True,1.0,112703
+ऑब्जेक्ट,"[""object"", ""objects""]",611,False,False,0.0016366612111292963,112703
+ऑयल,"[""oil""]",1,True,True,1.0,112703
+ऑर,"[""orr""]",10804,False,False,9.255831173639393e-05,112703
+ओपेरा,"[""opera""]",1,True,True,1.0,112703
+ओबेरॉय,"[""oberoi""]",2999,False,False,0.00033344448149383126,112703
+ओमान,"[""oman""]",2,False,True,0.5,112703
+ओवेन,"[""owen""]",3572,False,False,0.0002799552071668533,112703
+औचित्य,"[""justification""]",84,False,False,0.011904761904761904,112703
+कंकाल,"[""skeleton""]",2,False,True,0.5,112703
+कंपन,"[""vibrate"", ""vibration"", ""vibrations""]",11,False,False,0.09090909090909091,112703
+कंपनियाँ,"[""companies""]",2,False,True,0.5,112703
+कक्षाओं,"[""classrooms""]",3,False,True,0.3333333333333333,112703
+कच्चा,"[""raw""]",71,False,False,0.014084507042253521,112703
+कच्छ,"[""kutch""]",79,False,False,0.012658227848101266,112703
+कट्टर,"[""dogmatic"", ""rabid"", ""staunch""]",1,True,True,1.0,112703
+कठपुतली,"[""puppet""]",2,False,True,0.5,112703
+कठिनाइयों,"[""difficulties""]",1,True,True,1.0,112703
+कठोरता,"[""hardness"", ""stiffness""]",2,False,True,0.5,112703
+कड़ा,"[""hard"", ""tight""]",21,False,False,0.047619047619047616,112703
+कथाएं,"[""tales""]",1,True,True,1.0,112703
+कथाकार,"[""storyteller""]",38,False,False,0.02631578947368421,112703
+कनाडाई,"[""canadian""]",1,True,True,1.0,112703
+कपिल,"[""kapil"", ""kapila""]",1620,False,False,0.0006172839506172839,112703
+कबीले,"[""tribe""]",1,True,True,1.0,112703
+कभार,"[""sparingly""]",130,False,False,0.007692307692307693,112703
+कमजोरी,"[""weakness""]",1,True,True,1.0,112703
+कमर,"[""qamar"", ""waist""]",4,False,True,0.25,112703
+कमला,"[""kamala"", ""kamla""]",645,False,False,0.0015503875968992248,112703
+कमांड,"[""command"", ""commands""]",1,True,True,1.0,112703
+कमाल,"[""awesome""]",26701,False,False,3.745178083217857e-05,112703
+कमिश्नर,"[""commissioner""]",4,False,True,0.25,112703
+कमेटी,"[""committee""]",2,False,True,0.5,112703
+कम्प्यूटिंग,"[""computing""]",1,True,True,1.0,112703
+करों,"[""taxes""]",1,True,True,1.0,112703
+करोड़ों,"[""myriad""]",1563,False,False,0.0006397952655150352,112703
+कर्ज,"[""debt""]",2,False,True,0.5,112703
+कर्मियों,"[""personnel""]",21,False,False,0.047619047619047616,112703
+कलन,"[""calculus""]",1,True,True,1.0,112703
+कलश,"[""kalash"", ""pinnacle"", ""pot""]",677,False,False,0.0014771048744460858,112703
+कल्कि,"[""kalki""]",3563,False,False,0.000280662363177098,112703
+कवक,"[""fungus""]",18,False,False,0.05555555555555555,112703
+कस्टम,"[""custom"", ""customs""]",14,False,False,0.07142857142857142,112703
+कहें,"[""say""]",1,True,True,1.0,112703
+क़ुरान,"[""quran""]",1,True,True,1.0,112703
+काँच,"[""glass""]",1,True,True,1.0,112703
+कांड,"[""scandal""]",352,False,False,0.002840909090909091,112703
+काई,"[""kai""]",186,False,False,0.005376344086021506,112703
+कागज़,"[""paper""]",1,True,True,1.0,112703
+कादर,"[""kader""]",3496,False,False,0.0002860411899313501,112703
+कामयाबी,"[""success""]",1,True,True,1.0,112703
+कारखाना,"[""factory""]",2,False,True,0.5,112703
+कारखानों,"[""factories""]",1,True,True,1.0,112703
+कारगर,[],112704,False,False,8.872799545712663e-06,112703
+कारें,"[""cars""]",1,True,True,1.0,112703
+कार्गो,"[""cargo""]",1,True,True,1.0,112703
+कार्टर,"[""carter""]",22,False,False,0.045454545454545456,112703
+कार्बोनेट,"[""carbonate""]",4,False,True,0.25,112703
+कार्यक्षमता,"[""functionality""]",89,False,False,0.011235955056179775,112703
+कार्यक्षेत्र,"[""scope"", ""workplace""]",3668,False,False,0.0002726281352235551,112703
+कार्यभार,"[""assignment"", ""assignments""]",8,False,False,0.125,112703
+कालक्रम,"[""chronology""]",2,False,True,0.5,112703
+किंगफिशर,"[""kingfisher""]",619,False,False,0.0016155088852988692,112703
+किट,"[""kit""]",5,False,True,0.2,112703
+किम,"[""kim""]",1,True,True,1.0,112703
+किरणें,"[""rays""]",14,False,False,0.07142857142857142,112703
+किरन,"[""kiran""]",117,False,False,0.008547008547008548,112703
+किराए,"[""fares"", ""rent""]",4,False,True,0.25,112703
+किशोरावस्था,"[""adolescence"", ""teenager""]",3,False,True,0.3333333333333333,112703
+किस्में,"[""strands"", ""varieties"", ""variety""]",1,True,True,1.0,112703
+कीड़े,"[""worms""]",232,False,False,0.004310344827586207,112703
+कुंवर,"[""kunwar""]",27,False,False,0.037037037037037035,112703
+कुक,"[""cook""]",79,False,False,0.012658227848101266,112703
+कुत्ता,"[""dog""]",1,True,True,1.0,112703
+कुरान,"[""koran"", ""quran""]",1,True,True,1.0,112703
+कुरु,"[""kuru""]",953,False,False,0.001049317943336831,112703
+कुर्सी,"[""chair""]",4420,False,False,0.00022624434389140272,112703
+कुलपति,"[""vc""]",91932,False,False,1.0877605186442153e-05,112703
+कुवैत,"[""kuwait""]",3,False,True,0.3333333333333333,112703
+कुश,"[""kush""]",17,False,False,0.058823529411764705,112703
+कृषक,"[""farmers""]",3,False,True,0.3333333333333333,112703
+केक,"[""cake""]",1,True,True,1.0,112703
+केदारनाथ,"[""kedarnath""]",1029,False,False,0.0009718172983479105,112703
+केन्या,"[""kenya""]",168,False,False,0.005952380952380952,112703
+केप,"[""cape""]",3,False,True,0.3333333333333333,112703
+केली,"[""kaylee"", ""kelly""]",17,False,False,0.058823529411764705,112703
+कैदियों,"[""prisoners""]",1,True,True,1.0,112703
+कैनेडी,"[""kennedy""]",1,True,True,1.0,112703
+कैपिटल,"[""capitals"", ""capitol""]",88,False,False,0.011363636363636364,112703
+कैप्टन,"[""capt"", ""captain""]",3,False,True,0.3333333333333333,112703
+कैफीन,"[""caffeine""]",3,False,True,0.3333333333333333,112703
+कैमरून,"[""cameroon""]",20,False,False,0.05,112703
+कैमरे,"[""cameras""]",2,False,True,0.5,112703
+कैम्प,"[""camp"", ""camps""]",2,False,True,0.5,112703
+कैरी,"[""carey"", ""carrie""]",642,False,False,0.001557632398753894,112703
+कैलगरी,"[""calgary""]",6,False,False,0.16666666666666666,112703
+कैलिफ़ोर्निया,"[""california""]",1,True,True,1.0,112703
+कैल्सियम,"[""calcium""]",31,False,False,0.03225806451612903,112703
+कैसा,"[""how""]",52,False,False,0.019230769230769232,112703
+कॉपी,"[""copied"", ""copies"", ""copy""]",28,False,False,0.03571428571428571,112703
+कॉफ़ी,"[""coffee"", ""cutoff""]",1,True,True,1.0,112703
+कॉमन्स,"[""commons""]",1,True,True,1.0,112703
+कॉमर्स,"[""commerce""]",10,False,False,0.1,112703
+कॉमिक,"[""comic""]",1,True,True,1.0,112703
+कॉलेजों,"[""colleges""]",1,True,True,1.0,112703
+कोकेन,"[""cocaine""]",2,False,True,0.5,112703
+कोच्चि,"[""kochi""]",205,False,False,0.004878048780487805,112703
+कोणीय,"[""angular""]",5,False,True,0.2,112703
+कोबेन,"[""cobain""]",2616,False,False,0.00038226299694189603,112703
+कोलम्बिया,"[""colombia""]",4,False,True,0.25,112703
+कोलेस्ट्रॉल,"[""cholesterol""]",4,False,True,0.25,112703
+कौर,"[""kaur""]",243,False,False,0.00411522633744856,112703
+क्योकि,"[""because""]",1,True,True,1.0,112703
+क्रांतिकारियों,"[""revolutionaries""]",1,True,True,1.0,112703
+क्रियाएँ,"[""actions"", ""activities"", ""activity"", ""verbs""]",39,False,False,0.02564102564102564,112703
+क्रियान्वयन,"[""implementation""]",1,True,True,1.0,112703
+क्रियाशील,"[""active"", ""adjective""]",20,False,False,0.05,112703
+क्रिश्चियन,"[""christian""]",84,False,False,0.011904761904761904,112703
+क्रिस्टोफर,"[""christopher""]",15,False,False,0.06666666666666667,112703
+क्रीम,"[""cream""]",70,False,False,0.014285714285714285,112703
+क्रूर,"[""brutal"", ""cruel""]",5,False,True,0.2,112703
+क्रोधित,"[""aggravated"", ""angry"", ""furious""]",3,False,True,0.3333333333333333,112703
+क्लबों,"[""club""]",2,False,True,0.5,112703
+क्लाइंट,"[""client"", ""clients""]",3,False,True,0.3333333333333333,112703
+क्लान,"[""klan""]",69,False,False,0.014492753623188406,112703
+क्लैप्टन,"[""clapton""]",13,False,False,0.07692307692307693,112703
+क्लोरीन,"[""chlorine""]",14,False,False,0.07142857142857142,112703
+क्वार्टर,"[""quarter""]",6,False,False,0.16666666666666666,112703
+क्षतिपूर्ति,"[""compensation"", ""damages"", ""retrieval""]",4,False,True,0.25,112703
+क्षार,[],112704,False,False,8.872799545712663e-06,112703
+क्षारीय,"[""align"", ""alkali"", ""alkaline""]",1,True,True,1.0,112703
+क्षितिज,"[""horizon""]",356,False,False,0.0028089887640449437,112703
+क्षुद्रग्रह,"[""asteroid"", ""asteroids""]",7,False,False,0.14285714285714285,112703
+खतरों,"[""dangers""]",1,True,True,1.0,112703
+खरीदारी,"[""purchase"", ""shopping""]",6,False,False,0.16666666666666666,112703
+खलनायक,"[""villain"", ""villains""]",1,True,True,1.0,112703
+खां,"[""khan""]",14,False,False,0.07142857142857142,112703
+खाई,"[""ditch""]",1,True,True,1.0,112703
+खानों,"[""mines""]",7,False,False,0.14285714285714285,112703
+खिड़की,"[""window""]",1,True,True,1.0,112703
+खुर्द,"[""khurd""]",751,False,False,0.0013315579227696406,112703
+खोजा,"[""discovered"", ""searched""]",2,False,True,0.5,112703
+खोजी,"[""exploration""]",286,False,False,0.0034965034965034965,112703
+खोटे,[],112704,False,False,8.872799545712663e-06,112703
+खोपड़ी,"[""skull""]",2,False,True,0.5,112703
+गंगाधर,"[""gangadhar""]",258,False,False,0.003875968992248062,112703
+गंतव्य,"[""destination"", ""destinations""]",1,True,True,1.0,112703
+गंधक,"[""sulfur"", ""sulphur""]",3,False,True,0.3333333333333333,112703
+गज,"[""yards"", ""yardstick""]",416,False,False,0.002403846153846154,112703
+गढ़ी,[],112704,False,False,8.872799545712663e-06,112703
+गतिविधियाँ,"[""activities""]",1,True,True,1.0,112703
+गन,"[""gun""]",86,False,False,0.011627906976744186,112703
+गन्ना,"[""sugarcane""]",4,False,True,0.25,112703
+गरिमा,"[""dignity""]",2,False,True,0.5,112703
+गर्भगृह,"[""cella"", ""sanctum""]",39,False,False,0.02564102564102564,112703
+गर्भपात,"[""abortion""]",5,False,True,0.2,112703
+गर्भाधान,"[""insemination""]",213,False,False,0.004694835680751174,112703
+गर्व,"[""proud""]",1,True,True,1.0,112703
+गली,"[""street""]",276,False,False,0.0036231884057971015,112703
+गल्फ,"[""gulf""]",411,False,False,0.0024330900243309003,112703
+गवाह,"[""witness"", ""witnesses""]",1,True,True,1.0,112703
+गवाही,"[""testify"", ""testimony""]",1,True,True,1.0,112703
+ग़ज़ल,"[""ghazal""]",15,False,False,0.06666666666666667,112703
+ग़लत,"[""erroneous"", ""wrong""]",1,True,True,1.0,112703
+गा,"[""ga"", ""sing""]",703,False,False,0.001422475106685633,112703
+गांधीजी,"[""gandhiji""]",1,True,True,1.0,112703
+गार्ड,"[""guard"", ""guards""]",1,True,True,1.0,112703
+गिना,"[""counted""]",14,False,False,0.07142857142857142,112703
+गिने,"[""counted"", ""numbered""]",16,False,False,0.0625,112703
+गिरफ्तारी,"[""arrest""]",1,True,True,1.0,112703
+गिरोह,"[""gang""]",1,True,True,1.0,112703
+गिल,"[""gill""]",124,False,False,0.008064516129032258,112703
+गुंजन,"[""gunjan""]",501,False,False,0.001996007984031936,112703
+गुजर,"[""passing""]",5,False,True,0.2,112703
+गुजरता,"[""passes""]",9,False,False,0.1111111111111111,112703
+गुड़,"[""molasses""]",3727,False,False,0.00026831231553528306,112703
+गुणांक,"[""coefficient""]",2,False,True,0.5,112703
+गुदा,"[""anal"", ""anus""]",127,False,False,0.007874015748031496,112703
+गुम्बद,"[""dome"", ""domes""]",6,False,False,0.16666666666666666,112703
+गुरुकुल,"[""gurukul"", ""seminary""]",5,False,True,0.2,112703
+गुरुवार,"[""thursday"", ""thursdays""]",1,True,True,1.0,112703
+गेंदबाज,"[""bowler""]",1,True,True,1.0,112703
+गेंदों,"[""balls""]",2,False,True,0.5,112703
+गेज,"[""gauge""]",1,True,True,1.0,112703
+गेट्स,"[""gates""]",3530,False,False,0.00028328611898016995,112703
+गेहूं,"[""wheat""]",1,True,True,1.0,112703
+गैरी,"[""garry"", ""gary""]",37,False,False,0.02702702702702703,112703
+गैसें,"[""gases""]",1,True,True,1.0,112703
+गोदावरी,"[""godavari""]",296,False,False,0.0033783783783783786,112703
+गोपीनाथ,"[""gopinath""]",50,False,False,0.02,112703
+गोबर,"[""dung""]",8357,False,False,0.00011966016513102789,112703
+गोमती,[],112704,False,False,8.872799545712663e-06,112703
+गोरखा,"[""gurkha""]",44,False,False,0.022727272727272728,112703
+गोला,"[""sphere""]",23118,False,False,4.325633705337832e-05,112703
+गोलार्ध,"[""hemisphere""]",1,True,True,1.0,112703
+गोलियों,"[""gunshots""]",9,False,False,0.1111111111111111,112703
+गोलीबारी,"[""shooting"", ""shootout""]",7,False,False,0.14285714285714285,112703
+ग्राफ,"[""graph""]",4,False,True,0.25,112703
+ग्रीनहाउस,"[""greenhouse""]",1,True,True,1.0,112703
+ग्रीवा,"[""cervix""]",510,False,False,0.00196078431372549,112703
+ग्रीष्म,"[""summer"", ""summers""]",1,True,True,1.0,112703
+ग्रोवर,"[""grover""]",318,False,False,0.0031446540880503146,112703
+ग्लास,"[""glass""]",2,False,True,0.5,112703
+ग्लूकोज,"[""glucose""]",1,True,True,1.0,112703
+घटा,"[""decrease""]",5,False,True,0.2,112703
+घराने,"[""genres""]",4760,False,False,0.0002100840336134454,112703
+घर्षण,"[""friction""]",5,False,True,0.2,112703
+घाटियों,"[""valleys""]",1,True,True,1.0,112703
+घात,"[""ambush""]",10,False,False,0.1,112703
+घुटने,"[""knee""]",2,False,True,0.5,112703
+घूमती,"[""revolves"", ""revolving""]",1,True,True,1.0,112703
+घृणा,"[""disdain"", ""hate"", ""hatred""]",1,True,True,1.0,112703
+घेर,"[""surround""]",129,False,False,0.007751937984496124,112703
+घेरा,"[""circle"", ""perimeter"", ""siege""]",38,False,False,0.02631578947368421,112703
+घोटाले,"[""scandal""]",1,True,True,1.0,112703
+चढ़,"[""rust""]",31283,False,False,3.1966243646709076e-05,112703
+चढ़ाव,"[""lows""]",13,False,False,0.07692307692307693,112703
+चतुर्भुज,"[""quadrilateral"", ""rectangle""]",16,False,False,0.0625,112703
+चन्द,"[""callers"", ""chand""]",72,False,False,0.013888888888888888,112703
+चमकदार,"[""dazzling"", ""luminous"", ""shiny""]",49,False,False,0.02040816326530612,112703
+चमत्कार,"[""miracle"", ""miracles"", ""wonders""]",54,False,False,0.018518518518518517,112703
+चलना,"[""walk"", ""walking""]",1,True,True,1.0,112703
+चलाता,"[""executes""]",1651,False,False,0.0006056935190793458,112703
+चलाना,"[""exec"", ""execution""]",3136,False,False,0.00031887755102040814,112703
+चश्मे,"[""eyeglasses"", ""glasses"", ""goggles""]",2,False,True,0.5,112703
+चांद,"[""moon""]",1,True,True,1.0,112703
+चाणक्य,[],112704,False,False,8.872799545712663e-06,112703
+चादर,"[""shawl"", ""sheet""]",9,False,False,0.1111111111111111,112703
+चार्टर,"[""charter""]",1,True,True,1.0,112703
+चालुक्य,"[""chalukya"", ""chalukyas""]",1,True,True,1.0,112703
+चिंतित,"[""anxious"", ""apprehensive"", ""concerned"", ""worried""]",1,True,True,1.0,112703
+चिकन,"[""chicken""]",35,False,False,0.02857142857142857,112703
+चिकनी,"[""greasy"", ""smooth""]",239,False,False,0.0041841004184100415,112703
+चिट्ठा,"[""blog""]",8,False,False,0.125,112703
+चित्रकूट,[],112704,False,False,8.872799545712663e-06,112703
+चिन,"[""chin""]",58,False,False,0.017241379310344827,112703
+चिप,"[""chip""]",1,True,True,1.0,112703
+चिप्स,"[""chips""]",1,True,True,1.0,112703
+चीता,"[""cheetah"", ""leopard""]",2,False,True,0.5,112703
+चूहे,"[""mice"", ""rats""]",82,False,False,0.012195121951219513,112703
+चेतन,"[""chetan""]",3864,False,False,0.0002587991718426501,112703
+चेन,"[""chain"", ""chen""]",6,False,False,0.16666666666666666,112703
+चैत्र,"[""chaitra""]",276,False,False,0.0036231884057971015,112703
+चैन,"[""chain"", ""chan""]",169,False,False,0.005917159763313609,112703
+चैम्पियन,"[""champ"", ""champion""]",2,False,True,0.5,112703
+चोर,"[""chor"", ""thief"", ""thieves""]",5,False,True,0.2,112703
+चौकी,"[""checkpoint"", ""outpost""]",19,False,False,0.05263157894736842,112703
+छत्रपति,"[""chhatrapati""]",26,False,False,0.038461538461538464,112703
+छद्म,"[""pseudo""]",1941,False,False,0.0005151983513652757,112703
+छाल,"[""bark""]",6,False,False,0.16666666666666666,112703
+छावनी,"[""cantonment""]",47,False,False,0.02127659574468085,112703
+छीन,"[""snatched""]",341,False,False,0.002932551319648094,112703
+छुटकारा,"[""rescues""]",61,False,False,0.01639344262295082,112703
+छोड़ना,"[""eschew""]",21790,False,False,4.5892611289582376e-05,112703
+जग,"[""jag"", ""world""]",214,False,False,0.004672897196261682,112703
+जज,"[""judge""]",1,True,True,1.0,112703
+जटिलताओं,"[""complications""]",1,True,True,1.0,112703
+जड़ें,"[""roots""]",1,True,True,1.0,112703
+जनजातियों,"[""tribes""]",1,True,True,1.0,112703
+जन्मजात,"[""congenital""]",1,True,True,1.0,112703
+जन्मदिन,"[""birthday"", ""birthdays""]",1,True,True,1.0,112703
+जन्मस्थान,"[""birthplace""]",1,True,True,1.0,112703
+जमशेदपुर,"[""jamshedpur""]",7,False,False,0.14285714285714285,112703
+जमैका,"[""jamaica""]",3,False,True,0.3333333333333333,112703
+जरुरी,"[""necessary""]",1,True,True,1.0,112703
+जलन,"[""inflammatory"", ""irritation"", ""jealous""]",6,False,False,0.16666666666666666,112703
+जलाशय,"[""basin""]",117,False,False,0.008547008547008548,112703
+जवान,"[""jawan"", ""young""]",55,False,False,0.01818181818181818,112703
+जश्न,"[""celebration"", ""celebrations"", ""jamboree""]",2,False,True,0.5,112703
+जस्ता,"[""zinc""]",16,False,False,0.0625,112703
+जहांगीर,"[""jahangir""]",22,False,False,0.045454545454545456,112703
+ज़रूर,"[""sure""]",46,False,False,0.021739130434782608,112703
+जादुई,"[""magical""]",1,True,True,1.0,112703
+जादूगर,"[""magician"", ""magicians"", ""wizard""]",1,True,True,1.0,112703
+जानबूझकर,"[""intentional""]",33,False,False,0.030303030303030304,112703
+जामा,"[""jama""]",3518,False,False,0.0002842524161455372,112703
+जार्ज,"[""george""]",294,False,False,0.003401360544217687,112703
+जावेद,"[""javed"", ""jawed""]",38,False,False,0.02631578947368421,112703
+जासूस,"[""detective"", ""detectives"", ""spy""]",1,True,True,1.0,112703
+जासूसी,"[""spying""]",26,False,False,0.038461538461538464,112703
+जिज्ञासा,"[""curiosity""]",7,False,False,0.14285714285714285,112703
+जिन्ना,"[""jinnah""]",1,True,True,1.0,112703
+जीती,"[""won""]",1,True,True,1.0,112703
+जीप,"[""jeep""]",10,False,False,0.1,112703
+जीभ,"[""tongue""]",1,True,True,1.0,112703
+जीवंत,"[""lively"", ""vibrant""]",2,False,True,0.5,112703
+जुडी,"[""judy""]",8674,False,False,0.00011528706479133042,112703
+जुर्माना,"[""fine"", ""fines""]",1,True,True,1.0,112703
+जेरिको,"[""jericho""]",1,True,True,1.0,112703
+जेरी,"[""jere"", ""jerry""]",65,False,False,0.015384615384615385,112703
+जैकी,"[""jackie"", ""jacky""]",12,False,False,0.08333333333333333,112703
+जैक्सन,"[""jackson""]",700,False,False,0.0014285714285714286,112703
+जॉर्डन,"[""jordan""]",1,True,True,1.0,112703
+जोएल,"[""joel""]",576,False,False,0.001736111111111111,112703
+जोड़ना,"[""adding""]",33,False,False,0.030303030303030304,112703
+जोन,"[""joan""]",28940,False,False,3.4554250172771254e-05,112703
+जोनाथन,"[""jonathan""]",130,False,False,0.007692307692307693,112703
+जोली,"[""jolie""]",33,False,False,0.030303030303030304,112703
+जोश,"[""furore"", ""josh"", ""zeal""]",633,False,False,0.001579778830963665,112703
+जौ,"[""barley""]",19,False,False,0.05263157894736842,112703
+जौनपुर,[],112704,False,False,8.872799545712663e-06,112703
+ज्यामितीय,"[""geometric""]",2,False,True,0.5,112703
+ज्वार,"[""sorghum""]",425,False,False,0.002352941176470588,112703
+ज्वाला,"[""flame""]",3,False,True,0.3333333333333333,112703
+झंडा,"[""flag""]",1,True,True,1.0,112703
+झटके,"[""shocks""]",4,False,True,0.25,112703
+झरना,"[""falls"", ""waterfall"", ""waterfalls""]",1,True,True,1.0,112703
+टंडन,"[""tandon""]",2498,False,False,0.00040032025620496394,112703
+टमाटर,"[""tomato"", ""tomatoes""]",15,False,False,0.06666666666666667,112703
+टाइपिंग,"[""typing""]",30,False,False,0.03333333333333333,112703
+टाई,"[""tie""]",1,True,True,1.0,112703
+टायर,"[""tire"", ""tires"", ""tyre"", ""tyres""]",2,False,True,0.5,112703
+टायसन,"[""tyson""]",75,False,False,0.013333333333333334,112703
+टिम,"[""tim""]",35,False,False,0.02857142857142857,112703
+टिहरी,[],112704,False,False,8.872799545712663e-06,112703
+टीकाकरण,"[""vaccination""]",1,True,True,1.0,112703
+टीके,"[""vaccines""]",1,True,True,1.0,112703
+टीबी,"[""tb""]",24,False,False,0.041666666666666664,112703
+टीले,"[""dunes""]",129,False,False,0.007751937984496124,112703
+टुकड़ा,"[""blurs"", ""fragment"", ""piece"", ""slice""]",1,True,True,1.0,112703
+टूल,"[""tools""]",60,False,False,0.016666666666666666,112703
+टेरी,"[""terry""]",1580,False,False,0.0006329113924050633,112703
+टेल,"[""tail"", ""tale""]",17087,False,False,5.8524024111897934e-05,112703
+टैक्सी,"[""cab"", ""taxi"", ""taxis""]",1,True,True,1.0,112703
+टैगोर,"[""tagore""]",3,False,True,0.3333333333333333,112703
+ट्रम्प,"[""trump""]",1,True,True,1.0,112703
+ट्रेडमार्क,"[""trademark""]",1,True,True,1.0,112703
+ट्विटर,"[""twitter""]",1,True,True,1.0,112703
+ठंड,"[""cold""]",8,False,False,0.125,112703
+डकोटा,"[""dakota""]",1,True,True,1.0,112703
+डगलस,"[""douglas""]",8,False,False,0.125,112703
+डबिंग,"[""dubbing""]",4,False,True,0.25,112703
+डाइऑक्साइड,"[""dioxide""]",1,True,True,1.0,112703
+डायरी,"[""diary""]",1,True,True,1.0,112703
+डायोड,"[""diode""]",15,False,False,0.06666666666666667,112703
+डार्विन,"[""darwin""]",1,True,True,1.0,112703
+डालना,"[""pour""]",5395,False,False,0.00018535681186283596,112703
+डालर,"[""dollar""]",7,False,False,0.14285714285714285,112703
+डिएगो,"[""diego""]",5,False,True,0.2,112703
+डिजाइनर,"[""designer""]",1,True,True,1.0,112703
+डिप्लोमा,"[""diploma""]",1,True,True,1.0,112703
+डिवाइस,"[""device"", ""devices""]",1,True,True,1.0,112703
+डीजल,"[""diesel""]",1,True,True,1.0,112703
+डीडी,"[""dd""]",6587,False,False,0.0001518141794443601,112703
+डू,"[""doo""]",7657,False,False,0.0001305994514823038,112703
+डूब,"[""drowning"", ""sinking""]",9,False,False,0.1111111111111111,112703
+डेक,"[""deck""]",1,True,True,1.0,112703
+डेनियल,"[""daniel"", ""danilo""]",744,False,False,0.0013440860215053765,112703
+डेनिस,"[""denis"", ""denise"", ""dennis""]",47,False,False,0.02127659574468085,112703
+डेविस,"[""davis""]",93,False,False,0.010752688172043012,112703
+डेस्कटॉप,"[""desktop""]",1,True,True,1.0,112703
+डैनियल,"[""daniel""]",67,False,False,0.014925373134328358,112703
+डैनी,"[""danny""]",7,False,False,0.14285714285714285,112703
+डॉग,"[""dog""]",205,False,False,0.004878048780487805,112703
+डोनाल्ड,"[""donald""]",1,True,True,1.0,112703
+ड्रग,"[""drug""]",1,True,True,1.0,112703
+ड्रीम,"[""dream""]",1857,False,False,0.0005385029617662897,112703
+ढांचा,"[""frame"", ""frames"", ""structure""]",1,True,True,1.0,112703
+ढेर,"[""piles""]",163,False,False,0.006134969325153374,112703
+तदनुसार,"[""accordingly""]",171,False,False,0.005847953216374269,112703
+तना,"[""stem"", ""stems""]",16,False,False,0.0625,112703
+तांत्रिक,"[""tantric""]",2,False,True,0.5,112703
+तांबे,"[""copper""]",1,True,True,1.0,112703
+ताजिकिस्तान,"[""tajikistan""]",1,True,True,1.0,112703
+ताड़,"[""palm""]",131,False,False,0.007633587786259542,112703
+तात्कालिक,"[""immediate"", ""urgent""]",3,False,True,0.3333333333333333,112703
+तालिबान,"[""taliban""]",1,True,True,1.0,112703
+तिरुपति,"[""tirupati""]",117,False,False,0.008547008547008548,112703
+तिल,"[""sesame""]",420,False,False,0.002380952380952381,112703
+तीर,"[""arrow"", ""arrows""]",11,False,False,0.09090909090909091,112703
+तीर्थंकर,"[""tirthankara""]",899,False,False,0.0011123470522803114,112703
+तुम्हारा,"[""yours""]",7,False,False,0.14285714285714285,112703
+तुरन्त,"[""immediately"", ""instantly""]",1,True,True,1.0,112703
+तुर्कमेनिस्तान,"[""turkmenistan""]",1,True,True,1.0,112703
+तूफ़ान,"[""storm"", ""storms"", ""typhoon""]",3,False,True,0.3333333333333333,112703
+तेरह,"[""thirteen""]",3,False,True,0.3333333333333333,112703
+तेरी,"[""teri""]",37018,False,False,2.7013885136960397e-05,112703
+तेरे,"[""tere""]",793,False,False,0.0012610340479192938,112703
+तैराकी,"[""swimming""]",1,True,True,1.0,112703
+तोप,"[""cannon""]",141,False,False,0.0070921985815602835,112703
+तोमर,"[""tomar""]",2826,False,False,0.00035385704175513094,112703
+त्रिज्या,"[""radius""]",11,False,False,0.09090909090909091,112703
+त्रिभुज,"[""eagle"", ""triangle""]",4,False,True,0.25,112703
+त्वरण,"[""acceleration""]",5,False,True,0.2,112703
+थाली,"[""plate""]",25866,False,False,3.866079022655223e-05,112703
+थोक,"[""wholesale""]",1,True,True,1.0,112703
+दत्ता,"[""datta"", ""dutta""]",896,False,False,0.0011160714285714285,112703
+दबा,"[""suppresses""]",173,False,False,0.005780346820809248,112703
+दबाने,"[""pressing"", ""suppress""]",3,False,True,0.3333333333333333,112703
+दयाल,"[""dayal""]",1617,False,False,0.0006184291898577613,112703
+दरगाह,"[""dargah""]",66,False,False,0.015151515151515152,112703
+दरभंगा,"[""darbhanga""]",185,False,False,0.005405405405405406,112703
+दरवाजा,"[""door""]",1,True,True,1.0,112703
+दरार,"[""crack"", ""rift""]",2,False,True,0.5,112703
+दरिया,"[""darya""]",12388,False,False,8.072328059412334e-05,112703
+दर्जन,"[""dozen""]",1,True,True,1.0,112703
+दर्शनशास्त्र,"[""philosophy""]",1,True,True,1.0,112703
+दशमलव,"[""decimal""]",3,False,True,0.3333333333333333,112703
+दशरथ,[],112704,False,False,8.872799545712663e-06,112703
+दांते,"[""dante""]",5,False,True,0.2,112703
+दाखिला,"[""enrolling""]",6,False,False,0.16666666666666666,112703
+दादी,"[""grandma"", ""grandmother""]",2,False,True,0.5,112703
+दाने,"[""grains""]",27,False,False,0.037037037037037035,112703
+दामोदर,"[""damodar""]",230,False,False,0.004347826086956522,112703
+दायित्वों,"[""obligations""]",1,True,True,1.0,112703
+दारा,"[""dara"", ""darius""]",391,False,False,0.0025575447570332483,112703
+दार्जिलिंग,"[""darjeeling""]",8,False,False,0.125,112703
+दार्शनिकों,"[""philosophers""]",1,True,True,1.0,112703
+दिलचस्प,"[""delightful"", ""interesting""]",1,True,True,1.0,112703
+दीप,"[""deep""]",21060,False,False,4.748338081671415e-05,112703
+दीपावली,"[""diwali""]",5,False,True,0.2,112703
+दीवारें,"[""walls""]",1,True,True,1.0,112703
+दुग्ध,"[""dairy""]",1,True,True,1.0,112703
+दुबे,"[""dubey""]",3019,False,False,0.0003312355084465055,112703
+दुर्बल,"[""weak""]",3,False,True,0.3333333333333333,112703
+दुर्भाग्य,"[""misfortune"", ""unfortunately""]",1,True,True,1.0,112703
+दुल्हन,"[""bride""]",1,True,True,1.0,112703
+दुष्ट,"[""evil"", ""rogue"", ""wicked""]",1,True,True,1.0,112703
+दूरभाष,"[""telephone""]",14,False,False,0.07142857142857142,112703
+दूषित,"[""corrupted""]",1800,False,False,0.0005555555555555556,112703
+दृष्टिगोचर,"[""visible""]",1,True,True,1.0,112703
+देखिए,"[""see""]",1,True,True,1.0,112703
+देखो,"[""look""]",14,False,False,0.07142857142857142,112703
+देशभक्ति,"[""patriotism""]",2,False,True,0.5,112703
+देशो,"[""countries""]",1,True,True,1.0,112703
+देह,"[""body"", ""deh""]",10,False,False,0.1,112703
+दैत्य,"[""giant"", ""monster""]",4,False,True,0.25,112703
+दोषों,"[""defects""]",6,False,False,0.16666666666666666,112703
+दोस्ती,"[""friendship""]",1,True,True,1.0,112703
+दोहरा,"[""double"", ""dual""]",28,False,False,0.03571428571428571,112703
+दोहराया,"[""repeated""]",10,False,False,0.1,112703
+द्वारका,"[""dwarka""]",3170,False,False,0.0003154574132492114,112703
+धड़,"[""torso""]",3,False,True,0.3333333333333333,112703
+धनबाद,"[""dhanbad""]",18,False,False,0.05555555555555555,112703
+धमाके,"[""bang""]",9573,False,False,0.00010446046171524079,112703
+धर्मनिरपेक्ष,"[""secular""]",2,False,True,0.5,112703
+धर्मशास्त्र,"[""theology""]",1,True,True,1.0,112703
+धवन,"[""dhawan""]",73,False,False,0.0136986301369863,112703
+धागे,"[""yarn""]",13,False,False,0.07692307692307693,112703
+धीमा,"[""slow"", ""slower""]",3,False,True,0.3333333333333333,112703
+धुन,"[""tune""]",10,False,False,0.1,112703
+धूम,"[""dhoom""]",1928,False,False,0.0005186721991701245,112703
+धोखाधड़ी,"[""fraud""]",1,True,True,1.0,112703
+धोनी,"[""dhoni""]",763,False,False,0.001310615989515072,112703
+ध्वन्यात्मक,"[""phonetic""]",1,True,True,1.0,112703
+नकद,"[""cash""]",1,True,True,1.0,112703
+नकदी,"[""cash""]",2,False,True,0.5,112703
+नक़ल,"[""copies"", ""copy""]",6053,False,False,0.00016520733520568312,112703
+नक्काशी,"[""carving"", ""engraving""]",3,False,True,0.3333333333333333,112703
+नक्शे,"[""maps""]",3,False,True,0.3333333333333333,112703
+नगण्य,"[""trivial""]",1567,False,False,0.0006381620931716656,112703
+नगरीय,"[""urban""]",1,True,True,1.0,112703
+नग्न,"[""naked"", ""nude""]",1,True,True,1.0,112703
+नतीजा,"[""fallout""]",1183,False,False,0.0008453085376162299,112703
+नमस्कार,"[""hello""]",9502,False,False,0.00010524100189433803,112703
+नमूनों,"[""specimens""]",2,False,True,0.5,112703
+नरम,"[""soft"", ""soften""]",19,False,False,0.05263157894736842,112703
+नरसंहार,"[""genocide"", ""massacre""]",1,True,True,1.0,112703
+नरसिंह,"[""narasimha""]",7,False,False,0.14285714285714285,112703
+नर्तक,"[""dancer"", ""dancers""]",1,True,True,1.0,112703
+नर्तकी,"[""ballerina"", ""dancer""]",1,True,True,1.0,112703
+नल,"[""null""]",16859,False,False,5.9315499139925264e-05,112703
+नशे,"[""drunk""]",2,False,True,0.5,112703
+नाइट्राइट,"[""nitrite""]",102,False,False,0.00980392156862745,112703
+नाइट्रेट,"[""nitrate""]",31,False,False,0.03225806451612903,112703
+नागार्जुन,"[""nagarjuna""]",72,False,False,0.013888888888888888,112703
+नाड़ी,"[""pulse""]",1804,False,False,0.0005543237250554324,112703
+नानक,"[""nanak""]",2287,False,False,0.00043725404459991256,112703
+नाभि,"[""navel""]",2250,False,False,0.00044444444444444447,112703
+नामीबिया,"[""namibia""]",19,False,False,0.05263157894736842,112703
+नारा,"[""slogan""]",1,True,True,1.0,112703
+नाल,"[""horseshoe"", ""naal""]",927,False,False,0.0010787486515641855,112703
+नालंदा,"[""nalanda""]",1394,False,False,0.0007173601147776184,112703
+नासिक,"[""nashik""]",287,False,False,0.003484320557491289,112703
+नास्तिक,"[""atheism"", ""atheist"", ""impious""]",2,False,True,0.5,112703
+निकटता,"[""closeness"", ""proximity""]",1,True,True,1.0,112703
+निकालकर,"[""removing""]",2,False,True,0.5,112703
+निकास,"[""exit""]",120,False,False,0.008333333333333333,112703
+निपटान,"[""disposal"", ""settlement""]",1,True,True,1.0,112703
+निपुण,"[""master"", ""proficient""]",3,False,True,0.3333333333333333,112703
+निमंत्रण,"[""invitation"", ""invitations""]",3,False,True,0.3333333333333333,112703
+निमोनिया,"[""pneumonia""]",9,False,False,0.1111111111111111,112703
+नियोक्ता,"[""employer"", ""employers""]",1,True,True,1.0,112703
+नियोजित,"[""planned""]",18,False,False,0.05555555555555555,112703
+निराश,"[""disappointed"", ""disgusted"", ""frustrated""]",3,False,True,0.3333333333333333,112703
+निराशा,"[""disappointment""]",1,True,True,1.0,112703
+निर्णयों,"[""judgements""]",4,False,True,0.25,112703
+निर्देशिका,"[""directories"", ""directory"", ""index""]",2,False,True,0.5,112703
+निर्मल,"[""nirmal"", ""serene"", ""translucent""]",158,False,False,0.006329113924050633,112703
+निर्वात,"[""vacuum""]",2,False,True,0.5,112703
+निलंबित,"[""suspended""]",1,True,True,1.0,112703
+निशाना,"[""target""]",39,False,False,0.02564102564102564,112703
+निषिद्ध,"[""forbidden"", ""prohibited""]",2,False,True,0.5,112703
+निष्कासन,"[""relegate""]",66402,False,False,1.5059787355802536e-05,112703
+निष्ठा,"[""allegiance"", ""dedication"", ""devotion"", ""sincerely""]",12,False,False,0.08333333333333333,112703
+निष्पक्ष,"[""equitable"", ""impartial"", ""neutral""]",102,False,False,0.00980392156862745,112703
+निसान,"[""nissan""]",3,False,True,0.3333333333333333,112703
+नीतियाँ,"[""policies""]",1,True,True,1.0,112703
+नीली,[],112704,False,False,8.872799545712663e-06,112703
+नूतन,[],112704,False,False,8.872799545712663e-06,112703
+नेट,"[""net"", ""nets""]",1,True,True,1.0,112703
+नेटस्केप,"[""netscape""]",2076,False,False,0.0004816955684007707,112703
+नेताजी,"[""netaji""]",37,False,False,0.02702702702702703,112703
+नेल्सन,"[""nelson""]",2835,False,False,0.0003527336860670194,112703
+नेहरु,"[""nehru""]",1,True,True,1.0,112703
+नैनोट्यूब,"[""nanotube""]",2,False,True,0.5,112703
+नॉन,"[""non""]",29,False,False,0.034482758620689655,112703
+नोट्स,"[""notes""]",34,False,False,0.029411764705882353,112703
+नोबल,"[""noble""]",10825,False,False,9.237875288683603e-05,112703
+नौका,"[""boat"", ""yacht""]",1,True,True,1.0,112703
+न्यायपालिका,"[""judiciary""]",1,True,True,1.0,112703
+न्यायाधीशों,"[""judges""]",1,True,True,1.0,112703
+न्यायालयों,"[""courts""]",3,False,True,0.3333333333333333,112703
+न्यास,"[""foundation""]",17,False,False,0.058823529411764705,112703
+न्यूज,"[""news""]",3,False,True,0.3333333333333333,112703
+पंकज,"[""pankaj""]",18,False,False,0.05555555555555555,112703
+पंखों,"[""wings""]",2,False,True,0.5,112703
+पंचमी,[],112704,False,False,8.872799545712663e-06,112703
+पंचांग,"[""calendar"", ""calendars""]",1,True,True,1.0,112703
+पंत,"[""pant""]",7262,False,False,0.00013770311209033325,112703
+पंद्रह,"[""fifteen""]",1,True,True,1.0,112703
+पंप,"[""pump""]",2,False,True,0.5,112703
+पकड़ा,"[""grabbed""]",14,False,False,0.07142857142857142,112703
+पटल,"[""panel""]",179,False,False,0.00558659217877095,112703
+पटियाला,"[""patiala""]",162,False,False,0.006172839506172839,112703
+पट्टिका,"[""pallet""]",1380,False,False,0.0007246376811594203,112703
+पड़ाव,"[""milestone"", ""sojourn""]",796,False,False,0.001256281407035176,112703
+पड़ेगा,"[""gotta""]",4137,False,False,0.00024172105390379503,112703
+पड़ोस,"[""neighborhood"", ""neighborhoods""]",2,False,True,0.5,112703
+पढ़ना,"[""reading""]",2,False,True,0.5,112703
+पढ़े,"[""read"", ""reads""]",1,True,True,1.0,112703
+पतंजलि,"[""patanjali""]",5483,False,False,0.0001823819077147547,112703
+पतला,"[""skinny"", ""slight"", ""slim"", ""thin""]",8,False,False,0.125,112703
+पते,"[""addresses""]",41,False,False,0.024390243902439025,112703
+पत्रकारों,"[""journalists"", ""reporters""]",1,True,True,1.0,112703
+पनीर,"[""cheese""]",4,False,True,0.25,112703
+पम्प,"[""pump""]",1,True,True,1.0,112703
+परतों,"[""layers""]",1,True,True,1.0,112703
+परमार,"[""parmar""]",21938,False,False,4.5583006655118975e-05,112703
+परम्पराओं,"[""traditions""]",1,True,True,1.0,112703
+परवाह,"[""care"", ""cares""]",466,False,False,0.002145922746781116,112703
+परिणत,"[""transforms""]",178,False,False,0.0056179775280898875,112703
+परिधान,"[""apparel"", ""costumes"", ""dress"", ""garment""]",2,False,True,0.5,112703
+परियोजनाएं,"[""projects""]",1,True,True,1.0,112703
+परिशिष्ट,"[""appendix""]",2,False,True,0.5,112703
+परीक्षित,"[""parikshit""]",987,False,False,0.0010131712259371835,112703
+परेड,"[""parade""]",1,True,True,1.0,112703
+परोसा,"[""served""]",3495,False,False,0.0002861230329041488,112703
+पर्दे,"[""curtains""]",228,False,False,0.0043859649122807015,112703
+पर्यवेक्षण,"[""supervision""]",1,True,True,1.0,112703
+पवित्रता,"[""holiness"", ""purity"", ""sanctity""]",2,False,True,0.5,112703
+पश्च,"[""rear""]",139,False,False,0.007194244604316547,112703
+पश्तो,"[""pashto""]",3,False,True,0.3333333333333333,112703
+पहना,"[""wore""]",1,True,True,1.0,112703
+पहाड़ियाँ,"[""hills""]",12,False,False,0.08333333333333333,112703
+पहुँचकर,"[""afflict""]",27039,False,False,3.6983616257997704e-05,112703
+पहेली,"[""enigma"", ""puzzle"", ""puzzles""]",1,True,True,1.0,112703
+पांडवों,"[""pandavas""]",1,True,True,1.0,112703
+पाइप,"[""pipe"", ""pipes""]",1,True,True,1.0,112703
+पागल,"[""crazy""]",21,False,False,0.047619047619047616,112703
+पाटिल,"[""patil""]",264,False,False,0.003787878787878788,112703
+पाण्डवों,"[""pandavas""]",1,True,True,1.0,112703
+पाण्डेय,"[""pandey""]",212,False,False,0.0047169811320754715,112703
+पाद,"[""fart""]",62217,False,False,1.6072777536686113e-05,112703
+पापों,"[""sins""]",1,True,True,1.0,112703
+पारदर्शी,"[""translucent"", ""transparent""]",1,True,True,1.0,112703
+पार्टियों,"[""parties""]",1,True,True,1.0,112703
+पालिका,"[""palika""]",5378,False,False,0.0001859427296392711,112703
+पावन,"[""holy""]",2071,False,False,0.0004828585224529213,112703
+पाषाण,"[""quarry""]",95,False,False,0.010526315789473684,112703
+पिंक,"[""pink""]",1905,False,False,0.0005249343832020997,112703
+पिक्चर,"[""picture"", ""pixar""]",11,False,False,0.09090909090909091,112703
+पिच,"[""pitch""]",7,False,False,0.14285714285714285,112703
+पियानो,"[""piano""]",3,False,True,0.3333333333333333,112703
+पिरामिड,"[""pyramid""]",1,True,True,1.0,112703
+पिस्टन,"[""piston""]",1,True,True,1.0,112703
+पीएच,"[""ph""]",1,True,True,1.0,112703
+पीट,"[""pete"", ""piet""]",4,False,True,0.25,112703
+पीड़ितों,"[""victims""]",1,True,True,1.0,112703
+पीतल,"[""brass""]",49,False,False,0.02040816326530612,112703
+पीपी,"[""pp""]",2,False,True,0.5,112703
+पीयूष,"[""piyush""]",4119,False,False,0.00024277737314882253,112703
+पीसी,"[""pc""]",9,False,False,0.1111111111111111,112703
+पुकारा,"[""called""]",1561,False,False,0.0006406149903907751,112703
+पुजारी,"[""priest""]",2,False,True,0.5,112703
+पुनरावृत्ति,"[""replay""]",8505,False,False,0.00011757789535567314,112703
+पुनर्गठन,"[""reorganisation""]",2,False,True,0.5,112703
+पुरातन,"[""antique""]",92,False,False,0.010869565217391304,112703
+पुरोहित,"[""purohit""]",118,False,False,0.00847457627118644,112703
+पुस्तकालयों,"[""libraries"", ""library""]",1,True,True,1.0,112703
+पुस्तिका,"[""booklet""]",1,True,True,1.0,112703
+पूँछ,"[""tail""]",5,False,True,0.2,112703
+पूछताछ,"[""inquiries"", ""inquiry""]",63,False,False,0.015873015873015872,112703
+पूछे,"[""asked"", ""asking""]",12,False,False,0.08333333333333333,112703
+पूना,"[""poona""]",2181,False,False,0.0004585052728106373,112703
+पूर्णता,"[""completion"", ""perfection""]",59,False,False,0.01694915254237288,112703
+पेंगुइन,"[""penguin""]",1,True,True,1.0,112703
+पेंटिंग,"[""painting""]",2,False,True,0.5,112703
+पेंशन,"[""pension""]",1,True,True,1.0,112703
+पेरू,"[""peru""]",3,False,True,0.3333333333333333,112703
+पेशवा,"[""peshwa""]",168,False,False,0.005952380952380952,112703
+पेशावर,"[""peshawar""]",1,True,True,1.0,112703
+पैक,"[""pack"", ""packs""]",1,True,True,1.0,112703
+पैकेजिंग,"[""packaging""]",1,True,True,1.0,112703
+पैकेट,"[""packet""]",1,True,True,1.0,112703
+पैट्रिक,"[""patrick""]",3,False,True,0.3333333333333333,112703
+पैतृक,"[""paternal""]",6,False,False,0.16666666666666666,112703
+पैरिस,"[""paris""]",88,False,False,0.011363636363636364,112703
+पॉइंट,"[""point"", ""points""]",29,False,False,0.034482758620689655,112703
+पोटैशियम,"[""potassium""]",25,False,False,0.04,112703
+पोर्टलैंड,"[""portland""]",102,False,False,0.00980392156862745,112703
+पोलिश,"[""polish""]",6,False,False,0.16666666666666666,112703
+पोषित,"[""nourish""]",24741,False,False,4.0418738126995674e-05,112703
+प्रकोप,"[""indignation"", ""wrath""]",2355,False,False,0.0004246284501061571,112703
+प्रक्रम,"[""process""]",3,False,True,0.3333333333333333,112703
+प्रक्षेप,"[""projection""]",94,False,False,0.010638297872340425,112703
+प्रक्षेपास्त्र,"[""missile"", ""rocket""]",1,True,True,1.0,112703
+प्रचारक,"[""campaigner"", ""promoters""]",17,False,False,0.058823529411764705,112703
+प्रचारित,"[""promoted""]",792,False,False,0.0012626262626262627,112703
+प्रजापति,"[""prajapati""]",136,False,False,0.007352941176470588,112703
+प्रतिकृति,"[""pattern"", ""replica"", ""replicas""]",5,False,True,0.2,112703
+प्रतिबद्धता,"[""commitment""]",1,True,True,1.0,112703
+प्रतिबिंब,"[""mirror"", ""reflection""]",2,False,True,0.5,112703
+प्रतिभागियों,"[""participants""]",1,True,True,1.0,112703
+प्रतिभाशाली,"[""genius"", ""talented""]",1,True,True,1.0,112703
+प्रतिभूति,"[""securities""]",1,True,True,1.0,112703
+प्रतिमान,"[""paradigm"", ""pattern""]",129,False,False,0.007751937984496124,112703
+प्रतिरोधक,"[""resistor""]",20,False,False,0.05,112703
+प्रतीकात्मक,"[""symbolic""]",1,True,True,1.0,112703
+प्रतीकों,"[""symbols""]",1,True,True,1.0,112703
+प्रत्यारोपण,"[""implant"", ""transplant"", ""transplantation""]",1,True,True,1.0,112703
+प्रबंधित,"[""managed""]",1,True,True,1.0,112703
+प्रमाणपत्र,"[""certificate"", ""certificates""]",1,True,True,1.0,112703
+प्रवर्धक,"[""amplifier""]",10,False,False,0.1,112703
+प्रविष्टि,"[""entry"", ""listing""]",4,False,True,0.25,112703
+प्रवीण,"[""praveen"", ""pravin""]",215,False,False,0.004651162790697674,112703
+प्रवृति,"[""penchant""]",7681,False,False,0.0001301913813305559,112703
+प्रशस्त,"[""paved""]",1,True,True,1.0,112703
+प्रशस्ति,"[""commendation""]",17,False,False,0.058823529411764705,112703
+प्रशिक्षक,"[""instructor"", ""trainer""]",1,True,True,1.0,112703
+प्रस्तावना,"[""introduction"", ""preamble"", ""prologue""]",154,False,False,0.006493506493506494,112703
+प्रागैतिहासिक,"[""prehistoric""]",1,True,True,1.0,112703
+प्राणायाम,[],112704,False,False,8.872799545712663e-06,112703
+प्रावधानों,"[""provisions""]",1,True,True,1.0,112703
+प्रिंट,"[""print""]",2,False,True,0.5,112703
+प्रिया,"[""priya""]",259,False,False,0.003861003861003861,112703
+प्रीमियम,"[""premium"", ""premiums""]",1,True,True,1.0,112703
+प्रेरक,"[""inductor"", ""motivational""]",3,False,True,0.3333333333333333,112703
+प्रेसीडेंसी,"[""presidency""]",2728,False,False,0.00036656891495601173,112703
+प्रोटोटाइप,"[""prototype""]",2,False,True,0.5,112703
+प्रोफ़ाइल,"[""profile"", ""profiles""]",1,True,True,1.0,112703
+प्रोफ़ेसर,"[""professor""]",1,True,True,1.0,112703
+प्रौढ़,"[""adult""]",1,True,True,1.0,112703
+प्लूटो,"[""pluto""]",4,False,True,0.25,112703
+प्लेटो,"[""plato""]",14,False,False,0.07142857142857142,112703
+प्लेस,"[""place""]",8696,False,False,0.00011499540018399264,112703
+प्लैटिनम,"[""platinum""]",1,True,True,1.0,112703
+फतेहपुर,"[""fatehpur""]",6,False,False,0.16666666666666666,112703
+फर्क,"[""difference"", ""distinguish""]",2,False,True,0.5,112703
+फलक,"[""board"", ""boards"", ""pane"", ""panel""]",139,False,False,0.007194244604316547,112703
+फसलें,"[""crops""]",1,True,True,1.0,112703
+फ़ुट,"[""feet"", ""ft""]",1,True,True,1.0,112703
+फ़्रांसीसी,"[""french""]",1,True,True,1.0,112703
+फारस,"[""persia""]",1,True,True,1.0,112703
+फास्ट,"[""fast""]",27,False,False,0.037037037037037035,112703
+फिजी,"[""fiji""]",2,False,True,0.5,112703
+फिनलैंड,"[""finland""]",61,False,False,0.01639344262295082,112703
+फिल,"[""phil""]",205,False,False,0.004878048780487805,112703
+फिलाडेल्फिया,"[""philadelphia""]",55,False,False,0.01818181818181818,112703
+फिलीपींस,"[""philippines""]",8,False,False,0.125,112703
+फिल्मांकन,"[""filming""]",1,True,True,1.0,112703
+फेडरेशन,"[""federation""]",1,True,True,1.0,112703
+फेयर,"[""fair""]",1243,False,False,0.0008045052292839903,112703
+फेरारी,"[""ferrari""]",2,False,True,0.5,112703
+फेसबुक,"[""facebook""]",1,True,True,1.0,112703
+फॉर्म,"[""form""]",2540,False,False,0.0003937007874015748,112703
+फोकस,"[""focus""]",22,False,False,0.045454545454545456,112703
+फोटोग्राफी,"[""photography""]",1,True,True,1.0,112703
+फोरम,"[""forum""]",1,True,True,1.0,112703
+फौज,"[""army""]",4,False,True,0.25,112703
+फ्रेमवर्क,"[""framework""]",13,False,False,0.07692307692307693,112703
+फ्रैंकफर्ट,"[""frankfurt""]",5,False,True,0.2,112703
+फ्रैंकलिन,"[""franklin""]",45,False,False,0.022222222222222223,112703
+फ्लाइट,"[""flight""]",4,False,True,0.25,112703
+बंगला,"[""bangla""]",79,False,False,0.012658227848101266,112703
+बंदर,"[""monkey""]",16,False,False,0.0625,112703
+बंदूक,"[""gun""]",3,False,True,0.3333333333333333,112703
+बंधक,"[""hostage"", ""mortgage""]",102,False,False,0.00980392156862745,112703
+बकरी,"[""goat""]",1,True,True,1.0,112703
+बगीचे,"[""garden""]",2,False,True,0.5,112703
+बचाया,"[""rescued""]",4,False,True,0.25,112703
+बढ़त,"[""escalation""]",4180,False,False,0.00023923444976076556,112703
+बढ़ाना,"[""enhancing"", ""exacerbate""]",2,False,True,0.5,112703
+बताना,"[""tell""]",103,False,False,0.009708737864077669,112703
+बदलना,"[""changing"", ""replacement""]",1,True,True,1.0,112703
+बदली,"[""overcast""]",22814,False,False,4.383273428596476e-05,112703
+बनर्जी,"[""banerjee""]",102,False,False,0.00980392156862745,112703
+बमबारी,"[""bomb"", ""bombardment""]",8,False,False,0.125,112703
+बम्बई,"[""bombay""]",1,True,True,1.0,112703
+बरसात,"[""rain"", ""rainy"", ""shower""]",1,True,True,1.0,112703
+बराक,"[""barack"", ""barak""]",1,True,True,1.0,112703
+बराबरी,"[""equals""]",412,False,False,0.0024271844660194173,112703
+बरेली,"[""bareilly""]",830,False,False,0.0012048192771084338,112703
+बर्ड,"[""bird""]",278,False,False,0.0035971223021582736,112703
+बर्बरता,"[""barbarism"", ""vandalism""]",6,False,False,0.16666666666666666,112703
+बर्बाद,"[""waste"", ""wasting""]",622,False,False,0.001607717041800643,112703
+बलराम,"[""balarama""]",252,False,False,0.003968253968253968,112703
+बलात्कार,"[""rape""]",1,True,True,1.0,112703
+बलिया,[],112704,False,False,8.872799545712663e-06,112703
+बसंत,"[""spring""]",233,False,False,0.004291845493562232,112703
+बस्तियों,"[""localities""]",205,False,False,0.004878048780487805,112703
+बहनों,"[""sisters""]",1,True,True,1.0,112703
+बहिष्कार,"[""boycott""]",2,False,True,0.5,112703
+बहुराष्ट्रीय,"[""multinational""]",1,True,True,1.0,112703
+बहुवचन,"[""plural""]",2,False,True,0.5,112703
+बहुविकल्पी,"[""disambiguation""]",38,False,False,0.02631578947368421,112703
+बाँस,"[""bamboo""]",1,True,True,1.0,112703
+बाघों,"[""tiger"", ""tigers""]",96,False,False,0.010416666666666666,112703
+बाजीराव,"[""bajirao""]",497,False,False,0.002012072434607646,112703
+बादलों,"[""clouds""]",1,True,True,1.0,112703
+बाधाओं,"[""barriers"", ""obstacles""]",1,True,True,1.0,112703
+बाप,"[""father""]",223,False,False,0.004484304932735426,112703
+बायर,"[""bayer""]",454,False,False,0.0022026431718061676,112703
+बारूद,"[""gunpowder""]",2,False,True,0.5,112703
+बालाजी,"[""balaji""]",6,False,False,0.16666666666666666,112703
+बालिका,"[""balika""]",2848,False,False,0.00035112359550561797,112703
+बास,"[""bass""]",13,False,False,0.07692307692307693,112703
+बाह,"[""bah""]",9833,False,False,0.00010169836265636123,112703
+बिखरे,"[""scattered""]",1,True,True,1.0,112703
+बिड़ला,"[""birla""]",6,False,False,0.16666666666666666,112703
+बिल्ली,"[""cat""]",19,False,False,0.05263157894736842,112703
+बिशप,"[""bishop""]",9,False,False,0.1111111111111111,112703
+बिस्तर,"[""bed""]",2,False,True,0.5,112703
+बीघा,[],112704,False,False,8.872799545712663e-06,112703
+बीजापुर,"[""bijapur""]",124,False,False,0.008064516129032258,112703
+बीजिंग,"[""beijing""]",1,True,True,1.0,112703
+बुद्धिमान,"[""astute"", ""intelligent""]",1,True,True,1.0,112703
+बुराई,"[""evil"", ""wickedness""]",1,True,True,1.0,112703
+बेंजामिन,"[""benjamin""]",7,False,False,0.14285714285714285,112703
+बेकर,"[""baker"", ""becker""]",3601,False,False,0.00027770063871146905,112703
+बेखम,"[""beckham""]",8438,False,False,0.00011851149561507466,112703
+बेड़े,"[""fleet""]",5,False,True,0.2,112703
+बेरी,"[""beri"", ""berry""]",10,False,False,0.1,112703
+बेरोजगारी,"[""unemployment""]",1,True,True,1.0,112703
+बेल्ट,"[""belt"", ""belts""]",4,False,True,0.25,112703
+बेसिक,"[""basic""]",74,False,False,0.013513513513513514,112703
+बेसिन,"[""basin""]",1,True,True,1.0,112703
+बैंगनी,"[""eggplant"", ""purple"", ""violet"", ""violets""]",13,False,False,0.07692307692307693,112703
+बैंगलोर,"[""bangalore""]",1,True,True,1.0,112703
+बैकअप,"[""backup"", ""backups""]",7,False,False,0.14285714285714285,112703
+बैग,"[""bag"", ""bags""]",2,False,True,0.5,112703
+बैठकों,"[""meetings"", ""sittings""]",1,True,True,1.0,112703
+बैरी,"[""antagonist"", ""barry""]",44,False,False,0.022727272727272728,112703
+बैले,"[""ballet""]",2,False,True,0.5,112703
+बॉडी,"[""body""]",982,False,False,0.0010183299389002036,112703
+बॉबी,"[""bobby""]",20,False,False,0.05,112703
+बॉम्बे,"[""bombay""]",1,True,True,1.0,112703
+बोतल,"[""bottle""]",1,True,True,1.0,112703
+बोल्ट,"[""bolt""]",2230,False,False,0.0004484304932735426,112703
+ब्रह्मपुत्र,"[""brahmaputra""]",5,False,True,0.2,112703
+ब्राउजर,"[""browser""]",1,True,True,1.0,112703
+ब्रायंट,"[""bryant""]",398,False,False,0.002512562814070352,112703
+ब्राह्मी,"[""brahmi""]",4,False,True,0.25,112703
+ब्रॉडबैंड,"[""broadband""]",1,True,True,1.0,112703
+ब्लेड,"[""blade"", ""blades""]",17,False,False,0.058823529411764705,112703
+भटनागर,"[""bhatnagar""]",45,False,False,0.022222222222222223,112703
+भट्टाचार्य,"[""bhattacharya""]",36,False,False,0.027777777777777776,112703
+भट्टी,"[""furnace""]",326,False,False,0.003067484662576687,112703
+भट्ठी,"[""furnace""]",1,True,True,1.0,112703
+भण्डार,"[""stock""]",18613,False,False,5.3725890506635145e-05,112703
+भयभीत,"[""afraid"", ""scared""]",189,False,False,0.005291005291005291,112703
+भवानी,[],112704,False,False,8.872799545712663e-06,112703
+भागीदार,"[""participant"", ""participants""]",3,False,True,0.3333333333333333,112703
+भारद्वाज,"[""bhardwaj""]",106,False,False,0.009433962264150943,112703
+भित्ति,"[""mural""]",1130,False,False,0.0008849557522123894,112703
+भुजा,"[""arm""]",1,True,True,1.0,112703
+भुवनेश्वर,"[""bhubaneswar""]",7,False,False,0.14285714285714285,112703
+भूरा,"[""brown"", ""browns""]",47,False,False,0.02127659574468085,112703
+भूवैज्ञानिक,"[""geologist""]",82,False,False,0.012195121951219513,112703
+भेजी,"[""sent""]",1,True,True,1.0,112703
+भैरव,"[""bhairava""]",4,False,True,0.25,112703
+भ्रमित,"[""confused""]",1,True,True,1.0,112703
+भ्रष्ट,"[""corrupt"", ""corrupted""]",1,True,True,1.0,112703
+भ्रामक,"[""confusing"", ""misleading""]",3,False,True,0.3333333333333333,112703
+मंडप,"[""mandapa""]",128,False,False,0.0078125,112703
+मंत्रिमंडल,"[""cabinet"", ""ministries""]",1,True,True,1.0,112703
+मकर,"[""capricorn""]",11336,False,False,8.821453775582216e-05,112703
+मक्खन,"[""butter""]",151,False,False,0.006622516556291391,112703
+मजदूरी,"[""wage"", ""wages""]",1,True,True,1.0,112703
+मजबूती,"[""strength""]",15,False,False,0.06666666666666667,112703
+मजाक,"[""joke""]",1,True,True,1.0,112703
+मनी,"[""mani"", ""money""]",108,False,False,0.009259259259259259,112703
+मनीष,"[""manish""]",8931,False,False,0.00011196954428395476,112703
+मनोनीत,"[""nominate"", ""nominated""]",1,True,True,1.0,112703
+मनोरंजक,"[""entertaining"", ""fun""]",4,False,True,0.25,112703
+मयूर,"[""mayur""]",1588,False,False,0.0006297229219143577,112703
+मर्यादा,"[""dignity""]",58,False,False,0.017241379310344827,112703
+मल्होत्रा,"[""malhotra""]",7,False,False,0.14285714285714285,112703
+मसाला,"[""masala"", ""spice""]",1,True,True,1.0,112703
+मसाले,"[""spices""]",1,True,True,1.0,112703
+महंगा,"[""expensive""]",1,True,True,1.0,112703
+महलों,"[""palaces""]",1,True,True,1.0,112703
+महानतम,"[""greatest""]",1,True,True,1.0,112703
+महानदी,"[""mahanadi""]",1919,False,False,0.0005211047420531526,112703
+महापौर,"[""mayor""]",1,True,True,1.0,112703
+महासागरीय,"[""oceania""]",101,False,False,0.009900990099009901,112703
+महीन,"[""finer""]",529,False,False,0.001890359168241966,112703
+महेन्द्र,"[""mahendra""]",2,False,True,0.5,112703
+मांसपेशी,"[""muscle""]",1,True,True,1.0,112703
+माइग्रेन,"[""migraine""]",1983,False,False,0.0005042864346949068,112703
+माईस्पेस,"[""myspace""]",2,False,True,0.5,112703
+माघ,"[""magh""]",18520,False,False,5.3995680345572353e-05,112703
+मातृ,"[""maternal""]",1,True,True,1.0,112703
+माथुर,"[""mathur""]",3747,False,False,0.0002668801708033093,112703
+माधोपुर,"[""madhopur""]",16,False,False,0.0625,112703
+मानकीकरण,"[""standardization""]",1,True,True,1.0,112703
+मानदंड,"[""criterion""]",2,False,True,0.5,112703
+मानविकी,"[""humanities""]",1,True,True,1.0,112703
+मानों,"[""values""]",1,True,True,1.0,112703
+मामा,"[""mama"", ""uncle""]",29,False,False,0.034482758620689655,112703
+मारी,"[""mari"", ""marie""]",4537,False,False,0.00022040996253030638,112703
+मारुति,"[""maruti""]",472,False,False,0.00211864406779661,112703
+मार्केटिंग,"[""marketing""]",1,True,True,1.0,112703
+मालवीय,"[""malviya""]",1214,False,False,0.0008237232289950577,112703
+मालिश,"[""massage"", ""massages""]",2,False,True,0.5,112703
+माली,"[""gardener"", ""maldives"", ""mali""]",1486,False,False,0.0006729475100942127,112703
+मिठाई,"[""dessert"", ""sweet"", ""sweets""]",2,False,True,0.5,112703
+मित्रता,"[""amity"", ""friendliness"", ""friendship""]",1,True,True,1.0,112703
+मिथक,"[""myth""]",2,False,True,0.5,112703
+मिनी,"[""mini""]",1,True,True,1.0,112703
+मिर्ज़ा,"[""mirza"", ""mirzapur""]",549,False,False,0.0018214936247723133,112703
+मिलर,"[""miller""]",30,False,False,0.03333333333333333,112703
+मिशिगन,"[""michigan""]",16,False,False,0.0625,112703
+मिसाल,"[""parable""]",751,False,False,0.0013315579227696406,112703
+मिसौरी,"[""missouri""]",50,False,False,0.02,112703
+मीणा,"[""meena""]",6030,False,False,0.0001658374792703151,112703
+मीन,"[""pisces""]",21327,False,False,4.6888920148168986e-05,112703
+मीना,"[""mina""]",514,False,False,0.0019455252918287938,112703
+मुंडे,[],112704,False,False,8.872799545712663e-06,112703
+मुंशी,"[""munshi""]",130,False,False,0.007692307692307693,112703
+मुकुट,"[""crown""]",1,True,True,1.0,112703
+मुक्केबाजी,"[""boxing""]",3,False,True,0.3333333333333333,112703
+मुजफ्फरपुर,"[""muzaffarpur""]",340,False,False,0.0029411764705882353,112703
+मुद्राओं,"[""poses""]",2744,False,False,0.00036443148688046647,112703
+मुद्रास्फीति,"[""inflation""]",1,True,True,1.0,112703
+मुरलीधरन,[],112704,False,False,8.872799545712663e-06,112703
+मुराद,"[""murad""]",207,False,False,0.004830917874396135,112703
+मुलाक़ात,"[""hangout""]",15479,False,False,6.460365656696169e-05,112703
+मूक,"[""mute"", ""muted"", ""silent""]",1,True,True,1.0,112703
+मूर्तिकला,"[""sculpture""]",3,False,True,0.3333333333333333,112703
+मूल्यवान,"[""valuable""]",1,True,True,1.0,112703
+मूसा,"[""moosa"", ""moses"", ""musa""]",7,False,False,0.14285714285714285,112703
+मेगावाट,"[""mw""]",1,True,True,1.0,112703
+मेघालय,"[""meghalaya""]",20,False,False,0.05,112703
+मेनन,"[""menon""]",1181,False,False,0.000846740050804403,112703
+मैक्सिकन,"[""mexican""]",3,False,True,0.3333333333333333,112703
+मैक्सिको,"[""mexico""]",1,True,True,1.0,112703
+मैगज़ीन,"[""magazines""]",18,False,False,0.05555555555555555,112703
+मैट,"[""matt"", ""matte""]",2,False,True,0.5,112703
+मैट्रिक्स,"[""matrix""]",1,True,True,1.0,112703
+मैडोना,"[""madonna""]",12,False,False,0.08333333333333333,112703
+मैथ्यू,"[""matthew""]",3,False,True,0.3333333333333333,112703
+मैनहटन,"[""manhattan""]",24,False,False,0.041666666666666664,112703
+मैनुअल,"[""manual""]",1,True,True,1.0,112703
+मैसाचुसेट्स,"[""massachusetts""]",4,False,True,0.25,112703
+मॉनमाउथ,"[""monmouth""]",948,False,False,0.0010548523206751054,112703
+मॉरिसन,"[""morrison""]",731,False,False,0.0013679890560875513,112703
+मॉरीशस,"[""mauritius""]",32,False,False,0.03125,112703
+मोटरसाइकिल,"[""motorcycle"", ""motorcycles""]",3,False,True,0.3333333333333333,112703
+मोटर्स,"[""motors""]",1,True,True,1.0,112703
+मोह,"[""moh""]",15224,False,False,6.568575932737782e-05,112703
+मोहित,"[""mohit""]",2483,False,False,0.0004027386226339106,112703
+मौजूदगी,"[""presence""]",1,True,True,1.0,112703
+मौद्रिक,"[""monetary""]",1,True,True,1.0,112703
+मौन,"[""mute"", ""muted"", ""silence"", ""silenced"", ""tacit""]",1,True,True,1.0,112703
+मौलाना,"[""maulana""]",909,False,False,0.0011001100110011,112703
+मौसमी,"[""seasonal""]",1,True,True,1.0,112703
+म्यूनिख,"[""munich""]",1,True,True,1.0,112703
+यथार्थवाद,"[""realism""]",1,True,True,1.0,112703
+यथार्थवादी,"[""realistic""]",10,False,False,0.1,112703
+यन्त्र,"[""yantra""]",5943,False,False,0.00016826518593303046,112703
+याचिका,"[""petition""]",1,True,True,1.0,112703
+यादगार,"[""keepsake"", ""memorable""]",1,True,True,1.0,112703
+यादृच्छिक,"[""random""]",2,False,True,0.5,112703
+यीशु,"[""jesus""]",3,False,True,0.3333333333333333,112703
+युगों,"[""yuga""]",1016,False,False,0.000984251968503937,112703
+युग्म,"[""paired""]",3801,False,False,0.00026308866087871614,112703
+युवराज,"[""yuvraj""]",3,False,True,0.3333333333333333,112703
+युवावस्था,"[""youth""]",999,False,False,0.001001001001001001,112703
+यूएसए,"[""usa""]",1,True,True,1.0,112703
+यूक्रेन,"[""ukraine""]",2,False,True,0.5,112703
+यूट्यूब,"[""youtube""]",1,True,True,1.0,112703
+यूनिक्स,"[""unix""]",2,False,True,0.5,112703
+यूनिवर्सल,"[""universal""]",9,False,False,0.1111111111111111,112703
+यूरेनियम,"[""uranium""]",1,True,True,1.0,112703
+यों,"[""plank""]",108357,False,False,9.22875310316823e-06,112703
+रक्तस्राव,"[""haemorrhage""]",20,False,False,0.05,112703
+रघुनाथ,"[""raghunath""]",21,False,False,0.047619047619047616,112703
+रचनाकार,"[""writer""]",29,False,False,0.034482758620689655,112703
+रज़ा,"[""raza""]",1742,False,False,0.000574052812858783,112703
+रजिस्टर,"[""register"", ""registers""]",2,False,True,0.5,112703
+रणनीतिक,"[""strategic"", ""strategically"", ""tactical""]",1,True,True,1.0,112703
+रणवीर,"[""ranvir""]",247,False,False,0.004048582995951417,112703
+रतन,"[""ratan"", ""rattan""]",3902,False,False,0.00025627883136852895,112703
+रनों,"[""runs""]",66,False,False,0.015151515151515152,112703
+रमन,"[""raman""]",16,False,False,0.0625,112703
+रवीन्द्र,"[""ravindra""]",84,False,False,0.011904761904761904,112703
+रस्सी,"[""rope""]",1,True,True,1.0,112703
+रहस्यमय,"[""mysterious""]",1,True,True,1.0,112703
+रहीम,"[""rahim""]",51,False,False,0.0196078431372549,112703
+रा,"[""ra""]",6192,False,False,0.00016149870801033592,112703
+राँची,"[""ranchi""]",2723,False,False,0.0003672420124862284,112703
+रांची,"[""ranchi""]",1750,False,False,0.0005714285714285715,112703
+राउंड,"[""round""]",8,False,False,0.125,112703
+राख,"[""ash"", ""ashes""]",16,False,False,0.0625,112703
+राखी,"[""rakhi""]",283,False,False,0.0035335689045936395,112703
+राजन,"[""rajan""]",13,False,False,0.07692307692307693,112703
+राजपूतों,"[""rajputs""]",1,True,True,1.0,112703
+राजी,"[""persuade"", ""raji""]",24,False,False,0.041666666666666664,112703
+राजेंद्र,"[""rajendra""]",28,False,False,0.03571428571428571,112703
+राज्याभिषेक,"[""coronation""]",7,False,False,0.14285714285714285,112703
+रामचंद्र,"[""ramachandra"", ""ramchandra""]",19,False,False,0.05263157894736842,112703
+रामचन्द्र,"[""ramachandra"", ""ramchandra""]",2,False,True,0.5,112703
+रामदेव,[],112704,False,False,8.872799545712663e-06,112703
+रास,"[""ras"", ""weasel""]",307,False,False,0.003257328990228013,112703
+रिटर्न,"[""return"", ""returns""]",1626,False,False,0.0006150061500615006,112703
+रिलायंस,"[""reliance""]",2996,False,False,0.0003337783711615487,112703
+रिसाव,"[""leak"", ""leaks""]",4,False,True,0.25,112703
+रीड,"[""reed""]",8590,False,False,0.00011641443538998836,112703
+रीडर,"[""reader""]",2,False,True,0.5,112703
+रुकावट,"[""blockage"", ""obstruction""]",4,False,True,0.25,112703
+रुझान,"[""trend"", ""trending"", ""trends""]",2,False,True,0.5,112703
+रुद्र,"[""rudra""]",241,False,False,0.004149377593360996,112703
+रुपया,"[""rupee""]",3,False,True,0.3333333333333333,112703
+रूपक,"[""metaphor""]",5,False,True,0.2,112703
+रूपांतर,"[""variant""]",602,False,False,0.0016611295681063123,112703
+रूम,"[""room"", ""rooms""]",14,False,False,0.07142857142857142,112703
+रेखीय,"[""linear""]",104,False,False,0.009615384615384616,112703
+रेड्डी,"[""reddy""]",15,False,False,0.06666666666666667,112703
+रेलगाड़ी,"[""train""]",1,True,True,1.0,112703
+रेलमार्ग,"[""railroad""]",27,False,False,0.037037037037037035,112703
+रेशे,"[""fibers"", ""fibres"", ""silk""]",1,True,True,1.0,112703
+रेसलमेनिया,"[""wrestlemania""]",1,True,True,1.0,112703
+रैली,"[""jamboree"", ""rally""]",1,True,True,1.0,112703
+रॉन,"[""ron""]",237,False,False,0.004219409282700422,112703
+रॉबर्ट्स,"[""roberts""]",17,False,False,0.058823529411764705,112703
+रॉबिन,"[""robin""]",1,True,True,1.0,112703
+रॉस,"[""ross""]",49,False,False,0.02040816326530612,112703
+रो,"[""crying"", ""rho""]",37651,False,False,2.655971952936177e-05,112703
+रोकता,"[""prevents""]",1,True,True,1.0,112703
+रोचेस्टर,"[""rochester""]",15,False,False,0.06666666666666667,112703
+रोमांचक,"[""exciting"", ""thrilling""]",7,False,False,0.14285714285714285,112703
+रोमांटिक,"[""romantic""]",1,True,True,1.0,112703
+रोमांस,"[""romance""]",4,False,True,0.25,112703
+रोमानिया,"[""romania""]",10,False,False,0.1,112703
+रोलिंग,"[""rolling"", ""rowling""]",1,True,True,1.0,112703
+रोहिणी,"[""rohini""]",1,True,True,1.0,112703
+लड़का,"[""boy""]",1,True,True,1.0,112703
+लड़ा,"[""fought""]",1,True,True,1.0,112703
+लड़ाकू,"[""fighter""]",6,False,False,0.16666666666666666,112703
+लत,"[""addiction""]",1,True,True,1.0,112703
+ललिता,"[""lalita"", ""lalitha""]",205,False,False,0.004878048780487805,112703
+लहरों,"[""waves""]",1,True,True,1.0,112703
+लाइनों,"[""lines""]",1,True,True,1.0,112703
+लाभप्रद,"[""profitable""]",1,True,True,1.0,112703
+लाभांश,"[""dividend""]",11,False,False,0.09090909090909091,112703
+लावा,"[""lava""]",5,False,True,0.2,112703
+लियोन,"[""leon""]",10174,False,False,9.828975820719482e-05,112703
+लिवरपूल,"[""liverpool""]",59,False,False,0.01694915254237288,112703
+लीड,"[""lead"", ""leads""]",190,False,False,0.005263157894736842,112703
+लीन,"[""lyn""]",32901,False,False,3.039421294185587e-05,112703
+लुइस,"[""luis""]",3944,False,False,0.0002535496957403651,112703
+लूट,"[""loot""]",3,False,True,0.3333333333333333,112703
+लेआउट,"[""layout""]",1,True,True,1.0,112703
+लेग,"[""leg""]",16,False,False,0.0625,112703
+लेट,"[""late""]",8886,False,False,0.00011253657438667567,112703
+लेनी,"[""leni""]",22210,False,False,4.502476361999099e-05,112703
+लेप,[],112704,False,False,8.872799545712663e-06,112703
+लेफ्टिनेंट,"[""lieutenant""]",2,False,True,0.5,112703
+लेबनान,"[""lebanon""]",9,False,False,0.1111111111111111,112703
+लैंड,"[""land""]",15944,False,False,6.271951831409934e-05,112703
+लैस,"[""lacy""]",83005,False,False,1.2047467020059032e-05,112703
+लॉग,"[""log"", ""logs""]",1,True,True,1.0,112703
+लोकगीत,"[""folklore""]",14,False,False,0.07142857142857142,112703
+लोकपाल,[],112704,False,False,8.872799545712663e-06,112703
+लोकमान्य,"[""lokmanya""]",851,False,False,0.0011750881316098707,112703
+लोहिया,"[""lohia""]",1862,False,False,0.0005370569280343716,112703
+लौटे,"[""returned""]",1,True,True,1.0,112703
+वंशावली,"[""genealogy""]",1,True,True,1.0,112703
+वन्यजीव,"[""wildlife""]",1,True,True,1.0,112703
+वर्चस्व,"[""dominated""]",10,False,False,0.1,112703
+वर्जित,"[""forbidden""]",1,True,True,1.0,112703
+वसूली,"[""recovery""]",446,False,False,0.002242152466367713,112703
+वाइन,"[""wine""]",1,True,True,1.0,112703
+वाइल्ड,"[""wilde""]",8138,False,False,0.0001228803145736053,112703
+वाइस,"[""vice""]",118,False,False,0.00847457627118644,112703
+वाट,"[""wat"", ""watt""]",4,False,True,0.25,112703
+वान,"[""van""]",7136,False,False,0.00014013452914798206,112703
+वामन,[],112704,False,False,8.872799545712663e-06,112703
+वायरलेस,"[""wireless""]",1,True,True,1.0,112703
+वायुमंडलीय,"[""atmospheric""]",1,True,True,1.0,112703
+वार्तालाप,"[""conversation"", ""conversations""]",1,True,True,1.0,112703
+वार्नर,"[""warner""]",1,True,True,1.0,112703
+वासुदेव,"[""vasudev""]",94,False,False,0.010638297872340425,112703
+विकलांग,"[""disabled"", ""handicapped""]",4,False,True,0.25,112703
+विकलांगता,"[""disability""]",1,True,True,1.0,112703
+विक्टर,"[""victor""]",573,False,False,0.0017452006980802793,112703
+विक्रेताओं,"[""sellers""]",9,False,False,0.1111111111111111,112703
+विचलन,"[""deviation""]",14,False,False,0.07142857142857142,112703
+विचारकों,"[""thinkers""]",2,False,True,0.5,112703
+विजयनगर,[],112704,False,False,8.872799545712663e-06,112703
+विदेशियों,"[""foreigners""]",1,True,True,1.0,112703
+विद्रोहियों,"[""rebels""]",1,True,True,1.0,112703
+विधवा,"[""widow"", ""widowed""]",2,False,True,0.5,112703
+विधायिका,"[""legislature""]",1,True,True,1.0,112703
+विधिक,"[""legal""]",8,False,False,0.125,112703
+विधियां,"[""methods""]",1,True,True,1.0,112703
+विनय,"[""vinay""]",2645,False,False,0.0003780718336483932,112703
+विनाशकारी,"[""devastating"", ""disastrous""]",2,False,True,0.5,112703
+विनियमित,"[""regulate""]",2,False,True,0.5,112703
+विपक्षी,"[""antagonist""]",2489,False,False,0.0004017677782241864,112703
+विमानन,"[""aviation""]",1,True,True,1.0,112703
+वियना,"[""vienna""]",1,True,True,1.0,112703
+विराट,"[""virat""]",7333,False,False,0.00013636983499249966,112703
+विरोधियों,"[""opponents"", ""rivals""]",102,False,False,0.00980392156862745,112703
+विलास,"[""vilas""]",261,False,False,0.0038314176245210726,112703
+विवेकानन्द,"[""vivekananda""]",1,True,True,1.0,112703
+विशालकाय,"[""palatial""]",55014,False,False,1.817719126040644e-05,112703
+विशेषाधिकार,"[""prerogative"", ""privilege"", ""privileged""]",2,False,True,0.5,112703
+विश्लेषणात्मक,"[""analytical""]",1,True,True,1.0,112703
+विश्वकर्मा,"[""vishwakarma""]",2,False,True,0.5,112703
+विश्वव्यापी,"[""worldwide""]",1,True,True,1.0,112703
+विश्वसनीयता,"[""credibility"", ""reliability""]",1,True,True,1.0,112703
+विश्वामित्र,[],112704,False,False,8.872799545712663e-06,112703
+विषाक्त,"[""toxic""]",1,True,True,1.0,112703
+विषाक्तता,"[""poisoning""]",3,False,True,0.3333333333333333,112703
+विस्थापन,"[""displacement""]",1,True,True,1.0,112703
+विस्थापित,"[""displaced""]",1,True,True,1.0,112703
+वीणा,"[""veena""]",6922,False,False,0.0001444669170759896,112703
+वृंदावन,"[""vrindavan""]",8,False,False,0.125,112703
+वृद्ध,"[""old"", ""older""]",74,False,False,0.013513513513513514,112703
+वृन्दावन,"[""vrindavan""]",39,False,False,0.02564102564102564,112703
+वेदव्यास,"[""vyasa""]",163,False,False,0.006134969325153374,112703
+वेदांत,"[""vedanta""]",44,False,False,0.022727272727272728,112703
+वेदान्त,"[""vedanta""]",16,False,False,0.0625,112703
+वेधशाला,"[""observatory""]",1,True,True,1.0,112703
+वेबसाईट,"[""websites""]",5,False,True,0.2,112703
+वेशभूषा,"[""costume"", ""costumes""]",2,False,True,0.5,112703
+वेस्टमिंस्टर,"[""westminster""]",1,True,True,1.0,112703
+वैचारिक,"[""ideological""]",1,True,True,1.0,112703
+वैद्य,"[""vaidya""]",191,False,False,0.005235602094240838,112703
+वैधता,"[""legality"", ""validity""]",1,True,True,1.0,112703
+वैभव,"[""grandeur""]",14,False,False,0.07142857142857142,112703
+वैली,"[""wally""]",13262,False,False,7.540340823405218e-05,112703
+वैवाहिक,"[""marital"", ""matrimonial""]",2,False,True,0.5,112703
+वैश्य,[],112704,False,False,8.872799545712663e-06,112703
+वैश्वीकरण,"[""globalization""]",2,False,True,0.5,112703
+वॉकर,"[""walker""]",11880,False,False,8.417508417508418e-05,112703
+वॉल्ट,"[""vault"", ""walt""]",1,True,True,1.0,112703
+वोल्ट,"[""volt""]",3,False,True,0.3333333333333333,112703
+व्यवसायिक,"[""profession""]",468,False,False,0.002136752136752137,112703
+व्यवसायी,"[""businessman""]",2,False,True,0.5,112703
+व्यू,"[""doorman""]",38644,False,False,2.5877238381119968e-05,112703
+शंकु,"[""cone"", ""conic""]",134,False,False,0.007462686567164179,112703
+शंख,"[""shankha""]",3878,False,False,0.00025786487880350697,112703
+शंघाई,"[""shanghai""]",1,True,True,1.0,112703
+शक्तियाँ,"[""powers""]",1,True,True,1.0,112703
+शक्तियां,"[""forces"", ""powers""]",1,True,True,1.0,112703
+शतरंज,"[""chess""]",1,True,True,1.0,112703
+शत्रुओं,"[""haters""]",1694,False,False,0.0005903187721369539,112703
+शरीफ,"[""sharif""]",121,False,False,0.008264462809917356,112703
+शर्ट,"[""shirt"", ""shirts""]",2,False,True,0.5,112703
+शहद,"[""honey""]",63,False,False,0.015873015873015872,112703
+शाखाएं,"[""branches""]",1,True,True,1.0,112703
+शाप,"[""curse"", ""darn""]",11,False,False,0.09090909090909091,112703
+शारदा,"[""sarada""]",1614,False,False,0.0006195786864931846,112703
+शाश्वत,"[""eternity""]",37,False,False,0.02702702702702703,112703
+शाहजहाँ,"[""shahjahan""]",36,False,False,0.027777777777777776,112703
+शाहजहाँपुर,[],112704,False,False,8.872799545712663e-06,112703
+शिला,"[""shillong""]",6995,False,False,0.0001429592566118656,112703
+शिवपुरी,[],112704,False,False,8.872799545712663e-06,112703
+शिशुओं,"[""babies""]",2,False,True,0.5,112703
+शीट,"[""sheet"", ""sheets""]",1,True,True,1.0,112703
+शुक्ला,"[""shukla""]",30,False,False,0.03333333333333333,112703
+शुद्धता,"[""accuracy"", ""chastity""]",3,False,True,0.3333333333333333,112703
+शुभारंभ,"[""launching""]",2,False,True,0.5,112703
+शेंगेन,"[""schengen""]",1837,False,False,0.0005443658138268917,112703
+शेन,"[""shane""]",4,False,True,0.25,112703
+शेफ़ील्ड,"[""sheffield""]",82,False,False,0.012195121951219513,112703
+शेयरधारकों,"[""shareholders""]",1,True,True,1.0,112703
+शैतान,"[""devil"", ""satan""]",65,False,False,0.015384615384615385,112703
+शैवाल,"[""algae""]",1,True,True,1.0,112703
+शॉपिंग,"[""shopping""]",1,True,True,1.0,112703
+शोक,"[""mourning""]",2,False,True,0.5,112703
+शोधकर्ता,"[""researcher""]",1,True,True,1.0,112703
+शोधन,"[""refining""]",2,False,True,0.5,112703
+शौकिया,"[""amateur""]",4,False,True,0.25,112703
+श्रद्धांजलि,"[""tribute"", ""tributes""]",1,True,True,1.0,112703
+श्रीनिवास,"[""srinivasa""]",56,False,False,0.017857142857142856,112703
+श्रुति,"[""revelation"", ""shruti""]",2861,False,False,0.0003495281370150297,112703
+श्रृंगार,"[""makeup""]",505,False,False,0.0019801980198019802,112703
+श्रेष्ठता,"[""superiority""]",1,True,True,1.0,112703
+श्लोकों,"[""slokas""]",264,False,False,0.003787878787878788,112703
+षड्यंत्र,"[""conspiracy""]",1,True,True,1.0,112703
+संकीर्ण,"[""narrow""]",1,True,True,1.0,112703
+संकुचन,"[""compression"", ""contraction""]",148,False,False,0.006756756756756757,112703
+संकोच,"[""hesitate""]",5,False,True,0.2,112703
+संख्यात्मक,[],112704,False,False,8.872799545712663e-06,112703
+संगीतकारों,"[""musicians""]",1,True,True,1.0,112703
+संग्रहीत,"[""archived""]",14,False,False,0.07142857142857142,112703
+संचय,"[""cache""]",17127,False,False,5.8387341624335844e-05,112703
+संचिका,"[""file"", ""files""]",1,True,True,1.0,112703
+संतुष्टि,"[""satisfaction""]",1,True,True,1.0,112703
+संतृप्त,"[""saturated"", ""saturation""]",26,False,False,0.038461538461538464,112703
+संतोष,"[""contentment"", ""santosh"", ""satisfaction""]",28,False,False,0.03571428571428571,112703
+संभाल,"[""handle""]",22,False,False,0.045454545454545456,112703
+संभावनाओं,"[""possibilities""]",3,False,True,0.3333333333333333,112703
+संयम,"[""restraint"", ""sobriety""]",492,False,False,0.0020325203252032522,112703
+संयोजित,"[""combined""]",5,False,True,0.2,112703
+संविदा,"[""contract"", ""pact""]",921,False,False,0.0010857763300760044,112703
+संवेग,"[""momentum""]",778,False,False,0.0012853470437017994,112703
+संवेदना,"[""condolences""]",373,False,False,0.002680965147453083,112703
+संस्थागत,"[""institutional""]",1,True,True,1.0,112703
+संस्मरण,"[""memoir""]",18,False,False,0.05555555555555555,112703
+सउदी,"[""saudis""]",10,False,False,0.1,112703
+सचमुच,"[""literally"", ""really""]",1,True,True,1.0,112703
+सचिवालय,"[""secretariat""]",1,True,True,1.0,112703
+सच्चा,"[""true""]",123,False,False,0.008130081300813009,112703
+सजाया,"[""decorated""]",1,True,True,1.0,112703
+सजावट,"[""decoration"", ""decorations""]",5,False,True,0.2,112703
+सड़कें,"[""roads"", ""streets""]",1,True,True,1.0,112703
+सतही,"[""superficial""]",119,False,False,0.008403361344537815,112703
+सत्येन्द्र,[],112704,False,False,8.872799545712663e-06,112703
+सदाबहार,"[""evergreen""]",1,True,True,1.0,112703
+सदिश,"[""vector"", ""vectors""]",19,False,False,0.05263157894736842,112703
+सन्धि,"[""treaty""]",1,True,True,1.0,112703
+सपाट,"[""flat""]",5,False,True,0.2,112703
+सब्जियों,"[""vegetables""]",1,True,True,1.0,112703
+सभ्य,"[""decent""]",3900,False,False,0.0002564102564102564,112703
+सभ्यताओं,"[""civilizations""]",1,True,True,1.0,112703
+समझाया,"[""explained""]",1,True,True,1.0,112703
+समझी,"[""considered""]",126,False,False,0.007936507936507936,112703
+समता,"[""equality"", ""parity""]",2,False,True,0.5,112703
+समतुल्य,"[""equivalent""]",1,True,True,1.0,112703
+समन्वित,"[""coordinated""]",1,True,True,1.0,112703
+समस्याएँ,"[""issues"", ""problems""]",1,True,True,1.0,112703
+समाविष्ट,"[""embodied""]",44,False,False,0.022727272727272728,112703
+समितियों,"[""committees""]",1,True,True,1.0,112703
+समीक्षक,"[""reviewer""]",1,True,True,1.0,112703
+समीर,"[""samir""]",741,False,False,0.001349527665317139,112703
+सम्मेलनों,"[""conferences""]",1,True,True,1.0,112703
+सरसों,"[""mustard""]",216,False,False,0.004629629629629629,112703
+सर्जन,"[""surgeon""]",1,True,True,1.0,112703
+सर्पिल,"[""spiral""]",122,False,False,0.00819672131147541,112703
+सर्बिया,"[""serbia""]",22,False,False,0.045454545454545456,112703
+सलाद,"[""lettuce"", ""salad"", ""salads""]",1,True,True,1.0,112703
+सलीम,"[""salim""]",1030,False,False,0.000970873786407767,112703
+सस्ता,"[""cheap"", ""cheaper"", ""shoddy""]",1,True,True,1.0,112703
+सस्ती,"[""affordable"", ""cheap""]",2,False,True,0.5,112703
+सहभागिता,"[""engagement"", ""interaction""]",4,False,True,0.25,112703
+सहानुभूति,"[""compassion"", ""empathy"", ""sympathy""]",1,True,True,1.0,112703
+सहाय,"[""sahay""]",3069,False,False,0.00032583903551645487,112703
+सहारनपुर,"[""saharanpur""]",2,False,True,0.5,112703
+साँप,"[""snake""]",1,True,True,1.0,112703
+साँस,"[""breath"", ""breathe"", ""breathing""]",1,True,True,1.0,112703
+सांकेतिक,"[""symbolic""]",48,False,False,0.020833333333333332,112703
+सांचे,"[""mould""]",684,False,False,0.0014619883040935672,112703
+सांप,"[""snake"", ""snakes""]",2,False,True,0.5,112703
+सांसारिक,"[""worldly""]",9,False,False,0.1111111111111111,112703
+साइमन,"[""simon""]",3655,False,False,0.00027359781121751026,112703
+साईट,"[""site""]",6,False,False,0.16666666666666666,112703
+साउंडट्रैक,"[""soundtrack""]",1,True,True,1.0,112703
+साख,"[""goodwill""]",8644,False,False,0.00011568718186024989,112703
+साठ,"[""sixty""]",8,False,False,0.125,112703
+सान,"[""san""]",573,False,False,0.0017452006980802793,112703
+सामंजस्य,"[""harmony""]",18,False,False,0.05555555555555555,112703
+सामंत,"[""samanta""]",24434,False,False,4.092657771957109e-05,112703
+सामयिक,"[""timely""]",753,False,False,0.0013280212483399733,112703
+सामर्थ्य,"[""capabilities"", ""potential"", ""strength""]",4,False,True,0.25,112703
+सामी,"[""sami""]",11843,False,False,8.443806467955755e-05,112703
+साम्राज्यवाद,"[""imperialism""]",1,True,True,1.0,112703
+सावरकर,"[""savarkar""]",37,False,False,0.02702702702702703,112703
+सावित्री,"[""savitri""]",27,False,False,0.037037037037037035,112703
+साहनी,"[""sahni""]",771,False,False,0.0012970168612191958,112703
+सिंगल,"[""single""]",1,True,True,1.0,112703
+सिंधी,"[""sindhi""]",13,False,False,0.07692307692307693,112703
+सिएटल,"[""seattle""]",2,False,True,0.5,112703
+सिकन्दर,"[""sikander""]",1535,False,False,0.0006514657980456026,112703
+सिक्का,"[""coin""]",1,True,True,1.0,112703
+सिखों,"[""sikh"", ""sikhs""]",1,True,True,1.0,112703
+सिगार,"[""cigar""]",4,False,True,0.25,112703
+सितारे,"[""stars""]",2,False,True,0.5,112703
+सितारों,"[""stars""]",2,False,True,0.5,112703
+सिरदर्द,"[""headache""]",2,False,True,0.5,112703
+सिलसिले,"[""silas""]",26760,False,False,3.736920777279522e-05,112703
+सिलिकॉन,"[""silicon""]",1,True,True,1.0,112703
+सिलेंडर,"[""cylinders""]",22,False,False,0.045454545454545456,112703
+सिस्टम्स,"[""systems""]",17,False,False,0.058823529411764705,112703
+सींग,"[""horn""]",620,False,False,0.0016129032258064516,112703
+सीकर,"[""sikar""]",9201,False,False,0.00010868383871318335,112703
+सीखा,"[""learned""]",2,False,True,0.5,112703
+सीटी,"[""ct"", ""whistle""]",1492,False,False,0.0006702412868632708,112703
+सीढ़ी,"[""ladder""]",12,False,False,0.08333333333333333,112703
+सीना,"[""cena""]",180,False,False,0.005555555555555556,112703
+सीनियर,"[""seniors"", ""sr""]",1004,False,False,0.00099601593625498,112703
+सीने,"[""chest""]",2,False,True,0.5,112703
+सीनेट,"[""senate""]",1,True,True,1.0,112703
+सीबीआई,"[""cbi""]",48,False,False,0.020833333333333332,112703
+सीमांत,"[""border"", ""marginal""]",85,False,False,0.011764705882352941,112703
+सीमाएं,"[""limitations""]",31,False,False,0.03225806451612903,112703
+सील,"[""seal""]",1,True,True,1.0,112703
+सीसा,"[""lead""]",4088,False,False,0.0002446183953033268,112703
+सुखद,"[""enjoyable"", ""pleasant""]",11,False,False,0.09090909090909091,112703
+सुदर्शन,"[""sudarshan""]",753,False,False,0.0013280212483399733,112703
+सुधारक,"[""reformer""]",1,True,True,1.0,112703
+सुधीर,"[""sudhir""]",6,False,False,0.16666666666666666,112703
+सुनाया,"[""pronounced""]",3639,False,False,0.0002748007694421544,112703
+सुन्नी,"[""sunni""]",1,True,True,1.0,112703
+सुमन,"[""suman""]",1201,False,False,0.0008326394671107411,112703
+सुर,"[""sur""]",7622,False,False,0.0001311991603253739,112703
+सुविधाजनक,"[""convenient""]",1,True,True,1.0,112703
+सूखा,"[""drought"", ""dry""]",1,True,True,1.0,112703
+सूचियाँ,"[""lists""]",2,False,True,0.5,112703
+सूत,"[""cotton"", ""yarn""]",58,False,False,0.017241379310344827,112703
+सूप,"[""soup""]",66,False,False,0.015151515151515152,112703
+सूफी,"[""sufi""]",1,True,True,1.0,112703
+सूरा,"[""chapter"", ""sura"", ""surah""]",1,True,True,1.0,112703
+सूर्यवंशी,"[""suryavanshi""]",96,False,False,0.010416666666666666,112703
+सूर्योदय,"[""sunrise""]",1,True,True,1.0,112703
+सेंटीमीटर,"[""centimeters"", ""centimetre"", ""centimetres""]",2,False,True,0.5,112703
+सेंसर,"[""sensor"", ""sensors""]",1,True,True,1.0,112703
+सेकेंड,"[""second"", ""seconds""]",1,True,True,1.0,112703
+सेक्टर,"[""sector"", ""sectors""]",2,False,True,0.5,112703
+सेठी,"[""sethi""]",108,False,False,0.009259259259259259,112703
+सेब,"[""apple""]",7706,False,False,0.00012976901116013495,112703
+सेम,"[""bean"", ""beans"", ""sem""]",7,False,False,0.14285714285714285,112703
+सेवानिवृत्ति,"[""retirement""]",1,True,True,1.0,112703
+सैंडविच,"[""sandwich"", ""sandwiches""]",3,False,True,0.3333333333333333,112703
+सैर,"[""promenade"", ""walk"", ""walks""]",93,False,False,0.010752688172043012,112703
+सॉफ़्टवेयर,"[""software""]",1,True,True,1.0,112703
+सॉसेज,"[""sausage""]",9,False,False,0.1111111111111111,112703
+सोनिया,"[""sonia""]",1,True,True,1.0,112703
+सौभाग्य,"[""fortunately"", ""fortune"", ""fortunes""]",16,False,False,0.0625,112703
+सौरभ,"[""saurabh""]",305,False,False,0.003278688524590164,112703
+स्केल,"[""scale""]",809,False,False,0.0012360939431396785,112703
+स्क्रिप्ट,"[""script"", ""scripts""]",1,True,True,1.0,112703
+स्टाइल,"[""style""]",506,False,False,0.001976284584980237,112703
+स्टारबक्स,"[""starbucks""]",1,True,True,1.0,112703
+स्टीवन,"[""steven""]",1,True,True,1.0,112703
+स्टेज,"[""stage"", ""stages""]",1,True,True,1.0,112703
+स्टेम,"[""stem""]",223,False,False,0.004484304932735426,112703
+स्टैंड,"[""stand"", ""stands""]",19,False,False,0.05263157894736842,112703
+स्तंभों,"[""pillars""]",1,True,True,1.0,112703
+स्तुति,"[""praise""]",257,False,False,0.0038910505836575876,112703
+स्तोत्र,[],112704,False,False,8.872799545712663e-06,112703
+स्त्रियाँ,"[""women""]",15,False,False,0.06666666666666667,112703
+स्थगित,"[""pending"", ""postponed"", ""suspend""]",1,True,True,1.0,112703
+स्थूल,"[""fat""]",39322,False,False,2.543105640608311e-05,112703
+स्नेह,"[""affection""]",82,False,False,0.012195121951219513,112703
+स्पष्टीकरण,"[""clarification"", ""explanation"", ""explanations""]",1,True,True,1.0,112703
+स्पाइवेयर,"[""spyware""]",1,True,True,1.0,112703
+स्पिन,"[""pints"", ""spin""]",1,True,True,1.0,112703
+स्पीकर,"[""speaker""]",2,False,True,0.5,112703
+स्पेंसर,"[""spencer""]",5487,False,False,0.00018224895206852561,112703
+स्पैनिश,"[""spanish""]",1,True,True,1.0,112703
+स्प्रिंगस्टीन,"[""springsteen""]",802,False,False,0.0012468827930174563,112703
+स्मार्ट,"[""smart""]",2,False,True,0.5,112703
+स्याही,"[""ink""]",42,False,False,0.023809523809523808,112703
+स्वच्छता,"[""cleanliness"", ""sanitation""]",1,True,True,1.0,112703
+स्वराज,"[""swaraj""]",247,False,False,0.004048582995951417,112703
+स्वर्गीय,"[""heavenly""]",16768,False,False,5.963740458015267e-05,112703
+स्वादिष्ट,"[""delicious"", ""tasty"", ""yummy""]",22,False,False,0.045454545454545456,112703
+स्विट्जरलैंड,"[""switzerland""]",1,True,True,1.0,112703
+स्विट्ज़रलैंड,"[""switzerland""]",1,True,True,1.0,112703
+स्विफ्ट,"[""swift""]",7245,False,False,0.00013802622498274673,112703
+स्वीडिश,"[""sweden"", ""swedish""]",3,False,True,0.3333333333333333,112703
+स्वैच्छिक,"[""voluntary""]",1,True,True,1.0,112703
+हक,"[""haq"", ""haque"", ""huck""]",10,False,False,0.1,112703
+हब,"[""hub""]",1,True,True,1.0,112703
+हमीरपुर,"[""hamirpur""]",8,False,False,0.125,112703
+हमे,"[""us""]",3829,False,False,0.00026116479498563595,112703
+हर्ष,"[""harsh""]",23192,False,False,4.3118316660917556e-05,112703
+हलके,"[""lightly""]",92,False,False,0.010869565217391304,112703
+हल्दी,"[""turmeric""]",998,False,False,0.001002004008016032,112703
+हवाओं,"[""winds""]",2,False,True,0.5,112703
+हस्त,"[""handmade"", ""hasta""]",20,False,False,0.05,112703
+हा,"[""ha""]",254,False,False,0.003937007874015748,112703
+हाइब्रिड,"[""hybrid"", ""hybrids""]",1,True,True,1.0,112703
+हाथियों,"[""elephants""]",3,False,True,0.3333333333333333,112703
+हिब्रू,"[""hebrew""]",1,True,True,1.0,112703
+हिमनद,"[""glacier""]",7,False,False,0.14285714285714285,112703
+हिम्मत,"[""courage"", ""dare""]",2,False,True,0.5,112703
+हिल्स,"[""hills""]",186,False,False,0.005376344086021506,112703
+हिसार,"[""hisar"", ""hissar""]",555,False,False,0.0018018018018018018,112703
+हीन,"[""minor""]",10069,False,False,9.931472837421789e-05,112703
+हीमोग्लोबिन,"[""hemoglobin""]",16,False,False,0.0625,112703
+हीरे,"[""diamonds""]",1,True,True,1.0,112703
+हुक,"[""hook""]",2020,False,False,0.0004950495049504951,112703
+हुक्म,"[""nod""]",3416,False,False,0.0002927400468384075,112703
+हॉप,"[""hop""]",2,False,True,0.5,112703
+होनेवाली,"[""fleeting""]",19417,False,False,5.150126178091363e-05,112703
+होस्ट,"[""host"", ""hosts""]",1,True,True,1.0,112703

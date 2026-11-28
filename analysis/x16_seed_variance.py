@@ -74,24 +74,38 @@ def run_eval(seed: int, system: str, task: str, *, results_dir: Path, force: boo
 
 
 def collect(results_dir: Path) -> pd.DataFrame:
-    """Read the seed-variance rows back out of ``results.csv``."""
+    """Read the seed-variance rows back out of ``results.csv``.
+
+    The rows carry a tagged system id (``w2v-seed43``); the untagged base system
+    is what the summary groups by, so it is renamed into ``system`` rather than
+    left in a separate column.
+    """
     frame = pd.read_csv(results_dir / "results.csv", dtype=str, keep_default_na=False)
     rows = frame[frame["system"].str.contains("-seed", regex=False, na=False)]
     rows = rows[rows["metric"].isin([metric for _, metric in RUNS])]
+    # Keep the primary settings only: T1 also logs `hi-en_cos` (secondary cosine
+    # retrieval) and `hi-en_cov` (coverage view), which are different metrics.
+    rows = rows[rows["setting"].isin([T1_SETTING, T3_SETTING])]
     rows = rows.assign(
-        base_system=rows["system"].str.split("-").str[0],
+        system=rows["system"].str.split("-").str[0],
         seed=rows["system"].str.extract(r"-seed(\d+)")[0].astype(int),
     )
-    return rows[["base_system", "seed", "task", "setting", "metric", "value", "ci_low", "ci_high"]]
+    return rows[["system", "seed", "task", "setting", "metric", "value", "ci_low", "ci_high"]]
 
 
 def frozen_values() -> pd.DataFrame:
-    """Return the frozen seed-42 rows for the same runs."""
+    """Return the frozen seed-42 rows for the same runs.
+
+    ``results.csv`` is append-only and a handful of frozen rows were logged more
+    than once, so the *last* row per (system, task, setting, metric) is the one
+    that stands, exactly as ``make_table.py`` treats it.
+    """
     frame = pd.read_csv(REPO_ROOT / "results" / "results.csv", dtype=str, keep_default_na=False)
     frame = frame[frame["system"].isin(SYSTEMS)]
     wanted = {(task, metric) for task, metric in RUNS}
     frame = frame[[(task, metric) in wanted for task, metric in zip(frame["task"], frame["metric"])]]
     frame = frame[frame["setting"].isin([T1_SETTING, T3_SETTING])]
+    frame = frame.drop_duplicates(["system", "task", "setting", "metric"], keep="last")
     return frame.assign(seed=42)[["system", "seed", "task", "setting", "metric", "value", "ci_low", "ci_high"]]
 
 

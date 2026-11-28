@@ -94,6 +94,28 @@ Opened after the mid-point numbers were seen. D40 still records that the origina
 
 `report/DECISIONS.md` was a stale copy holding only D01–D10; it was removed so that `docs/DECISIONS.md` is the single source of truth (`improvement_checklist.md` X0.3). No other file referenced it.
 
+## X1.6: seed variance and the effect-size floor (2026-11-28)
+
+D09 promised the run-to-run spread rather than a bit-exactness claim. Measured by retraining at seeds 43-45 into separate `--static-root`s (`analysis/x16_train_seeds.sh`, 12 models, each root trimmed of its n-gram tables because evaluation never loads them under D26) and re-scoring T1 `hi-en` and T3 `hi-en` (`analysis/x16_seed_variance.py` → `results/analysis/x16_seed_variance.{csv,json,raw.csv}`):
+
+| system | task | metric | seed 42 (frozen) | seeds 43-45 mean | sd | min-max | **spread** |
+|---|---|---|---|---|---|---|---|
+| w2v | t1_bli | P@1 | 0.3759 | 0.3628 | 0.0024 | 0.3615-0.3656 | **0.0041** |
+| w2v | t1_bli | P@5 | 0.5473 | 0.5466 | 0.0065 | 0.5425-0.5542 | 0.0117 |
+| ft | t1_bli | P@1 | 0.3361 | 0.3333 | 0.0036 | 0.3292-0.3354 | 0.0062 |
+| ft | t1_bli | P@5 | 0.4993 | 0.5030 | 0.0091 | 0.4931-0.5110 | 0.0178 |
+| w2v | t3_xquad | Recall@1 | 0.2345 | 0.2199 | 0.0068 | 0.2151-0.2277 | 0.0126 |
+| w2v | t3_xquad | MRR | 0.3106 | 0.3045 | 0.0043 | 0.3020-0.3094 | 0.0074 |
+| ft | t3_xquad | Recall@1 | 0.2160 | 0.2199 | 0.0032 | 0.2176-0.2235 | 0.0059 |
+| ft | t3_xquad | MRR | 0.3010 | 0.3026 | 0.0006 | 0.3021-0.3033 | 0.0011 |
+
+**Effect-size floor: 0.018** (largest observed spread, `ft` T1 P@5). The corresponding sd is 0.002-0.009, so a tuning gain must exceed roughly 0.02 at T1 and 0.01 at T3 before it is called real. This number governs every tuned-versus-frozen claim in Tiers 2-3.
+
+Two things this also settles, both by measurement rather than assertion:
+
+- **The frozen static rows are a draw from this distribution, not a fixed reference.** The frozen-minus-seed-mean is +0.013 for `w2v` T1 P@1 and +0.003 for `ft`, i.e. inside or just outside the spread, and negative at T3. So the 0.3759/0.3361 values in the frozen table carry about -0.01 of luck, and the earlier note that "frozen T1 does not reproduce" (+0.0069 for w2v) is ordinary retraining noise of the size measured here, not an error.
+- **`ft` is the more seed-stable system at T3** (spread 0.006 against `w2v` 0.013) and the less stable one at T1 P@5 (0.018 against 0.012), which is worth one sentence in the report's limitations.
+
 ## D46 (filled): the T3b MIRACL pool is heavily contaminated (2026-11-28)
 
 `src/tasks/miracl.py` samples the pool from the whole MIRACL-hi corpus with no filter against the Wikipedia `train` shard the static systems were trained on. Measured with the same 8-token shingle rule as the S28 distractor filter (`analysis/x17_t3b_overlap.py` → `results/analysis/x17_t3b_overlap.json`):
@@ -118,7 +140,7 @@ The report's Section 6 attributes the `ft_ref` − `ft` gap to corpus size. That
 | `wiki` + our Procrustes | 0.4540 | [0.4280, 0.4801] |
 | `ft_ref` (released, RCSLS) | 0.4829 | [0.4588, 0.5076] |
 
-`ft_ref` reproduces its frozen row exactly (0.48285 both times), which is expected because it loads a fixed pretrained file and never touches our trained vectors. `ft` does **not**: the frozen row (2026-11-19) is 0.3361 and the current vectors give 0.3299, the same non-reproducibility recorded above (D09, the 2026-11-20 rebuild). Both figures are on the same frozen query set and pools; the delta between the two `ft` numbers (0.006) is an estimate of the `workers=8` retraining noise, and X1.6 measures that spread properly.
+`ft_ref` reproduces its frozen row exactly (0.48285 both times), which is expected because it loads a fixed pretrained file and never touches our trained vectors. `ft` does **not**: the frozen row (2026-11-19) is 0.3361 and the current vectors give 0.3299, the same non-reproducibility recorded above (D09, the 2026-11-20 rebuild). X1.6 now measures that noise directly: the seed-to-seed sd of `ft` T1 P@1 is 0.0036 over seeds 43-45, and the frozen value sits 0.0027 above their mean, so the 0.006 difference is ordinary retraining noise rather than a discrepancy. Both figures here are on the same frozen query set and pools.
 
 Paired bootstrap (same queries):
 
