@@ -21,6 +21,7 @@ all metric aggregation in ``src/results_log.py``.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import logging
 import sys
 import time
@@ -182,20 +183,20 @@ def run_t2(
                 raise SystemExit(f"unknown T2 system {args.system!r}; known: {KNOWN_T2_SYSTEMS}")
 
         per_item_path = results_log.write_per_item(
-            "t2_flores", args.system, tag, frame, results_dir=args.results_dir
+            "t2_flores", report_system(args), tag, frame, results_dir=args.results_dir
         )
         LOGGER.info("wrote %s (%d rows)", per_item_path, len(frame))
 
         metric_rows = results_log.summarize_per_item(
             frame,
-            args.system,
+            report_system(args),
             "t2_flores",
             tag,
             parallel.T2_METRICS,
             n_boot=n_boot,
             seed=seed,
         )
-        note = " ".join(f"{key}={value}" for key, value in sorted(notes.items()))
+        note = _note_string(args, notes)
         for row in metric_rows:
             row.update(
                 {
@@ -262,8 +263,8 @@ def run_t1_cvfreq(args: argparse.Namespace, tasks: dict[str, Any]) -> list[dict[
 
     with results_log.timed() as timing:
         if args.system in STATIC_SYSTEMS and args.system != "ft_ref":
-            source_vectors = static_vectors(args.system, source_lang)
-            target_vectors = static_vectors(args.system, target_lang)
+            source_vectors = static_vectors(args.system, source_lang, static_root=args.static_root)
+            target_vectors = static_vectors(args.system, target_lang, static_root=args.static_root)
             candidates = align.l2_normalize(static.vector_matrix(target_vectors, pool.candidate_words))
             for fold in range(folds):
                 train_pairs = [
@@ -280,7 +281,11 @@ def run_t1_cvfreq(args: argparse.Namespace, tasks: dict[str, Any]) -> list[dict[
                 )
                 golds = [pool.gold_indices[index] for index in members]
                 hubness_path = bli.hubness_cache_path(
-                    CSLS_CACHE, f"{args.system}_cvfreq_f{fold}", setting, pool.n_candidates, csls_k
+                    CSLS_CACHE,
+                    _cache_system(args, f"{args.system}_cvfreq_f{fold}"),
+                    setting,
+                    pool.n_candidates,
+                    csls_k,
                 )
                 hubness = None if args.force else bli.load_hubness(hubness_path)
                 if hubness is None:
@@ -320,7 +325,9 @@ def run_t1_cvfreq(args: argparse.Namespace, tasks: dict[str, Any]) -> list[dict[
                 notes["mapping"] = "none (encoder)"
             else:
                 raise SystemExit(f"unknown T1 system {args.system!r}; known: {KNOWN_T1_SYSTEMS}")
-            hubness_path = bli.hubness_cache_path(CSLS_CACHE, f"{args.system}_cvfreq", setting, pool.n_candidates, csls_k)
+            hubness_path = bli.hubness_cache_path(
+                CSLS_CACHE, _cache_system(args, f"{args.system}_cvfreq"), setting, pool.n_candidates, csls_k
+            )
             hubness = None if args.force else bli.load_hubness(hubness_path)
             if hubness is None:
                 hubness = hubness_mean(source_matrix, candidates, csls_k)
@@ -338,11 +345,11 @@ def run_t1_cvfreq(args: argparse.Namespace, tasks: dict[str, Any]) -> list[dict[
     for suffix, ranks in (("", ranks_csls), ("_cos", ranks_cosine)):
         result = parallel.RetrievalResult(ranks, best_index, best_score, gold_score, pool.n_candidates)
         frame = bli.per_item_frame(pool, result)
-        path = results_log.write_per_item("t1_bli", args.system, f"{tag}{suffix}", frame, results_dir=args.results_dir)
+        path = results_log.write_per_item("t1_bli", report_system(args), f"{tag}{suffix}", frame, results_dir=args.results_dir)
         LOGGER.info("wrote %s (%d rows)", path, len(frame))
         metric_rows = results_log.summarize_per_item(
             frame,
-            args.system,
+            report_system(args),
             "t1_bli",
             f"{tag}{suffix}",
             bli.T1_METRICS,
@@ -350,7 +357,7 @@ def run_t1_cvfreq(args: argparse.Namespace, tasks: dict[str, Any]) -> list[dict[
             seed=seed,
             n_excluded=pool.n_excluded,
         )
-        note = " ".join(f"{key}={value}" for key, value in sorted(notes.items()))
+        note = _note_string(args, notes)
         note = f"{note} csls_k={csls_k} retrieval={'csls' if not suffix else 'cosine'}"
         for row in metric_rows:
             row.update({"runtime_s": round(timing.runtime_s, 2), "peak_mem_mb": round(timing.peak_mem_mb, 1), "notes": note})
@@ -377,18 +384,19 @@ def load_candidates(lang: str) -> list[str]:
     return words
 
 
-def static_vectors(system: str, lang: str, *, with_subwords: bool = False):
+def static_vectors(system: str, lang: str, *, with_subwords: bool = False, static_root: Path | str | None = None):
     """Load the word vectors of a static system (``ft_ref`` uses the pretrained file)."""
+    root = static.STATIC_ROOT if static_root is None else Path(static_root)
     if system == "ft_ref":
         limit = int(static.load_models_config()["static"]["vocab_cap"])
         return static.load_pretrained(FASTTEXT_RAW / PRETRAINED_FILES[lang], limit=limit)
-    return static.load(system, lang, with_subwords=with_subwords)
+    return static.load(system, lang, static_root=root, with_subwords=with_subwords)
 
 
-def direction_mapping(system: str, setting: str, source_lang: str, target_lang: str):
+def direction_mapping(args: argparse.Namespace, system: str, setting: str, source_lang: str, target_lang: str):
     """Fit the direction's Procrustes mapping from the MUSE train pairs."""
-    source_vectors = static_vectors(system, source_lang)
-    target_vectors = static_vectors(system, target_lang)
+    source_vectors = static_vectors(system, source_lang, static_root=args.static_root)
+    target_vectors = static_vectors(system, target_lang, static_root=args.static_root)
     pairs = align.read_pairs(MUSE_DIR / f"{setting}.0-5000.txt")
     mapping, n_used = align.fit_mapping(source_vectors, target_vectors, pairs)
     if not align.is_orthogonal(mapping):
@@ -403,14 +411,14 @@ def t1_vectors(args: argparse.Namespace, setting: str, pool: bli.BLIPool):
     source_candidates = load_candidates(source_lang)
 
     if args.system in STATIC_SYSTEMS:
-        source_vectors = static_vectors(args.system, source_lang)
-        target_vectors = static_vectors(args.system, target_lang)
+        source_vectors = static_vectors(args.system, source_lang, static_root=args.static_root)
+        target_vectors = static_vectors(args.system, target_lang, static_root=args.static_root)
         if args.system == "ft_ref":
             query = align.l2_normalize(static.vector_matrix(source_vectors, pool.query_words))
             source = align.l2_normalize(static.vector_matrix(source_vectors, source_candidates))
             notes = {"mapping": "none (pretrained aligned)"}
         else:
-            mapping, n_used = direction_mapping(args.system, setting, source_lang, target_lang)
+            mapping, n_used = direction_mapping(args, args.system, setting, source_lang, target_lang)
             query = align.apply_mapping(static.vector_matrix(source_vectors, pool.query_words), mapping)
             source = align.apply_mapping(static.vector_matrix(source_vectors, source_candidates), mapping)
             notes = {"mapping_pairs": n_used}
@@ -493,10 +501,10 @@ def run_t1_coverage_only(args: argparse.Namespace, tasks: dict[str, Any]) -> lis
             frame = bli.coverage_per_item_frame(dictionary, target_candidates, pool, result)
 
         tag = f"{setting}_cov"
-        path = results_log.write_per_item("t1_bli", args.system, tag, frame, results_dir=args.results_dir)
+        path = results_log.write_per_item("t1_bli", report_system(args), tag, frame, results_dir=args.results_dir)
         LOGGER.info("wrote %s (%d rows)", path, len(frame))
         metric_rows = results_log.summarize_per_item(
-            frame, args.system, "t1_bli", tag, bli.T1_METRICS, n_boot=n_boot, seed=seed, n_excluded=0
+            frame, report_system(args), "t1_bli", tag, bli.T1_METRICS, n_boot=n_boot, seed=seed, n_excluded=0
         )
         note = (
             f"csls_k={csls_k} retrieval=csls coverage=full_test_dictionary oov_counted_wrong=1 "
@@ -545,7 +553,9 @@ def run_t1(
 
         with results_log.timed() as timing:
             query, candidates, source, notes = t1_vectors(args, setting, pool)
-            hubness_path = bli.hubness_cache_path(CSLS_CACHE, args.system, setting, pool.n_candidates, csls_k)
+            hubness_path = bli.hubness_cache_path(
+                CSLS_CACHE, _cache_system(args, args.system), setting, pool.n_candidates, csls_k
+            )
             hubness = None if args.force else bli.load_hubness(hubness_path)
             if hubness is None:
                 LOGGER.info("computing r_S for %s %s (%d x %d)", args.system, setting, source.shape[0], candidates.shape[0])
@@ -567,11 +577,11 @@ def run_t1(
             (f"{setting}_cov", coverage_frame, 0),
         )
         for tag, frame, n_excluded in runs:
-            path = results_log.write_per_item("t1_bli", args.system, tag, frame, results_dir=args.results_dir)
+            path = results_log.write_per_item("t1_bli", report_system(args), tag, frame, results_dir=args.results_dir)
             LOGGER.info("wrote %s (%d rows)", path, len(frame))
             metric_rows = results_log.summarize_per_item(
                 frame,
-                args.system,
+                report_system(args),
                 "t1_bli",
                 tag,
                 bli.T1_METRICS,
@@ -579,7 +589,7 @@ def run_t1(
                 seed=seed,
                 n_excluded=n_excluded,
             )
-            note = " ".join(f"{key}={value}" for key, value in sorted(notes.items()))
+            note = _note_string(args, notes)
             retrieval = "cosine" if tag.endswith("_cos") else "csls"
             note = f"{note} csls_k={csls_k} retrieval={retrieval}"
             if tag.endswith("_cov"):
@@ -636,7 +646,7 @@ def _cached_fit_sentences(lang: str, *, limit: int = SIF_FIT_SENTENCES, seed: in
     return sentences
 
 
-def _sif_pc(system: str, lang: str, mapping, *, seed: int = 42):
+def _sif_pc(system: str, lang: str, mapping, *, static_root=None, slug: str = "", seed: int = 42):
     """Return the first principal component for ``(system, lang)``, cached to disk.
 
     The component is fitted on ``fit``-shard Wikipedia sentences composed in the
@@ -647,11 +657,12 @@ def _sif_pc(system: str, lang: str, mapping, *, seed: int = 42):
     from src.textproc import tokenize
 
     tag = "mapped" if mapping is not None else "plain"
-    cache = PC_CACHE / f"{system}__{lang}__{tag}.npy"
+    prefix = f"{slug}__" if slug else ""
+    cache = PC_CACHE / f"{prefix}{system}__{lang}__{tag}.npy"
     if cache.exists():
         return np.load(cache)
 
-    vectors = static_vectors(system, lang)
+    vectors = static_vectors(system, lang, static_root=static_root)
     counts, total = sentence_vectors.read_word_counts(PROCESSED_DIR / f"wordcounts_{lang}.tsv")
     sentences = _cached_fit_sentences(lang, seed=seed)
     tokens = [tokenize(sentence, lang) for sentence in sentences]
@@ -667,18 +678,18 @@ def _sif_pc(system: str, lang: str, mapping, *, seed: int = 42):
     return component
 
 
-def sif_matrix(system: str, lang: str, texts: list[str], mapping, *, mode: str = "sif"):
+def sif_matrix(system: str, lang: str, texts: list[str], mapping, *, mode: str = "sif", static_root=None, slug: str = ""):
     """Compose SIF (or plain-average) vectors for ``texts`` in ``lang``."""
     from src.textproc import tokenize
 
-    vectors = static_vectors(system, lang)
+    vectors = static_vectors(system, lang, static_root=static_root)
     counts, total = sentence_vectors.read_word_counts(PROCESSED_DIR / f"wordcounts_{lang}.tsv")
     tokens = [tokenize(text, lang) for text in texts]
     needed = sorted({token for row in tokens for token in row})
     table = _vector_table(vectors, mapping, needed)
     if mode == "average":
         return sentence_vectors.compose_average(tokens, table, dim=int(vectors.vector_size))
-    component = _sif_pc(system, lang, mapping)
+    component = _sif_pc(system, lang, mapping, static_root=static_root, slug=slug)
     return sentence_vectors.compose_sif(
         tokens, table, counts, total, dim=int(vectors.vector_size), pc=component
     )
@@ -693,13 +704,27 @@ def run_t2_static(args: argparse.Namespace, setting: str, pool: parallel.Paralle
         source_mapping = target_mapping = None
         notes = {"mapping": "none (pretrained aligned)"}
     else:
-        mapping, n_used = direction_mapping(args.system, setting, source_lang, target_lang)
+        mapping, n_used = direction_mapping(args, args.system, setting, source_lang, target_lang)
         source_mapping, target_mapping = mapping, None
         notes = {"mapping_pairs": n_used}
 
-    query_vectors, query_stats = sif_matrix(args.system, source_lang, pool.query_texts, source_mapping, mode=mode)
+    query_vectors, query_stats = sif_matrix(
+        args.system,
+        source_lang,
+        pool.query_texts,
+        source_mapping,
+        mode=mode,
+        static_root=args.static_root,
+        slug=static_cache_slug(args),
+    )
     candidate_vectors, candidate_stats = sif_matrix(
-        args.system, target_lang, pool.candidate_texts, target_mapping, mode=mode
+        args.system,
+        target_lang,
+        pool.candidate_texts,
+        target_mapping,
+        mode=mode,
+        static_root=args.static_root,
+        slug=static_cache_slug(args),
     )
     result = retrieve_by_cosine(query_vectors, candidate_vectors, pool.gold_indices)
     frame = parallel.per_item_frame(pool, result)
@@ -728,7 +753,7 @@ def _cached_fit_paragraphs(lang: str, *, limit: int = SIF_FIT_PARAGRAPHS, seed: 
     return paragraphs
 
 
-def _paragraph_pc(system: str, lang: str, mapping, *, seed: int = 42):
+def _paragraph_pc(system: str, lang: str, mapping, *, static_root=None, slug: str = "", seed: int = 42):
     """Return the **paragraph-level** first principal component, cached to disk.
 
     T3 composes whole paragraphs, so the component is fitted on 20,000 held-out
@@ -739,11 +764,12 @@ def _paragraph_pc(system: str, lang: str, mapping, *, seed: int = 42):
     from src.textproc import tokenize
 
     tag = "mapped" if mapping is not None else "plain"
-    cache = PC_CACHE / f"{system}__{lang}__paragraph__{tag}.npy"
+    prefix = f"{slug}__" if slug else ""
+    cache = PC_CACHE / f"{prefix}{system}__{lang}__paragraph__{tag}.npy"
     if cache.exists():
         return np.load(cache)
 
-    vectors = static_vectors(system, lang)
+    vectors = static_vectors(system, lang, static_root=static_root)
     counts, total = sentence_vectors.read_word_counts(PROCESSED_DIR / f"wordcounts_{lang}.tsv")
     paragraphs = _cached_fit_paragraphs(lang, seed=seed)
     tokens = [tokenize(paragraph, lang) for paragraph in paragraphs]
@@ -764,18 +790,18 @@ def _paragraph_pc(system: str, lang: str, mapping, *, seed: int = 42):
     return component
 
 
-def t3_paragraph_matrix(system: str, lang: str, texts: list[str], mapping, *, mode: str = "sif"):
+def t3_paragraph_matrix(system: str, lang: str, texts: list[str], mapping, *, mode: str = "sif", static_root=None, slug: str = ""):
     """Compose SIF (or plain-average) paragraph vectors for ``texts`` in ``lang``."""
     from src.textproc import tokenize
 
-    vectors = static_vectors(system, lang)
+    vectors = static_vectors(system, lang, static_root=static_root)
     counts, total = sentence_vectors.read_word_counts(PROCESSED_DIR / f"wordcounts_{lang}.tsv")
     tokens = [tokenize(text, lang) for text in texts]
     needed = sorted({token for row in tokens for token in row})
     table = _vector_table(vectors, mapping, needed)
     if mode == "average":
         return sentence_vectors.compose_average(tokens, table, dim=int(vectors.vector_size))
-    component = _paragraph_pc(system, lang, mapping)
+    component = _paragraph_pc(system, lang, mapping, static_root=static_root, slug=slug)
     return sentence_vectors.compose_sif(tokens, table, counts, total, dim=int(vectors.vector_size), pc=component)
 
 
@@ -882,16 +908,28 @@ def run_t3_static(
         query_mapping = doc_mapping = None
         notes = {"mapping": "none (pretrained aligned)"}
     else:
-        mapping, n_used = direction_mapping(args.system, setting, query_lang, doc_lang)
+        mapping, n_used = direction_mapping(args, args.system, setting, query_lang, doc_lang)
         query_mapping = mapping
         doc_mapping = None
         notes = {"mapping_pairs": n_used}
 
     query_vectors, query_stats = t3_paragraph_matrix(
-        args.system, query_lang, pool.query_texts, query_mapping, mode=mode
+        args.system,
+        query_lang,
+        pool.query_texts,
+        query_mapping,
+        mode=mode,
+        static_root=args.static_root,
+        slug=static_cache_slug(args),
     )
     candidate_vectors, candidate_stats = t3_paragraph_matrix(
-        args.system, doc_lang, pool.candidate_texts, doc_mapping, mode=mode
+        args.system,
+        doc_lang,
+        pool.candidate_texts,
+        doc_mapping,
+        mode=mode,
+        static_root=args.static_root,
+        slug=static_cache_slug(args),
     )
     result = parallel.retrieve_by_cosine(query_vectors, candidate_vectors, pool.gold_indices)
     frame = xquad.per_item_frame(pool, result)
@@ -938,20 +976,21 @@ def run_t3(
                 mode = "average" if args.ablation else "sif"
                 frame, notes = run_t3_static(args, setting, pool, mode=mode)
 
-        per_item_path = results_log.write_per_item("t3_xquad", args.system, tag, frame, results_dir=args.results_dir)
+        per_item_path = results_log.write_per_item("t3_xquad", report_system(args), tag, frame, results_dir=args.results_dir)
         LOGGER.info("wrote %s (%d rows)", per_item_path, len(frame))
 
         metric_rows = results_log.summarize_per_item(
             frame,
-            args.system,
+            report_system(args),
             "t3_xquad",
             tag,
             xquad.T3_METRICS,
             n_boot=n_boot,
             seed=seed,
+            cluster_by_gold=True,
         )
-        note = " ".join(f"{key}={value}" for key, value in sorted(notes.items()))
-        note = f"{note} pool={pool.n_candidates} gold=240"
+        note = _note_string(args, notes)
+        note = f"{note} pool={pool.n_candidates} gold=240 ci_unit=gold_paragraph"
         for row in metric_rows:
             row.update(
                 {
@@ -1110,9 +1149,23 @@ def run_t3b_miracl(
             notes = {"system_kind": "monolingual_bm25"}
         else:
             mode = "average" if args.ablation else "sif"
-            query_vectors, query_stats = t3_paragraph_matrix(args.system, "hi", pool.query_texts, None, mode=mode)
+            query_vectors, query_stats = t3_paragraph_matrix(
+                args.system,
+                "hi",
+                pool.query_texts,
+                None,
+                mode=mode,
+                static_root=args.static_root,
+                slug=static_cache_slug(args),
+            )
             passage_vectors, passage_stats = t3_paragraph_matrix(
-                args.system, "hi", pool.passage_texts, None, mode=mode
+                args.system,
+                "hi",
+                pool.passage_texts,
+                None,
+                mode=mode,
+                static_root=args.static_root,
+                slug=static_cache_slug(args),
             )
             result = parallel.retrieve_by_cosine(query_vectors, passage_vectors, pool.gold_indices)
             notes = {
@@ -1124,11 +1177,11 @@ def run_t3b_miracl(
 
     frame = miracl.per_item_frame(pool, result)
     tag = f"{setting}_avg" if args.ablation else setting
-    per_item_path = results_log.write_per_item("t3b_miracl", args.system, tag, frame, results_dir=args.results_dir)
+    per_item_path = results_log.write_per_item("t3b_miracl", report_system(args), tag, frame, results_dir=args.results_dir)
     LOGGER.info("wrote %s (%d rows)", per_item_path, len(frame))
 
-    metric_rows = miracl.metric_rows(frame, system=args.system, setting=tag, n_boot=n_boot, seed=seed)
-    note = " ".join(f"{key}={value}" for key, value in sorted(notes.items()))
+    metric_rows = miracl.metric_rows(frame, system=report_system(args), setting=tag, n_boot=n_boot, seed=seed)
+    note = _note_string(args, notes)
     note = (
         f"{note} pool={pool.n_candidates} relevant={pool.n_relevant_passages} "
         f"random={pool.n_random_passages} corpus={pool.corpus_size} mrr_cutoff=10"
@@ -1202,7 +1255,77 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="T1 only: backfill the full-dictionary coverage view (<setting>_cov) from a logged CSLS run",
     )
     parser.add_argument("--log-level", default="INFO", choices=["DEBUG", "INFO", "WARNING", "ERROR"])
+    parser.add_argument(
+        "--static-root",
+        type=Path,
+        default=None,
+        help=(
+            "directory holding the static vectors (default: data/vectors/static, the frozen set). "
+            "Use a separate root for retrained models (X0.4); the CSLS and SIF caches are namespaced by it."
+        ),
+    )
+    parser.add_argument(
+        "--tag",
+        default=None,
+        help=(
+            "suffix appended to the system id in results.csv and the per-item filename "
+            "(e.g. --tag t1 writes w2v-t1__...); use it for tuned/extended rows (D41)"
+        ),
+    )
+    parser.add_argument(
+        "--track",
+        choices=("frozen", "tuned", "extended"),
+        default=None,
+        help="track recorded in the notes field (D41); does not affect the numbers",
+    )
     return parser.parse_args(argv)
+
+
+def report_system(args: argparse.Namespace) -> str:
+    """Return the system id used for logging: ``<system>`` or ``<system>-<tag>``."""
+    return args.system if not getattr(args, "tag", None) else f"{args.system}-{args.tag}"
+
+
+def _cache_system(args: argparse.Namespace, name: str) -> str:
+    """Prefix a cache name with the static root, so retrained models never reuse frozen caches."""
+    slug = static_cache_slug(args)
+    return f"{slug}__{name}" if slug else name
+
+
+def static_cache_slug(args: argparse.Namespace) -> str:
+    """Return a cache-name prefix for the static root (empty for the frozen root).
+
+    The CSLS ``r_S`` vectors and the SIF principal components depend on the
+    trained vectors, not only on the system name.  Keying them without the root
+    would let a retrained model silently reuse the frozen model's cached terms
+    (X0.4).  The prefix is ``<basename>-<path digest>`` because two search roots
+    can easily share a basename such as ``static``.
+    """
+    root = static.STATIC_ROOT if args.static_root is None else Path(args.static_root)
+    resolved = root.resolve()
+    if resolved == static.STATIC_ROOT.resolve():
+        return ""
+    digest = hashlib.sha256(str(resolved).encode("utf-8")).hexdigest()[:8]
+    return f"{resolved.name}-{digest}"
+
+
+def _note_string(args: argparse.Namespace, notes: dict[str, Any]) -> str:
+    """Format a run's notes with the tag/track/static-root identifiers appended."""
+    merged = dict(notes)
+    merged.update(note_fields(args))
+    return " ".join(f"{key}={value}" for key, value in sorted(merged.items()))
+
+
+def note_fields(args: argparse.Namespace) -> dict[str, Any]:
+    """Return the identifier fields to append to a run's notes."""
+    fields: dict[str, Any] = {}
+    if getattr(args, "tag", None):
+        fields["tag"] = args.tag
+    if getattr(args, "track", None):
+        fields["track"] = args.track
+    if getattr(args, "static_root", None) is not None:
+        fields["static_root"] = str(args.static_root)
+    return fields
 
 
 def main(argv: list[str] | None = None) -> int:

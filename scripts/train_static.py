@@ -39,6 +39,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--system", choices=sorted(static.SYSTEMS), default=None, help="static family to train")
     parser.add_argument("--lang", choices=sorted(static.LANGUAGES), default=None, help="language to train")
     parser.add_argument("--all", action="store_true", help="train all four (system, language) combinations")
+    parser.add_argument(
+        "--static-root",
+        type=Path,
+        default=None,
+        help="directory for the trained models (default: data/vectors/static)",
+    )
     parser.add_argument("--force", action="store_true", help="retrain even when the model file exists")
     parser.add_argument("--sanity", action="store_true", help="print nearest neighbours after training")
     parser.add_argument("--log-level", default="INFO", choices=["DEBUG", "INFO", "WARNING", "ERROR"])
@@ -60,10 +66,18 @@ def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=getattr(logging, args.log_level), format="%(levelname)s %(message)s")
     seed = set_global_seed()
     config = static.load_models_config()
+    static_root = static.STATIC_ROOT if args.static_root is None else args.static_root
+    if args.static_root is not None and static_root.resolve() == static.STATIC_ROOT.resolve():
+        raise SystemExit(
+            "--static-root points at the frozen data/vectors/static; choose a separate directory "
+            "so a search cannot overwrite the frozen vectors (X0.4)"
+        )
 
     summaries = []
     for system, lang in resolve_jobs(args):
-        summary = static.train(system, lang, seed=seed, config=config, force=args.force)
+        summary = static.train(
+            system, lang, seed=seed, config=config, static_root=static_root, force=args.force
+        )
         summaries.append(summary)
         LOGGER.info(
             "%s.%s: vocab=%s runtime=%ss",
@@ -73,7 +87,7 @@ def main(argv: list[str] | None = None) -> int:
             summary.get("runtime_s"),
         )
         if args.sanity:
-            vectors = static.load(system, lang)
+            vectors = static.load(system, lang, static_root=static_root)
             neighbours = static.nearest_neighbours(vectors, SANITY_WORDS[lang])
             LOGGER.info("sanity neighbours for %s.%s: %s", system, lang, json.dumps(neighbours, ensure_ascii=False))
 

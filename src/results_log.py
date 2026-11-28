@@ -23,7 +23,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from src.metrics import bootstrap_ci
+from src.metrics import bootstrap_ci, cluster_bootstrap_ci
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RESULTS_DIR = REPO_ROOT / "results"
@@ -225,6 +225,23 @@ def write_per_item(
     return path
 
 
+def gold_clusters(per_item: pd.DataFrame) -> np.ndarray:
+    """Return the cluster id of every row, taken from its first gold id.
+
+    For T3 the gold paragraph is the natural cluster: about five questions share
+    one, so question-level resampling understates uncertainty (D43).  T3b gold
+    passages are usually unique per query, which makes this the item bootstrap
+    there — that is correct, not a silent fallback.
+    """
+    clusters = []
+    for value in per_item["gold_ids"]:
+        ids = value if isinstance(value, list) else json.loads(value)
+        if not ids:
+            raise ValueError("gold_ids must not be empty when clustering")
+        clusters.append(str(ids[0]))
+    return np.asarray(clusters)
+
+
 def summarize_per_item(
     per_item: pd.DataFrame,
     system: str,
@@ -236,6 +253,7 @@ def summarize_per_item(
     alpha: float = 0.05,
     seed: int = 42,
     n_excluded: int = 0,
+    cluster_by_gold: bool = False,
 ) -> list[dict[str, Any]]:
     """Return result rows with bootstrap CIs for a per-item table.
 
@@ -243,6 +261,10 @@ def summarize_per_item(
     ``Acc@1``/``top1``, ``MRR``/``rr`` and ``Recall@5``/``top5``.  Pass
     task-specific names (for example ``{"P@1": "top1", "P@5": "top5"}`` for
     T1).  Rows are ready for :func:`append_result`.
+
+    With ``cluster_by_gold=True`` the interval resamples the **gold paragraph**
+    (from ``gold_ids``) instead of the question; the point estimate is unchanged
+    (D43).
     """
     if not isinstance(per_item, pd.DataFrame):
         raise TypeError("per_item must be a pandas DataFrame")
@@ -256,10 +278,16 @@ def summarize_per_item(
     if per_item.empty:
         raise ValueError("per_item must contain at least one row")
 
+    clusters = gold_clusters(per_item) if cluster_by_gold else None
     rows: list[dict[str, Any]] = []
     for metric, column in columns.items():
         scores = pd.to_numeric(per_item[column], errors="raise").to_numpy(dtype=float)
-        value, ci_low, ci_high = bootstrap_ci(scores, n=n_boot, alpha=alpha, seed=seed)
+        if clusters is None:
+            value, ci_low, ci_high = bootstrap_ci(scores, n=n_boot, alpha=alpha, seed=seed)
+        else:
+            value, ci_low, ci_high = cluster_bootstrap_ci(
+                scores, clusters, n=n_boot, alpha=alpha, seed=seed
+            )
         rows.append(
             {
                 "system": system,

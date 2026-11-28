@@ -1,0 +1,31 @@
+{
+  "t3_xquad": {
+    "n": 1190,
+    "chrf_plus_plus": 47.905,
+    "chrf_median": 46.427,
+    "chrf_p10": 27.291,
+    "n_below_20": 28,
+    "empty": 0,
+    "has_devanagari": 1
+  },
+  "t2_flores": {
+    "n": 2009,
+    "chrf_plus_plus": 44.364,
+    "chrf_median": 43.62,
+    "chrf_p10": 29.569,
+    "n_below_20": 28,
+    "empty": 0,
+    "has_devanagari": 0
+  },
+  "bm25_mt_failures": {
+    "rank_cutoff": 500,
+    "n_failures": 172,
+    "fraction": 0.1445,
+    "reasons": {
+      "no_rule_fired": 128,
+      "sense_shift": 41,
+      "number_mismatch": 3,
+      "repetition": 1
+    }
+  }
+}
