@@ -67,6 +67,19 @@ def _check_system(system: str) -> None:
         raise ValueError(f"unsupported static system {system!r}; expected one of {SYSTEMS}")
 
 
+def config_hash(system: str, params: dict[str, Any]) -> str:
+    """Return a short stable hash of a training configuration.
+
+    The effort ledger (report) needs one identifier per configuration so rows
+    can be traced to the exact hyperparameters that produced them.
+    """
+    import hashlib
+    import json
+
+    payload = json.dumps({"system": system, **params}, sort_keys=True)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:12]
+
+
 def training_params(system: str, config: dict[str, Any] | None = None) -> dict[str, Any]:
     """Return the gensim keyword arguments for ``system`` from the config.
 
@@ -87,6 +100,10 @@ def training_params(system: str, config: dict[str, Any] | None = None) -> dict[s
         "workers": int(block["workers"]),
         "max_final_vocab": int(static["vocab_cap"]),
     }
+    # ``sample`` is gensim's downsampling threshold; the frozen config never set
+    # it, so it is read only when present and recorded when it is (X3.1 sweeps it).
+    if "sample" in block:
+        params["sample"] = float(block["sample"])
     if system == "ft":
         params["min_n"] = int(block["min_n"])
         params["max_n"] = int(block["max_n"])
@@ -154,8 +171,8 @@ def train(
         "vector_size": int(model.wv.vector_size),
         "vocab_size": int(len(model.wv.index_to_key)),
         "train_lines": _line_count(source),
-        "epochs": params["epochs"],
-        "workers": params["workers"],
+        "params": params,
+        "config_hash": config_hash(system, params),
         "seed": seed,
         "runtime_s": round(elapsed, 2),
         "model_path": str(destination.relative_to(REPO_ROOT)) if destination.is_relative_to(REPO_ROOT) else str(destination),

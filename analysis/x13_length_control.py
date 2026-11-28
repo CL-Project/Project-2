@@ -107,25 +107,6 @@ def analyze(task: str, system: str, setting: str, *, gold_lang: str) -> tuple[pd
     return pd.DataFrame(rows), frame
 
 
-def summarize_gold_vs_distractor(frame: pd.DataFrame, *, system: str, setting: str, task: str) -> pd.DataFrame:
-    """Recall by bucket with the gold-length and distractor-length distributions."""
-    rows = []
-    for bucket, block in frame.groupby("bucket", sort=False):
-        rows.append(
-            {
-                "task": task,
-                "system": system,
-                "setting": setting,
-                "bucket": bucket,
-                "n_queries": len(block),
-                "recall1": block["recall1"].mean(),
-                "recall5": block["recall5"].mean(),
-                "gold_tokens_mean": block["gold_tokens"].mean(),
-            }
-        )
-    return pd.DataFrame(rows)
-
-
 def length_only_baseline(language: str, task: str, system: str, setting: str) -> dict[str, float]:
     """Rank every candidate by paragraph length alone and score it.
 
@@ -148,12 +129,6 @@ def length_only_baseline(language: str, task: str, system: str, setting: str) ->
         "recall1_shortest_first": float(np.mean(ascending <= 1)),
         "median_rank_longest_first": float(np.median(descending)),
     }
-
-
-def gold_token_table(task: str, system: str, setting: str, *, gold_lang: str) -> pd.DataFrame:
-    """Return ``bucket``, ``gold_tokens`` and recall columns for one run."""
-    frame, enriched = analyze(task, system, setting, gold_lang=gold_lang)
-    return enriched
 
 
 def main(argv: list[str] | None = None) -> int:
