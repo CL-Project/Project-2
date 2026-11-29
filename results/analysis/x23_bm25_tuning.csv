@@ -1,0 +1,4 @@
+task,setting,pooled_recall1,frozen_recall1,vote
+t3_xquad,en-en,0.8529411764705882,0.8352941176470589,"{""k1=1.2,b=0.35,stop=none"": 595, ""k1=0.9,b=0.35,stop=none"": 595}"
+t3_xquad,hi-hi,0.8394957983193277,0.8042016806722689,"{""k1=0.9,b=0.25,stop=24"": 595, ""k1=0.9,b=0.25,stop=none"": 595}"
+t3b_miracl,hi-hi,0.6,,"{""k1=2.0,b=0.35,stop=24"": 175, ""k1=1.5,b=0.35,stop=none"": 175}"

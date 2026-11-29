@@ -94,6 +94,25 @@ Opened after the mid-point numbers were seen. D40 still records that the origina
 
 `report/DECISIONS.md` was a stale copy holding only D01–D10; it was removed so that `docs/DECISIONS.md` is the single source of truth (`improvement_checklist.md` X0.3). No other file referenced it.
 
+## X2.3: BM25 tuning buys a length artefact, not relevance (2026-11-28)
+
+Cross-fitted as the checklist requires (2 folds by seeded permutation; choose `k1`/`b`/stopwords on one fold, score the other, swap, pool), over `k1` in {0.9, 1.2, 1.5, 2.0} × `b` in {0.25, 0.35, 0.5, 0.65, 0.75, 0.9} × {no stopwords, 24 Hindi function words} = 48 configurations (`analysis/x23_bm25_tuning.py` → `results/analysis/x23_bm25_grid.csv`, `x23_bm25_tuning.csv`).
+
+The grid chose the **lowest `b`** in every fold: 0.35 for `en-en`, 0.25 for `hi-hi` and T3b. Pooled Recall@1 rises from 0.835 to 0.853 (`en-en`) and from 0.804 to 0.840 (`hi-hi`). Taken at face value that is a gain above the 0.018 effect-size floor. **It is not a relevance gain.** Lowering `b` weakens length normalisation, and D33 says gold paragraphs are longer than distractors (Hindi mean 141 vs 92 tokens), so a low `b` simply rewards long paragraphs:
+
+| `b` | overall R@1 | gold [25,75) | [75,125) | [125,175) | [175,250) | [250,+) |
+|---|---:|---:|---:|---:|---:|---:|
+| 0.00 | 0.8395 | 0.681 | 0.831 | 0.869 | 0.915 | 0.927 |
+| 0.25 | 0.8504 | 0.735 | 0.852 | 0.866 | 0.891 | 0.902 |
+| **0.35** | **0.8563** | 0.761 | 0.862 | 0.866 | 0.884 | 0.878 |
+| 0.75 (frozen) | 0.8387 | **0.832** | **0.857** | **0.844** | 0.814 | 0.634 |
+
+On the *shortest* gold paragraphs, which cannot benefit from a length bonus, the frozen `b=0.75` is clearly better than the tuned `b`: 0.832 vs 0.761. The entire tuned advantage is the longest bucket (0.634 → 0.927), i.e. it is trading real short-paragraph accuracy for a length shortcut that only exists because of D33. Reporting the 0.853 as a gain would be exactly the failure mode the checklist's "effect-size floor" and D33 caveat are there to prevent.
+
+**Decision: the tuned BM25 configuration is rejected.** `baselines.bm25` keeps `k1=1.5, b=0.75` and no stopword list, so no `bm25-tuned` rows are logged to `results.csv`; the grid and this table are the evidence. The finding is reported instead, because it is a clean demonstration that a cross-fit gain can still be an artefact of the pool design, and it strengthens the X1.3 conclusion that T3's length mismatch must be stated as a limitation.
+
+Side effects that do stand: `src/rankers.py` gained `BM25Corpus`, which precomputes the document statistics and evaluates the same ATIRE formula in numpy. That is 23x faster (1.2 s against 27.3 s for the 1,190 × 10,240 matrix) and bit-identical to `rank_bm25` (max absolute difference 0.0; pinned in `tests/test_rankers.py`), and it reproduces the frozen `bm25 en-en` Recall@1 of 0.835294 exactly. The stopword-list option is wired through the config but is **not** enabled.
+
 ## X2.2: translate-test closes 78-83% of the T3 cross-lingual gap (2026-11-28)
 
 Implemented as `run_eval.py --translate-test`, which machine-translates the Hindi queries into English (NLLB-600M, the X2.1 winner), swaps them into the same pool via `xquad.with_queries`, and sets the pool's `query_lang` to the document language. That last step is the whole trick: every downstream path already branches on "same language", so translate-test automatically skips Procrustes for the static systems rather than needing a parallel code path. Results are logged under `<setting>_tt` with `mode=translate_test`, the model name and the cache file in the notes.

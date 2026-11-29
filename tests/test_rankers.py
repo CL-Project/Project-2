@@ -159,3 +159,66 @@ def test_translate_cache_bad_header_fails_loudly(tmp_path):
 def test_translate_cached_rejects_empty(tmp_path):
     with pytest.raises(ValueError):
         mt.translate_cached([], tmp_path / "hi2en.tsv")
+
+
+# --- X2.3: the vectorized path must equal the library -------------------------
+
+from src.rankers import BM25Corpus  # noqa: E402
+
+
+def test_vectorized_bm25_equals_rank_bm25_exactly():
+    """``BM25Corpus`` reimplements the formula for speed; it must be identical.
+
+    ``rank_bm25`` scores one query at a time in Python (27 s for the T3 matrix),
+    which is too slow for a 24-configuration grid, so the corpus precomputes the
+    document statistics and evaluates the same ATIRE formula in numpy.  Any
+    divergence here would silently change every tuned number.
+    """
+    from rank_bm25 import BM25Okapi
+
+    from src.textproc import tokenize
+
+    documents = ["a b c", "a a b", "c d e f", ""]
+    queries = ["a", "c d", "zzz", "a a c", ""]
+    corpus = BM25Corpus.build(documents, lang="en")
+
+    for k1, b in ((1.5, 0.75), (0.9, 0.5), (2.0, 0.9)):
+        mine = corpus.scores(queries, k1=k1, b=b)
+        model = BM25Okapi([tokenize(document, "en") for document in documents], k1=k1, b=b)
+        reference = np.array(
+            [model.get_scores(tokenize(query, "en")) for query in queries], dtype=np.float32
+        )
+        np.testing.assert_allclose(mine, reference, rtol=0, atol=1e-5)
+
+
+def test_vectorized_bm25_matches_the_text_path():
+    """``bm25_scores`` and ``BM25Corpus.scores`` are the same function."""
+    corpus = BM25Corpus.build(TOY_EN, lang="en")
+    queries = ["mangoes in summer", "the train was late"]
+    np.testing.assert_allclose(
+        corpus.scores(queries, k1=1.2, b=0.6),
+        bm25_scores(queries, TOY_EN, lang="en", k1=1.2, b=0.6),
+        rtol=0,
+        atol=1e-5,
+    )
+
+
+def test_stopwords_remove_only_the_listed_tokens():
+    corpus = BM25Corpus.build(TOY_EN, lang="en", stopwords={"the"})
+    assert all("the" not in document for document in corpus.candidates)
+    assert corpus.scores(["the cat"], k1=1.5, b=0.75, stopwords={"the"}).shape == (1, len(TOY_EN))
+
+
+def test_bm25_corpus_rejects_empty_candidates_and_queries():
+    with pytest.raises(ValueError):
+        BM25Corpus.build([], lang="en")
+    corpus = BM25Corpus.build(TOY_EN, lang="en")
+    with pytest.raises(ValueError):
+        corpus.scores([], k1=1.5, b=0.75)
+
+
+def test_rank_from_scores_rejects_a_shape_mismatch():
+    from src.rankers import rank_from_scores
+
+    with pytest.raises(ValueError):
+        rank_from_scores(np.zeros((2, 3), dtype=np.float32), [[0]])
