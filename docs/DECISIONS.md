@@ -94,6 +94,28 @@ Opened after the mid-point numbers were seen. D40 still records that the origina
 
 `report/DECISIONS.md` was a stale copy holding only D01–D10; it was removed so that `docs/DECISIONS.md` is the single source of truth (`improvement_checklist.md` X0.3). No other file referenced it.
 
+## X2.5: LaBSE's long-paragraph collapse is pooling, not truncation (2026-11-28)
+
+The report left an open question: LaBSE is far weaker on `hi-en` (.231) than on `hi-hi` (.445), and X1.3 showed its accuracy collapsing on long gold paragraphs. Is that truncation, pooling, or representation? Chunking answers it (`analysis/x25_chunking.py` → `results/analysis/x25_chunking.csv`, `x25_chunking_by_length.csv`; D45 covers reinstating this).
+
+T3 `hi-en` Recall@1:
+
+| system | whole paragraph | chunk, max | chunk, mean of top two |
+|---|---:|---:|---:|
+| `labse` (`max_len` 256, 2-sentence chunks) | 0.231 | **0.354** | 0.298 |
+| `labse` (`max_len` 512, **1-sentence** chunks) | 0.231 | **0.404** | 0.392 |
+| `me5` (2-sentence chunks) | **0.597** | 0.546 | 0.551 |
+| `w2v` (1-sentence chunks) | 0.234 | 0.244 | 0.234 |
+| `ft` (1-sentence chunks) | 0.216 | 0.249 | 0.236 |
+
+**It is pooling, and truncation is ruled out three ways.** (a) Raising LaBSE's `max_len` from 256 to 512 leaves whole-paragraph Recall@1 *exactly* unchanged at 0.2311, while chunking at the same 512 lifts it to 0.4042 — if truncation were the cause, the larger window alone would have helped. (b) LaBSE truncates only **3.1%** of paragraphs at 256, far too few to explain a collapse from 0.496 to 0.049 across length buckets. (c) The collapse is concentrated in the long buckets and chunking repairs exactly those: at [175,250) LaBSE goes 0.039 → 0.302 and at [250,+) 0.049 → 0.488.
+
+**mE5 is the opposite case and is already fine.** It holds long-paragraph accuracy without chunking (0.512 at [250,+), 0.519 at [175,250)) and chunking slightly *hurts* it (.597 → .546), because an E5 paragraph embedding is trained for exactly this and pooling cleanly over 2 sentences throws away context it was using. So chunking is not a general improvement; it is a repair for an encoder whose sentence-level embedding does not survive being averaged over a long paragraph.
+
+**The static family gains almost nothing** (.234 → .244 for `w2v`, .216 → .249 for `ft`), which is the parity check the checklist asked for and a negative result worth reporting: the static weakness at T3 is not a pooling problem, consistent with X2.2 and X2.4 where static vectors contribute little to any T3 configuration.
+
+Practical consequence for the report: the best LaBSE configuration on T3 `hi-en` is now `labse` + sentence chunking at `max_len` 512 (.404), not .231, and D37's note that LaBSE's low T3 numbers were "accepted as a finding" must be qualified — the finding was that mean pooling over long paragraphs destroys the signal, and chunking recovers most of it. This is an `extended` row by D41 (a new component), so it never enters the family comparison under D07.
+
 ## X2.4: z-scored fusion helps, but mostly because BM25 is in the mix (2026-11-28)
 
 Three components per system, all scored against the same 10,240-paragraph pool: the direct dense run, its NLLB translate-test run, and BM25 over NLLB translations (`.7034`). Both fusion methods were **cross-fitted** on two folds (weight and RRF `k` chosen on one half, scored on the other, swapped, pooled), so every query is scored by parameters that never saw it (`analysis/x24_fusion.py` → `results/analysis/x24_fusion.{csv,grid.csv}`, `x24_fusion_summary.csv`).
