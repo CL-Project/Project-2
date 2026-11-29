@@ -94,6 +94,26 @@ Opened after the mid-point numbers were seen. D40 still records that the origina
 
 `report/DECISIONS.md` was a stale copy holding only D01–D10; it was removed so that `docs/DECISIONS.md` is the single source of truth (`improvement_checklist.md` X0.3). No other file referenced it.
 
+## X2.2: translate-test closes 78-83% of the T3 cross-lingual gap (2026-11-28)
+
+Implemented as `run_eval.py --translate-test`, which machine-translates the Hindi queries into English (NLLB-600M, the X2.1 winner), swaps them into the same pool via `xquad.with_queries`, and sets the pool's `query_lang` to the document language. That last step is the whole trick: every downstream path already branches on "same language", so translate-test automatically skips Procrustes for the static systems rather than needing a parallel code path. Results are logged under `<setting>_tt` with `mode=translate_test`, the model name and the cache file in the notes.
+
+T3 `hi-en` Recall@1 (`results/per_item/t3_xquad__<system>-tt__hi-en_tt.csv`):
+
+| system | hi-en direct | **hi-en translate-test** | en-en ceiling | gain | fraction of gap closed |
+|---|---:|---:|---:|---:|---:|
+| `w2v` | 0.234 | **0.446** | 0.499 | +0.212 | 80% |
+| `ft` | 0.216 | **0.458** | 0.523 | +0.242 | 79% |
+| `labse` | 0.231 | **0.440** | 0.485 | +0.209 | 83% |
+| `me5` | 0.597 | **0.844** | 0.913 | +0.247 | 78% |
+
+Two findings, both material for the report:
+
+1. **The cross-lingual penalty is mostly a query-side problem, not a representation problem.** Every system recovers about 80% of its own en-en ceiling simply by moving the query through MT. That reframes the X1.3 result: the penalty survived every length bucket because it was never about paragraph length, it was about the query side.
+2. **Translate-test collapses the static-versus-pretrained difference at T3.** Directly, `me5` is 0.36 above the static systems; with translate-test the three static/LaBSE rows land in a 0.018 band (0.440-0.458) and only `me5` separates (0.844). This is exactly the "parity" clause in the checklist's Ground rules working as intended — the MT step gives every family the same inference-time help — and it means the H1 gap analysis must report translate-test separately from the direct comparison, not pool them.
+
+Parity note for the report: `bm25_mt` is *already* a translate-test system (it translates and then matches lexically), so it gets no `_tt` row; combining the two flags raises. `muril` and `ft_ref` are left out of this pass as controls, and X2.2's checklist item names only w2v, ft, LaBSE and mE5.
+
 ## X2.1: NLLB-200 replaces opus-mt as the translation model (2026-11-28)
 
 `bm25_mt` on T3 was limited by its translator, not by BM25: X1.4 measured opus-mt at chrF++ 44.36 on FLORES and 47.90 on XQuAD. Adding NLLB-200-distilled-600M (`analysis/x21_mt_model_choice.py` → `results/analysis/x21_mt_model_choice.csv`):

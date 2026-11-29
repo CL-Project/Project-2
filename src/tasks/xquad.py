@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import json
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Iterable, Sequence
 
@@ -322,6 +322,23 @@ def build_pool(
         candidate_texts=[paragraph.text for paragraph in candidates],
         gold_indices=gold_indices,
     )
+
+
+def with_queries(pool: T3Pool, query_texts: Sequence[str], query_lang: str) -> T3Pool:
+    """Return ``pool`` with replaced query texts and language (X2.2 translate-test).
+
+    The candidate side, the gold indices and the query ids are untouched, so a
+    translated pool scores the *same* questions against the *same* paragraphs and
+    differs from the original only in the query strings.
+
+    Setting ``query_lang`` to the document language is what makes translate-test
+    skip Procrustes: every downstream path branches on "same language" and uses
+    no mapping, which is correct because the translated query already lives in
+    the target space.
+    """
+    if len(query_texts) != pool.n_queries:
+        raise ValueError(f"{len(query_texts)} query texts for {pool.n_queries} queries")
+    return replace(pool, query_texts=list(query_texts), query_lang=query_lang)
 
 
 def per_item_frame(pool: T3Pool, result: RetrievalResult) -> pd.DataFrame:

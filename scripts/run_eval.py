@@ -899,6 +899,41 @@ def run_t3_bm25(
     return frame, notes
 
 
+def translate_test_pool(
+    args: argparse.Namespace, pool: xquad.T3Pool, *, force: bool
+) -> tuple[xquad.T3Pool, dict[str, Any]]:
+    """Return the pool with its queries machine-translated into the document language (X2.2).
+
+    The translated queries are encoded and compared against the **unmapped**
+    document vectors, exactly as an en-en run would be, because the translated
+    query already lives in the document space.  That is achieved by setting the
+    pool's ``query_lang`` to the document language, which every downstream path
+    already branches on.
+    """
+    from src import mt as mt_module
+
+    if pool.query_lang == pool.doc_lang:
+        raise SystemExit(
+            f"translate-test is only defined across languages; {pool.setting!r} already matches"
+        )
+    if pool.query_lang != "hi":
+        raise SystemExit(
+            f"translate-test translates Hindi queries into {pool.doc_lang!r}; "
+            f"{pool.setting!r} has {pool.query_lang!r} queries"
+        )
+    model = getattr(args, "mt_model", None)
+    default_cache = PROCESSED_DIR / f"t3_tt_{pool.doc_lang}.tsv"
+    cache_path = mt_module.variant_cache_path(default_cache, model)
+    translations = mt_module.translate_cached(pool.query_texts, cache_path, force=force, model=model)
+    translated = xquad.with_queries(pool, translations, pool.doc_lang)
+    notes = {
+        "mode": "translate_test",
+        "mt_model": mt_module.resolve_settings(model)["name"],
+        "translation_cache": str(cache_path.relative_to(REPO_ROOT)),
+    }
+    return translated, notes
+
+
 def run_t3_static(
     args: argparse.Namespace, setting: str, pool: xquad.T3Pool, *, mode: str = "sif"
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
@@ -973,13 +1008,23 @@ def run_t3(
 
     for setting in settings:
         pool = xquad.build_pool(xquad_data, setting=setting, pools=pools)
+        translate_notes: dict[str, Any] = {}
+        if getattr(args, "translate_test", False):
+            pool, translate_notes = translate_test_pool(args, pool, force=args.force)
         tag = f"{setting}_avg" if args.ablation else setting
+        if translate_notes:
+            tag = f"{tag}_tt"
         LOGGER.info("T3 %s %s: %d queries, %d candidates", args.system, tag, pool.n_queries, pool.n_candidates)
 
         with results_log.timed() as timing:
             if args.system in ENCODER_SYSTEMS:
                 frame, notes = run_t3_encoder(args, setting, pool)
             elif args.system in ("bm25", "bm25_mt"):
+                if translate_notes and args.system == "bm25_mt":
+                    raise SystemExit(
+                        "bm25_mt already translates its queries; combining it with --translate-test "
+                        "would translate them twice"
+                    )
                 frame, notes = run_t3_bm25(args, setting, pool, force=args.force)
             else:
                 mode = "average" if args.ablation else "sif"
@@ -998,6 +1043,8 @@ def run_t3(
             seed=seed,
             cluster_by_gold=True,
         )
+        if translate_notes:
+            notes = {**notes, **translate_notes}
         note = _note_string(args, notes)
         note = f"{note} pool={pool.n_candidates} gold=240 ci_unit=gold_paragraph"
         for row in metric_rows:
@@ -1107,6 +1154,10 @@ def run_t3b_miracl(
         raise SystemExit(f"unknown T3b system {args.system!r}; known: {KNOWN_T3_SYSTEMS}")
     if args.system == "bm25_mt":
         raise SystemExit("bm25_mt is not defined on T3b: MIRACL-hi is monolingual Hindi")
+    if getattr(args, "translate_test", False):
+        raise SystemExit(
+            "t3b_miracl is monolingual Hindi; --translate-test is only defined for T3 hi-en"
+        )
 
     setting = "hi-hi"
     n_boot = int(tasks.get("bootstrap_samples", 1000))
@@ -1288,11 +1339,20 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="track recorded in the notes field (D41); does not affect the numbers",
     )
     parser.add_argument(
+        "--translate-test",
+        action="store_true",
+        help=(
+            "T3 only: machine-translate the queries into the document language and retrieve "
+            "against the unmapped document vectors (X2.2, logged under <setting>_tt)"
+        ),
+    )
+    parser.add_argument(
         "--mt-model",
         default=None,
         help=(
-            "bm25_mt only: translation model key from configs/models.yaml "
-            "(default: the frozen opus baseline; each model gets its own cache file, X2.1)"
+            "translation model key from configs/models.yaml for bm25_mt and "
+            "--translate-test (default: the frozen opus baseline; each model gets its own "
+            "cache file, X2.1)"
         ),
     )
     return parser.parse_args(argv)
