@@ -192,3 +192,43 @@ def test_invalid_k_rejected(toy_vectors):
         cosine_topk(queries, candidates, k=0)
     indices, _ = cosine_topk(queries, candidates, k=10_000, chunk=10)
     assert indices.shape == (queries.shape[0], candidates.shape[0])
+
+
+# --- X2.4: the full score matrix used by fusion -------------------------------
+
+
+def test_score_matrix_equals_a_dense_cosine_product():
+    from src.retrieval import score_matrix
+
+    rng = np.random.default_rng(3)
+    queries = rng.normal(size=(6, 5)).astype(np.float32)
+    candidates = rng.normal(size=(9, 5)).astype(np.float32)
+    got = score_matrix(queries, candidates, chunk=4)
+
+    def normalise(matrix):
+        norms = np.linalg.norm(matrix, axis=1, keepdims=True)
+        return matrix / np.where(norms > 0, norms, 1.0)
+
+    expected = normalise(queries) @ normalise(candidates).T
+    np.testing.assert_allclose(got, expected, rtol=0, atol=1e-6)
+
+
+def test_score_matrix_chunking_does_not_change_values():
+    from src.retrieval import score_matrix
+
+    rng = np.random.default_rng(4)
+    queries = rng.normal(size=(7, 4)).astype(np.float32)
+    candidates = rng.normal(size=(5, 4)).astype(np.float32)
+    np.testing.assert_allclose(
+        score_matrix(queries, candidates, chunk=1),
+        score_matrix(queries, candidates, chunk=100),
+        rtol=0,
+        atol=1e-7,
+    )
+
+
+def test_score_matrix_rejects_a_dimension_mismatch():
+    from src.retrieval import score_matrix
+
+    with pytest.raises(ValueError, match="dimension mismatch"):
+        score_matrix(np.zeros((2, 3), dtype=np.float32), np.zeros((2, 4), dtype=np.float32))

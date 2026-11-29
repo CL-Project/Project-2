@@ -151,6 +151,35 @@ def _column_block_size(rows: int, block_limit: int = _MAX_BLOCK_ELEMENTS) -> int
     return max(1, block_limit // max(1, rows))
 
 
+def score_matrix(
+    queries: ArrayLike,
+    candidates: ArrayLike,
+    *,
+    chunk: int = DEFAULT_CHUNK,
+) -> NDArray[np.float32]:
+    """Return the full ``(n_queries, n_candidates)`` cosine matrix, row by row.
+
+    Unlike :func:`cosine_topk` this keeps every score, because fusion (X2.4)
+    needs to combine two systems' scores rather than their top-k.  Memory is
+    still bounded by ``chunk``: a block of queries is scored against the whole
+    candidate set at once.  Row and column L2 normalisation is applied here, so
+    callers may pass raw vectors.
+    """
+    query = _l2_normalize(_as_matrix(queries, "queries"))
+    candidate = _l2_normalize(_as_matrix(candidates, "candidates"))
+    if query.shape[1] != candidate.shape[1]:
+        raise ValueError(
+            f"dimension mismatch: queries {query.shape[1]} vs candidates {candidate.shape[1]}"
+        )
+    if chunk < 1:
+        raise ValueError("chunk must be >= 1")
+
+    scores = np.empty((query.shape[0], candidate.shape[0]), dtype=np.float32)
+    for row_start, row_stop in _row_blocks(query.shape[0], chunk):
+        scores[row_start:row_stop] = query[row_start:row_stop] @ candidate.T
+    return scores
+
+
 def cosine_topk(
     queries: ArrayLike,
     candidates: ArrayLike,

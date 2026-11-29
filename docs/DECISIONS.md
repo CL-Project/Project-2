@@ -94,6 +94,25 @@ Opened after the mid-point numbers were seen. D40 still records that the origina
 
 `report/DECISIONS.md` was a stale copy holding only D01–D10; it was removed so that `docs/DECISIONS.md` is the single source of truth (`improvement_checklist.md` X0.3). No other file referenced it.
 
+## X2.4: z-scored fusion helps, but mostly because BM25 is in the mix (2026-11-28)
+
+Three components per system, all scored against the same 10,240-paragraph pool: the direct dense run, its NLLB translate-test run, and BM25 over NLLB translations (`.7034`). Both fusion methods were **cross-fitted** on two folds (weight and RRF `k` chosen on one half, scored on the other, swapped, pooled), so every query is scored by parameters that never saw it (`analysis/x24_fusion.py` → `results/analysis/x24_fusion.{csv,grid.csv}`, `x24_fusion_summary.csv`).
+
+| system | direct | translate-test | BM25 | best single | **z-score fusion** | gain over best single | X1.1 oracle | fraction of oracle |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `me5` | 0.597 | 0.844 | 0.703 | 0.844 | **0.871** | +0.028 | 0.906 | 96% |
+| `labse` | 0.231 | 0.440 | 0.703 | 0.703 | **0.729** | +0.025 | 0.764 | 95% |
+| `ft` | 0.216 | 0.458 | 0.703 | 0.703 | **0.715** | +0.012 | 0.756 | 95% |
+| `w2v` | 0.235 | 0.446 | 0.703 | 0.703 | **0.720** | +0.017 | 0.755 | 95% |
+
+**Read this carefully, because the headline is smaller than it looks.** Fusion reaches 95-96% of the per-query oracle, which sounds excellent, but the gain over the *best single component* is only +0.012 to +0.028, and for `labse`, `ft` and `w2v` the best single component is BM25. Their own dense representations — direct or translate-test — lose to BM25 alone, so the fusion is mostly "BM25 plus a little dense signal", not evidence that static vectors contribute usefully to a hybrid. Only `me5` has a dense component (translate-test, 0.844) that beats BM25, and only for `me5` is the fusion clearly better than both.
+
+This also means **fusion does not narrow the family gap**: `me5` fused is 0.871 against 0.715-0.729 for the others, a 0.14-0.16 gap, versus 0.13-0.16 before. The X2.2 finding that translate-test collapses the static-versus-pretrained difference does *not* survive adding BM25 as a component, because BM25 contributes equally to all four and therefore cancels out of the difference.
+
+RRF is decisively worse than z-scored fusion everywhere (0.544-0.841 against 0.715-0.871) and always chose its smallest `k` (10-20), i.e. it wants a sharp top-rank emphasis. The z-score weights are informative: `me5` chose 0.2-0.3 on BM25 while the static systems chose 0.7-0.8, which is exactly the "dense is weaker here" pattern above.
+
+Implementation notes: `src/fusion.py` (RRF and per-query z-scored weighted sum, 19 tests) and `retrieval.score_matrix` (the full-matrix path that was missing; before this every retrieval helper returned ranks or top-k). Z-scoring is **per query**, not global, otherwise a component with a wider score range would dominate through scale alone. Components must share one candidate pool and a shape mismatch raises, because fusing runs over differently sized pools is meaningless. The checklist's "at most three tuned parameters" is respected: RRF tunes one (`k`), z-score tunes the dense-versus-BM25 weight with the direct and translate-test weights tied, which is seven configurations.
+
 ## X2.3: BM25 tuning buys a length artefact, not relevance (2026-11-28)
 
 Cross-fitted as the checklist requires (2 folds by seeded permutation; choose `k1`/`b`/stopwords on one fold, score the other, swap, pool), over `k1` in {0.9, 1.2, 1.5, 2.0} × `b` in {0.25, 0.35, 0.5, 0.65, 0.75, 0.9} × {no stopwords, 24 Hindi function words} = 48 configurations (`analysis/x23_bm25_tuning.py` → `results/analysis/x23_bm25_grid.csv`, `x23_bm25_tuning.csv`).
