@@ -94,6 +94,35 @@ Opened after the mid-point numbers were seen. D40 still records that the origina
 
 `report/DECISIONS.md` was a stale copy holding only D01–D10; it was removed so that `docs/DECISIONS.md` is the single source of truth (`improvement_checklist.md` X0.3). No other file referenced it.
 
+## X2.1: NLLB-200 replaces opus-mt as the translation model (2026-11-28)
+
+`bm25_mt` on T3 was limited by its translator, not by BM25: X1.4 measured opus-mt at chrF++ 44.36 on FLORES and 47.90 on XQuAD. Adding NLLB-200-distilled-600M (`analysis/x21_mt_model_choice.py` → `results/analysis/x21_mt_model_choice.csv`):
+
+| model | FLORES dev | FLORES devtest | XQuAD | chrF++ gain over opus (dev) |
+|---|---:|---:|---:|---:|
+| opus-mt (frozen baseline) | 44.93 | 43.82 | 47.90 | — |
+| **NLLB-200-distilled-600M** | **63.18** | **62.44** | **66.31** | **+18.25** |
+
+Selected on **FLORES dev only**, per D42. The gain holds on devtest (+18.62) and independently on XQuAD (+18.41), and only **2.5%** of NLLB's XQuAD translations are identical to opus's, so this is a different model rather than a near-copy. FLORES is NLLB's own benchmark, so the size of the gain there is optimistic; XQuAD is the cleaner check and it agrees.
+
+Effect on T3 `hi-en` (`results/per_item/t3_xquad__bm25_mt-nllb__hi-en.csv`):
+
+| system | Recall@1 | Recall@5 | MRR |
+|---|---:|---:|---:|
+| `bm25_mt` (opus, frozen) | 0.399 | 0.550 | 0.471 |
+| `bm25_mt-nllb` (tuned) | **0.703** | **0.834** | **0.763** |
+
+**+.304 Recall@1**, far above the 0.018 effect-size floor, and it now beats `me5` (0.597) with a purely lexical retriever. The gap to the BM25 en-en ceiling of .835 is 0.132 at Recall@1. This is a `tuned` row and never modifies the frozen one.
+
+Implementation notes, all tested (`tests/test_mt_models.py`):
+
+- `src/mt.py` now resolves three families (opus, nllb, indictrans) with defaults filled so that two models can never share a settings dict; the module-level translator is reused only when the settings match, and the model name is part of them.
+- NLLB needs `src_lang` on the tokenizer and a forced `eng_Latn` decoder start. A missing target token **raises** instead of generating, because otherwise NLLB silently translates into the wrong language.
+- Every model gets its own cache file (`variant_cache_path`), and using the baseline's file with a named model **raises**. The cache records no model id, so the alternative was silently serving opus translations under NLLB's name.
+- `run_eval.py` gained `--mt-model`; the run's notes record `mt_model=` and `translation_cache=`.
+
+**Licences (checked on the model cards, not assumed).** NLLB-200 distilled is **cc-by-nc-4.0** — non-commercial, which is fine for a course project but must be stated in the report's limitations; it is not gated. IndicTrans2 is **mit** but **gated**, so access must be requested by a human before a download can succeed (AGENTS.md §14); it is configured but not run. The 1.3B NLLB and IndicTrans2 rows are left for X2.1's "if it helps" step and are not needed for the result above.
+
 ## X1.6: seed variance and the effect-size floor (2026-11-28)
 
 D09 promised the run-to-run spread rather than a bit-exactness claim. Measured by retraining at seeds 43-45 into separate `--static-root`s (`analysis/x16_train_seeds.sh`, 12 models, each root trimmed of its n-gram tables because evaluation never loads them under D26) and re-scoring T1 `hi-en` and T3 `hi-en` (`analysis/x16_seed_variance.py` → `results/analysis/x16_seed_variance.{csv,json,raw.csv}`):

@@ -138,18 +138,22 @@ def run_t2_bm25_mt(
     if setting != "hi-en":
         raise SystemExit("bm25_mt on T2 is only defined for the hi-en direction")
 
-    from src.mt import translate_cached
+    from src import mt as mt_module
     from src.rankers import bm25_rank
 
     processed = REPO_ROOT / "data" / "processed"
-    cache_path = processed / "flores_hi2en.tsv"
-    translations = translate_cached(pool.query_texts, cache_path, force=force)
+    model = getattr(args, "mt_model", None)
+    cache_path = mt_module.variant_cache_path(processed / "flores_hi2en.tsv", model)
+    translations = mt_module.translate_cached(pool.query_texts, cache_path, force=force, model=model)
     if len(translations) != pool.n_queries:
         raise RuntimeError(f"{len(translations)} translations for {pool.n_queries} queries")
 
     result = bm25_rank(translations, pool.candidate_texts, pool.gold_indices, lang="en")
     frame = parallel.per_item_frame(pool, result)
-    return frame, {"translation_cache": str(cache_path.relative_to(REPO_ROOT))}
+    return frame, {
+        "translation_cache": str(cache_path.relative_to(REPO_ROOT)),
+        "mt_model": mt_module.resolve_settings(model)["name"],
+    }
 
 
 def run_t2(
@@ -877,11 +881,16 @@ def run_t3_bm25(
     elif args.system == "bm25_mt":
         if (query_lang, doc_lang) != ("hi", "en"):
             raise SystemExit("bm25_mt on T3 is only defined for the hi-en setting")
-        from src.mt import translate_cached
+        from src import mt as mt_module
 
-        cache_path = PROCESSED_DIR / "xquad_hi2en.tsv"
-        queries = translate_cached(pool.query_texts, cache_path, force=force)
-        notes = {"system_kind": "bm25_over_mt", "translation_cache": str(cache_path.relative_to(REPO_ROOT))}
+        model = getattr(args, "mt_model", None)
+        cache_path = mt_module.variant_cache_path(PROCESSED_DIR / "xquad_hi2en.tsv", model)
+        queries = mt_module.translate_cached(pool.query_texts, cache_path, force=force, model=model)
+        notes = {
+            "system_kind": "bm25_over_mt",
+            "translation_cache": str(cache_path.relative_to(REPO_ROOT)),
+            "mt_model": mt_module.resolve_settings(model)["name"],
+        }
     else:
         raise SystemExit(f"unknown T3 BM25 system {args.system!r}")
 
@@ -1277,6 +1286,14 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         choices=("frozen", "tuned", "extended"),
         default=None,
         help="track recorded in the notes field (D41); does not affect the numbers",
+    )
+    parser.add_argument(
+        "--mt-model",
+        default=None,
+        help=(
+            "bm25_mt only: translation model key from configs/models.yaml "
+            "(default: the frozen opus baseline; each model gets its own cache file, X2.1)"
+        ),
     )
     return parser.parse_args(argv)
 

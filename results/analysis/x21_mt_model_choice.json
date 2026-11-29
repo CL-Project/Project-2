@@ -1,0 +1,31 @@
+{
+  "selection_metric": "flores_dev_chrf (D42: dev selects, devtest reports)",
+  "selected": "nllb600m",
+  "rows": [
+    {
+      "model": "opus",
+      "family": "opus",
+      "flores_dev_chrf": 44.934717276333075,
+      "flores_dev_median": 44.16193401188868,
+      "flores_devtest_chrf": 43.82163234639214,
+      "flores_devtest_median": 43.00339261299942,
+      "selected_on": "flores_dev_chrf",
+      "xquad_chrf": 47.90499629631411,
+      "xquad_median": 46.42734539971039,
+      "runtime_s": 1.5
+    },
+    {
+      "model": "nllb600m",
+      "family": "nllb",
+      "flores_dev_chrf": 63.184921976001675,
+      "flores_dev_median": 63.645707513840286,
+      "flores_devtest_chrf": 62.44069095736694,
+      "flores_devtest_median": 62.12286268648593,
+      "selected_on": "flores_dev_chrf",
+      "xquad_chrf": 66.31081051241844,
+      "xquad_median": 65.87929622845587,
+      "xquad_identical_to_opus": 0.0252,
+      "runtime_s": 177.8
+    }
+  ]
+}

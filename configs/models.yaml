@@ -7,7 +7,19 @@ encoders:
   muril:      {hf_id: google/muril-base-cased,                   max_len: 512, fp16: true, pooling: mean, batch_size: 32}
 baselines:
   bm25:       {k1: 1.5, b: 0.75}   # rank_bm25 defaults, no stemming, no stopword list (S17)
-  mt:         {hf_id: Helsinki-NLP/opus-mt-hi-en, fp16: true, num_beams: 4, max_length: 256, batch_size: 32}
+  mt:         {hf_id: Helsinki-NLP/opus-mt-hi-en, family: opus, fp16: true, num_beams: 4, max_length: 256, batch_size: 32}
+  # X2.1 candidates. Licences checked on the model cards 2026-11-28:
+  #   NLLB-200 distilled: cc-by-nc-4.0 (non-commercial; fine for a course
+  #     project, must be stated in the report); not gated.
+  #   IndicTrans2: mit, but gated=auto, so access must be requested by a human
+  #     before the download can succeed (AGENTS.md section 14).
+  # NLLB needs src_lang on the tokenizer and a forced eng_Latn start token;
+  # IndicTrans2 needs trust_remote_code plus its own pre/post-processing. Both
+  # are handled in src/mt.py, keyed on `family`.
+  mt_alternatives:
+    nllb600m:    {hf_id: facebook/nllb-200-distilled-600M, family: nllb, fp16: true, num_beams: 4, max_length: 256, batch_size: 32, src_lang: hin_Deva, tgt_lang: eng_Latn}
+    nllb1b3:     {hf_id: facebook/nllb-200-distilled-1.3B, family: nllb, fp16: true, num_beams: 4, max_length: 256, batch_size: 16, src_lang: hin_Deva, tgt_lang: eng_Latn}
+    indictrans2: {hf_id: ai4bharat/indictrans2-indic-en-1B, family: indictrans, fp16: true, num_beams: 4, max_length: 256, batch_size: 8, src_lang: hin_Deva, tgt_lang: eng_Latn}
 static:
   dim: 300
   vocab_cap: 200000
