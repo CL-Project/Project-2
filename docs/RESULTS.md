@@ -428,3 +428,69 @@ training text, against **24.0%** for a control of 2,000 held-out
 `distractor`-shard paragraphs. The relevant rate is the one that bounds score
 inflation. T3 itself is unaffected: its pool comes from the `distractor` shard,
 which is disjoint from `train` by article id (D04).
+
+## Second phase, Tier 2 interventions (2026-11-28)
+
+All rows are `tuned` or `extended` and never modify a frozen row (D41). Detail
+and reasoning in `docs/DECISIONS.md` under each X-item.
+
+### The one large gain: a better translator (X2.1)
+
+| model | FLORES dev | FLORES devtest | XQuAD |
+| --- | ---: | ---: | ---: |
+| opus-mt (frozen baseline) | 44.93 | 43.82 | 47.90 |
+| **NLLB-200-distilled-600M** | **63.18** | **62.44** | **66.31** |
+
+Selected on FLORES dev only (D42). On T3 `hi-en`, `bm25_mt` with NLLB reaches
+Recall@1 **0.703** against 0.399 with opus: a purely lexical retriever now beats
+`me5` (0.597). NLLB is CC-BY-NC-4.0, which is fine for this project but is
+stated in the limitations.
+
+### Translate-test closes most of the cross-lingual gap (X2.2)
+
+| system | hi-en direct | **hi-en translate-test** | en-en ceiling | fraction of gap closed |
+| --- | ---: | ---: | ---: | ---: |
+| `w2v` | 0.234 | **0.446** | 0.499 | 80% |
+| `ft` | 0.216 | **0.458** | 0.523 | 79% |
+| `labse` | 0.231 | **0.440** | 0.485 | 83% |
+| `me5` | 0.597 | **0.844** | 0.913 | 78% |
+
+Every system recovers about 80% of its own en–en ceiling by moving the query
+through MT, so the cross-lingual penalty is mostly a query-side problem. It also
+collapses the static-versus-pretrained difference into a 0.018 band with only
+`me5` separating.
+
+### Chunking repairs LaBSE, not mE5 and not the static family (X2.5)
+
+| system | whole paragraph | best chunked | note |
+| --- | ---: | ---: | --- |
+| `labse` | 0.231 | **0.404** | 1-sentence chunks, `max_len` 512 |
+| `me5` | **0.597** | 0.551 | chunking hurts: it is already paragraph-trained |
+| `w2v` | 0.234 | 0.244 | no meaningful gain |
+| `ft` | 0.216 | 0.249 | no meaningful gain |
+
+`max_len` 512 with whole paragraphs leaves LaBSE *exactly* unchanged (0.2311),
+and it truncates only 3.1% of paragraphs, so the collapse is pooling, not
+truncation.
+
+### Fusion: real but small, and mostly BM25 (X2.4)
+
+| system | best single component | z-score fusion | gain | oracle |
+| --- | ---: | ---: | ---: | ---: |
+| `me5` | 0.844 (translate-test) | **0.871** | +0.028 | 0.906 |
+| `labse` | 0.703 (BM25) | **0.729** | +0.025 | 0.764 |
+| `ft` | 0.703 (BM25) | **0.715** | +0.012 | 0.756 |
+| `w2v` | 0.703 (BM25) | **0.720** | +0.017 | 0.755 |
+
+95–96% of the oracle, but for `labse`, `ft` and `w2v` the best single component
+*is* BM25, so the fusion is BM25 plus a little dense signal. It does not narrow
+the family gap, because BM25 contributes equally to all four.
+
+### Rejected: tuned BM25 (X2.3)
+
+The 48-configuration cross-fit picked the lowest `b` everywhere and lifted
+`en-en` Recall@1 from 0.835 to 0.853. It was rejected: within the shortest gold
+paragraphs, where a length bonus cannot apply, the frozen `b=0.75` is better
+(0.832 versus 0.761), and the whole gain sits in the longest bucket (0.634
+versus 0.927). It is a length artefact of the D33 pool mismatch, not relevance.
+`baselines.bm25` is unchanged and no `bm25-tuned` rows are logged.
