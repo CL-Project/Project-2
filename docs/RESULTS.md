@@ -163,8 +163,17 @@ Acc@1 = 0.451 [0.431, 0.472], `ft` 0.417 [0.395, 0.440].
 - **The Hindi corpus is the binding constraint.** It yields 140,590 vocabulary
   types against English's 147,988, and the shared pool is 98,069 Hindi words.
   `ft_ref`, trained on a much larger corpus, beats both our systems on T1 as
-  expected; that comparison is a corpus-size effect at least as much as a
-  subword effect, and must be described that way.
+  expected. **X1.5 measured what that comparison actually contains, and it is not
+  a corpus-size effect**: fitting our own Procrustes on the *unaligned* released
+  wiki vectors (same data and training as `ft_ref`, no released alignment) gives
+  T1 `hi-en` P@1 = 0.4540 against `ft_ref` 0.4829 and our `ft` 0.3299. Data and
+  training setup account for +0.1241 [0.0967, 0.1509], i.e. 81% of the +0.1529
+  total gap, and the alignment method (released RCSLS versus our Procrustes) for
+  the remaining −0.0288 [−0.0494, −0.0075]. Corpus size is therefore still
+  confounded with training setup and is not isolated by this comparison; the
+  scaling curve (X3.6) is the experiment that would isolate it. Until then the
+  report must say "data and training setup", not "corpus size"
+  (`docs/DECISIONS.md`, X1.5; `results/analysis/x15_ft_ref_decomposition.csv`).
 
 ### Scope review against the pre-registered cut list (Appendix C)
 
@@ -286,10 +295,17 @@ Recall@10 are the MIRACL cut-offs; a rank below 10 contributes 0 to MRR@10.
 
 ### Freeze (S32)
 
-From this checkpoint on: **no new systems and no re-runs except bug fixes
-recorded in `docs/DECISIONS.md`.** The T1, T2, T3 and T3b numbers above are the
-experiment set the analyses (S34 to S45) read. `ft_cc`, the chunked-LaBSE
-ablation and S42 A7 remain optional and are not run before the freeze.
+The T1, T2, T3 and T3b numbers above are the mid-point experiment set and are
+now the `frozen` track: **they are never modified.** They remain the reference
+rows the analyses (S34 to S45) read, and the D07 selection rule is applied to
+them. `ft_cc`, the chunked-LaBSE ablation and S42 A7 were not run before the
+freeze.
+
+D41 opened a **second phase** after these numbers were seen. Tuning is allowed,
+but a re-run under different settings is a new `tuned` row in its own
+`results/per_item/<task>__<system>-<tag>__<setting>.csv` file, and a new
+component or system class is an `extended` row in separate tables. Neither
+overwrites a frozen row. See `docs/DECISIONS.md` D41–D46.
 
 ### Reproduce
 
@@ -310,3 +326,105 @@ uv run python scripts/make_table.py --task t3_xquad
 uv run python scripts/make_table.py --task t3b_miracl
 ```
 
+
+## Second phase, Tier 1 diagnostics (2026-11-28)
+
+Free analyses computed from the frozen per-item files; no retrieval was re-run,
+so none of these can change a frozen number. Full detail in
+`docs/DECISIONS.md` (X1.5, X1.6, X1.7) and `results/analysis/`.
+
+### Oracle and the ceiling for fusion (X1.1)
+
+The per-query minimum rank over {`me5`, `bm25_mt`, `labse`, `w2v`, `ft`} is the
+best any fusion of these five could do.
+
+| T3 `hi-en` | R@1 | R@5 | R@10 | R@20 | R@50 | R@100 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `me5` (best single) | 0.597 | 0.776 | 0.828 | 0.866 | 0.924 | 0.949 |
+| `bm25_mt` | 0.399 | 0.550 | 0.609 | 0.665 | 0.725 | 0.765 |
+| oracle over the five | **0.744** | 0.882 | 0.914 | 0.935 | 0.961 | 0.979 |
+
+So fusion has about 0.15 of Recall@1 headroom at T3, and a reranker over `mE5`
+is capped by its R@20 = 0.866. On T3b MIRACL the oracle is R@1 0.900 against
+`me5` 0.797, and R@10 0.997 against 0.980, i.e. almost nothing left to gain.
+Strict wins are reported with ties counted separately; 51% of T3 queries are
+ties between the five systems (`results/analysis/x11_oracle_recall.csv`).
+
+### Intervals resample the gold paragraph, not the question (X1.2, D43)
+
+1,190 questions share 240 gold paragraphs. Resampling questions understates the
+interval: the median T3 interval is **1.42× wider** under the cluster bootstrap
+(max 1.88×), and T3b is unchanged (ratio 0.99) because its gold passages are
+nearly unique, which is the correct behaviour.
+
+| system | T3 `hi-en` Recall@1 | question-level 95% CI | **gold-paragraph 95% CI** |
+| --- | ---: | --- | --- |
+| `me5` | 0.597 | [0.568, 0.624] | **[0.547, 0.643]** |
+| `bm25_mt` | 0.399 | [0.371, 0.426] | **[0.360, 0.440]** |
+| `labse` | 0.231 | [0.204, 0.254] | **[0.191, 0.272]** |
+| `muril` | 0.098 | [0.082, 0.114] | **[0.074, 0.124]** |
+
+Every point estimate is unchanged; the cluster rows are logged under the
+setting suffix `_cicluster` (`results/analysis/x12_cluster_ci.csv`).
+
+### Length does not explain T3, and does not explain the cross-lingual penalty (X1.3)
+
+Ranking all 10,240 candidates by paragraph length alone reaches R@1 = 0.0084
+(longest first) and 0.0101 (shortest first) against a chance of 0.0001 and a
+median gold rank of about 2,200. The D33 gold/distractor length mismatch
+therefore speeds up the easy end of the task slightly but does not leak the
+answer. The cross-lingual penalty (en–en minus hi–en) survives inside **every**
+length bucket: `me5` 0.29–0.38, `labse` 0.18–0.32, `w2v` 0.15–0.41, `ft`
+0.16–0.51. The curve is non-monotone and largest for the *shortest* gold
+paragraphs (`me5` 0.602 in [25,75) versus 0.512 in [250,+); `labse` 0.496 versus
+0.049), which points at long-paragraph pooling and truncation rather than a
+monotone "long documents are harder" story
+(`results/analysis/x13_*.csv`).
+
+### Machine translation quality (X1.4)
+
+opus-mt `hi→en` scores **chrF++ 47.90** on the XQuAD questions and **44.36** on
+FLORES (median 46.4 / 43.6, p10 27.3 / 29.6). These are the baselines X2.1 must
+beat. The 14.5% `bm25_mt` failure rate reproduces exactly (172 of 1,190), and
+those failures do have worse translations (mean chrF++ 37.5 versus 49.4), but
+they are not mostly mechanical: no untranslated Devanagari, no empty outputs,
+no truncation, and 41 of 172 (24%) are attributable to a sense shift. The
+remaining 128 need human reading and are left unlabelled rather than guessed
+(`results/analysis/x14_t3_translations_labeled.csv`).
+
+### `ft_ref` decomposition (X1.5)
+
+| system | T1 `hi-en` P@1 | 95% CI |
+| --- | ---: | --- |
+| `ft` (ours, Procrustes) | 0.3299 | [0.3066, 0.3553] |
+| unaligned released wiki + **our** Procrustes | 0.4540 | [0.4280, 0.4801] |
+| `ft_ref` (released, RCSLS) | 0.4829 | [0.4588, 0.5076] |
+
+Paired: data and training **+0.1241** [0.0967, 0.1509], 81% of the total
++0.1529; alignment method **−0.0288** [−0.0494, −0.0075] in `ft_ref`'s favour.
+The gap is not a corpus-size effect and the report must say "data and training
+setup". Leakage check: raw cosine top-1 is 0.373 on the MUSE train dictionary
+and 0.545 on the held-out test dictionary, the opposite of leakage.
+
+### Seed variance (X1.6) and the effect-size floor
+
+| system | task | metric | seed 42 | seeds 43–45 mean | sd | spread |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| `w2v` | T1 P@1 | 0.3759 | 0.3628 | 0.0024 | **0.004** |
+| `ft` | T1 P@1 | 0.3361 | 0.3333 | 0.0036 | 0.006 |
+| `w2v` | T3 R@1 | 0.2345 | 0.2199 | 0.0068 | 0.013 |
+| `ft` | T3 R@1 | 0.2160 | 0.2199 | 0.0032 | 0.006 |
+
+**Effect-size floor 0.018** (largest spread, `ft` T1 P@5). A tuned gain below
+about 0.02 at T1 or 0.01 at T3 is not distinguishable from retraining noise.
+The frozen seed-42 rows sit inside this noise, so they are a draw from the
+distribution rather than a fixed reference.
+
+### T3b contamination (X1.7, D46)
+
+With the S28 8-token shingle rule, **81.0%** of the 20,734 T3b pool passages and
+**90.6%** of the 734 judged-relevant ones share a shingle with the static
+training text, against **24.0%** for a control of 2,000 held-out
+`distractor`-shard paragraphs. The relevant rate is the one that bounds score
+inflation. T3 itself is unaffected: its pool comes from the `distractor` shard,
+which is disjoint from `train` by article id (D04).
