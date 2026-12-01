@@ -1,0 +1,7 @@
+arm,fit_on,scored_on,n_fit,n_scored,top1
+fixed_map_all_pairs,all,all,7894,7894,0.3349379275399037
+fixed_map_all_pairs,all,one_to_one,7894,1792,0.4174107142857143
+fixed_map_all_pairs,all,ambiguous,7894,6102,0.3107177974434612
+clean_map,one_to_one,all,1792,7894,0.2650114010640993
+clean_map,one_to_one,ambiguous,1792,6102,0.134546050475254
+clean_map,one_to_one,one_to_one,1792,1792,0.7092633928571429

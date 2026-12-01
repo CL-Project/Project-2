@@ -10,15 +10,59 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
+from types import SimpleNamespace
+
 from src.embeddings.align import (
     apply_mapping,
+    clean_dictionary,
     fit_mapping,
     is_orthogonal,
     l2_normalize,
     procrustes,
+    procrustes_centred,
     read_pairs,
+    refine_mapping,
     seed_accuracy,
 )
+
+
+def _random_orthonormal_rows(rng: np.random.Generator, rows: int, dim: int) -> np.ndarray:
+    """Return ``rows`` random rows, unit-normalised (a stand-in for word vectors)."""
+    return l2_normalize(rng.normal(size=(rows, dim)))
+
+
+def _random_rotation(rng: np.random.Generator, dim: int) -> np.ndarray:
+    """Return a random orthogonal matrix via the QR of a Gaussian matrix."""
+    matrix, _ = np.linalg.qr(rng.normal(size=(dim, dim)))
+    return matrix.astype(np.float32)
+
+
+def _fake_vectors(rng: np.random.Generator, count: int, dim: int):
+    """Return a minimal ``word -> vector`` mapping object for refinement tests."""
+    words = [f"w{index:03d}" for index in range(count)]
+    matrix = _random_orthonormal_rows(rng, count, dim)
+    return _VectorTable({word: matrix[index] for index, word in enumerate(words)})
+
+
+class _VectorTable:
+    """The small slice of the gensim KeyedVectors interface that refinement uses."""
+
+    def __init__(self, table: dict[str, np.ndarray]) -> None:
+        self._table = table
+        self.vector_size = int(next(iter(table.values())).shape[0])
+
+    @property
+    def key_to_index(self) -> dict[str, int]:
+        return {word: index for index, word in enumerate(self._table)}
+
+    def __contains__(self, word: object) -> bool:
+        return word in self._table
+
+    def __getitem__(self, word: str) -> np.ndarray:
+        return self._table[word]
+
+    def __setitem__(self, word: str, value: np.ndarray) -> None:
+        self._table[word] = value
 
 
 def test_procrustes_on_identical_vectors_returns_identity():
@@ -151,3 +195,110 @@ def test_seed_accuracy_is_low_with_the_wrong_direction(synthetic_embeddings):
     accuracy = seed_accuracy(source_vectors, target_vectors, pairs, mapping.T, top_k=1)
 
     assert accuracy < 0.5
+
+
+# --- X3.3: dictionary cleaning, centring and refinement ------------------------
+
+
+def test_one_to_one_cleaning_drops_shared_sources_and_targets():
+    pairs = [("a", "x"), ("a", "y"), ("b", "y"), ("c", "z"), ("d", "w")]
+    # "a" has two targets and "y" has two sources, so only (c, z) and (d, w) survive.
+    assert clean_dictionary(pairs, strategy="one_to_one") == [("c", "z"), ("d", "w")]
+
+
+def test_drop_shared_target_keeps_targets_shared_by_several_sources():
+    pairs = [("a", "x"), ("a", "y"), ("b", "y"), ("c", "z")]
+    # "a" is dropped for having two targets; "y" being shared by b does not matter.
+    assert clean_dictionary(pairs, strategy="drop_shared_target") == [("b", "y"), ("c", "z")]
+
+
+def test_cleaning_can_be_disabled():
+    pairs = [("a", "x"), ("a", "y")]
+    assert clean_dictionary(pairs, strategy="none") == pairs
+
+
+def test_cleaning_preserves_input_order():
+    pairs = [("c", "z"), ("a", "x"), ("b", "y")]
+    assert clean_dictionary(pairs, strategy="one_to_one") == pairs
+
+
+def test_cleaning_rejects_an_unknown_strategy():
+    with pytest.raises(ValueError, match="unknown strategy"):
+        clean_dictionary([("a", "x")], strategy="magic")
+
+
+def test_cleaning_fails_loudly_if_it_leaves_too_few_pairs():
+    with pytest.raises(ValueError, match="cannot fit an orthogonal mapping"):
+        clean_dictionary([("a", "x"), ("a", "y")], strategy="one_to_one")
+
+
+def test_centred_procrustes_is_orthogonal_and_recovers_a_rotation():
+    rng = np.random.default_rng(0)
+    source = _random_orthonormal_rows(rng, 400, 8)
+    rotation = _random_rotation(rng, 8)
+    target = source @ rotation
+    mapping = procrustes_centred(source, target)
+    assert is_orthogonal(mapping)
+    # A pure rotation with no offset should still be recovered after centring.
+    np.testing.assert_allclose(apply_mapping(source, mapping), target, atol=1e-4)
+
+
+def test_centred_procrustes_rejects_mismatched_shapes():
+    with pytest.raises(ValueError, match="same shape"):
+        procrustes_centred(np.zeros((4, 3), dtype=np.float32), np.zeros((5, 3), dtype=np.float32))
+
+
+def test_refinement_with_zero_iterations_returns_the_input_mapping():
+    rng = np.random.default_rng(1)
+    mapping = _random_rotation(rng, 6)
+    source = _fake_vectors(rng, 20, 6)
+    target = _fake_vectors(rng, 20, 6)
+    returned, history = refine_mapping(
+        source,
+        target,
+        [],
+        mapping,
+        source_candidates=list(source.key_to_index),
+        target_candidates=list(target.key_to_index),
+        iterations=0,
+    )
+    assert history == []
+    np.testing.assert_allclose(returned, mapping)
+
+
+def test_refinement_improves_or_holds_a_recoverable_rotation():
+    """Refinement must not destroy a mapping it is given a perfect seed for."""
+    rng = np.random.default_rng(2)
+    rotation = _random_rotation(rng, 8)
+    source = _fake_vectors(rng, 60, 8)
+    # Build a target vocabulary that is exactly the rotated source vocabulary.
+    target = _fake_vectors(rng, 60, 8)
+    for word, index in list(target.key_to_index.items()):
+        target[word] = apply_mapping(source[word][None, :], rotation)[0]
+
+    before = procrustes(
+        np.vstack([source[word] for word in source.key_to_index]),
+        np.vstack([target[word] for word in target.key_to_index]),
+    )
+    refined, history = refine_mapping(
+        source,
+        target,
+        [],
+        before,
+        source_candidates=list(source.key_to_index),
+        target_candidates=list(target.key_to_index),
+        iterations=2,
+    )
+    assert len(history) == 2
+    assert is_orthogonal(refined)
+    # The induced dictionary should be large: the spaces are exactly related.
+    assert history[-1] > 30
+
+
+def test_refinement_streams_the_grid_instead_of_materialising_it():
+    """The mutual-NN grid must be chunked (X3.3 OOM'd at 41 GiB without this)."""
+    import inspect
+
+    source = inspect.getsource(refine_mapping)
+    assert "chunk" in source
+    assert "@ target_matrix.T" in source

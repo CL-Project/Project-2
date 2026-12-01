@@ -94,6 +94,32 @@ Opened after the mid-point numbers were seen. D40 still records that the origina
 
 `report/DECISIONS.md` was a stale copy holding only D01–D10; it was removed so that `docs/DECISIONS.md` is the single source of truth (`improvement_checklist.md` X0.3). No other file referenced it.
 
+## X3.4: late interaction roughly doubles static T3, in both languages equally, so the cause is averaging and not translation (2026-11-29)
+
+Late interaction (`score(q,d) = sum_i idf(q_i) * max_j cos(map(q_i), d_j)`) lifts the static systems on T3 a great deal (`analysis/x34_late_interaction.py`):
+
+| setting | system | SIF Recall@1 | late Recall@1 | gain |
+|---|---|---|---|---|
+| `hi-en` | `ft` | .2160 | **.4084** [.379, .436] | +.192 |
+| `hi-en` | `w2v` | .2345 | **.3235** [.296, .350] | +.089 |
+| `hi-hi` | `ft` | .4261 | **.6454** [.619, .671] | +.219 |
+
+**The gain is not a cross-lingual effect.** The report's hypothesis was that averaging dilutes the query, which would predict the repair to be worth most where the query and document are in different languages. The monolingual control gains *more* (`+.219` against `+.192`), so the dilution is a property of single-vector retrieval in general, not of translation. What survives is a stronger and more useful version of the claim: a static sentence vector throws away word-level evidence in either language, and keeping it recovers a large amount of retrieval accuracy. It also explains why `ft` and `w2v` are close under SIF (.216 / .234) but separate under late interaction (.408 / .324): with per-word matching the quality of the individual word vectors finally matters.
+
+Even so, late interaction does not make the static family competitive with the encoders. `ft` at .408 (`hi-en`) and .645 (`hi-hi`) stays well below `me5` at .597 and .801, so the family gap H1 rests on is intact. `w2v` benefits less than `ft`, which is consistent with X1.5's finding that subword information is a large part of the fastText advantage.
+
+Choice of IDF source matters for reproducibility: the table is estimated on the first 50,000 paragraphs of the same `wiki.<lang>.para.tsv` shard the distractor pool was drawn from, so no question text contributes to it.
+
+## X3.3: cleaning the seed dictionary makes the map worse, and D25's premise is selection bias (2026-11-29)
+
+The checklist asks for the seed dictionary to be cleaned first, on the strength of D25's "seed top-1 of .326 rising to .665 on one-to-one pairs". Run under the T1 cross-validation protocol, cleaning `hi-en` from 7,894 usable pairs down to the 1,773 that are one-to-one makes T1 **worse**: selection P@1 .4919 -> .4149 and held-out .4846 -> .4119 (`analysis/x33_better_mapping.py`).
+
+The reason is that D25 compared two different *pair sets* under two different *fits*, so the improvement it measured was selection bias, not fit quality. Holding the mapping fixed and splitting the evaluation pairs shows it directly: with a single mapping fitted on all 7,894 pairs, top-1 is .4090 on the one-to-one subset and .3063 on the ambiguous subset. One-to-one pairs were always easier to retrieve, because a word with several translation candidates is ambiguous by construction. Fitting on the easy, well-separated subset and then scoring on the same subset therefore flatters it.
+
+The second direction is the decisive one. A map fitted on the 1,792 one-to-one pairs scores .6959 on those same pairs but only **.2579 over all 7,894** and .1293 on the ambiguous ones, against .3296 for the map fitted on everything. So cleaning throws away three quarters of the supervision to optimise the quarter that was already easy. **Dictionary cleaning is rejected and the frozen Procrustes row is unchanged.** This also removes any reason to expect RCSLS (step 3) to help, since it addresses an alignment-quality problem that the numbers say is not the bottleneck.
+
+Recorded because it contradicts a decision in the log rather than merely adding to it, and because a future reader who trusts D25 would spend the same effort and make the map worse.
+
 ## X3.2: the frozen SIF setting is already the dev-selected optimum (2026-11-29)
 
 Grid over `a` in {1e-1, 1e-2, **1e-3**, 1e-4, 1e-5} x components removed {0, 1, 2, 3}, selected on FLORES **dev** and reported on **devtest** (D42), on the frozen vectors (`analysis/x32_sif_tuning.py` → `results/analysis/x32_sif_grid_{ft,w2v}.csv`).

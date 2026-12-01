@@ -18,8 +18,12 @@ at the end so the returned scores are true CSLS scores.
 
 from __future__ import annotations
 
+import logging
+
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
+
+LOGGER = logging.getLogger(__name__)
 
 DEFAULT_CHUNK = 1024
 DEFAULT_CSLS_K = 10
@@ -267,30 +271,85 @@ def _hubness_mean_torch(source_matrix: NDArray, candidate_matrix: NDArray, k: in
     """GPU hubness with the running top-``k`` kept **on the device**.
 
     The numpy path below moves every block to the host and reduces it there, which
-    at 98k x 113k dominates the runtime: 170 s against 5.8 s for this version
+    at 98k x 113k dominates the runtime: 170 s against 6.9 s for this version
     (X3.1 needs one of these per cross-validation fold).  The candidate matrix
     stays resident and `topk` runs in place, so only the block being multiplied
     is ever transferred.
 
     The result is the same value: the mean of the ``k`` largest cosines per
     candidate.  Order of the selected sources does not matter for a mean.
+
+    The block is sized from the memory actually free and halved on an
+    out-of-memory error, falling back to the host path if even a small block
+    cannot fit.  A 6 GB card also carries other work, so a fixed block that fits
+    in isolation can still fail alongside a resident model; losing a long search
+    to that is not acceptable.
     """
     import torch
 
+    if not torch.cuda.is_available():
+        return _hubness_mean_numpy(source_matrix, candidate_matrix, k)
+
     device = torch.device("cuda")
+    block = _torch_hubness_block(candidate_matrix.shape[0], k)
+    while True:
+        try:
+            return _hubness_mean_torch_pass(source_matrix, candidate_matrix, k, device, block)
+        except torch.OutOfMemoryError:
+            torch.cuda.empty_cache()
+            if block <= 64:
+                LOGGER.warning(
+                    "hubness: GPU out of memory at block=%d, falling back to the host path", block
+                )
+                return _hubness_mean_numpy(source_matrix, candidate_matrix, k)
+            block //= 2
+            LOGGER.warning("hubness: GPU out of memory, retrying with block=%d", block)
+
+
+def _torch_hubness_block(n_candidates: int, k: int) -> int:
+    """Pick a row block that fits the memory currently free on the device."""
+    import torch
+
+    try:
+        free_bytes, _ = torch.cuda.mem_get_info()
+    except Exception:  # pragma: no cover - driver dependent
+        return 2048
+    # One block of scores plus the (k + block) merge buffer, with headroom.
+    per_row = 4 * n_candidates * 2
+    budget = int(free_bytes * 0.5)
+    block = budget // max(1, per_row)
+    return int(min(2048, max(64, block)))
+
+
+def _hubness_mean_torch_pass(
+    source_matrix: NDArray,
+    candidate_matrix: NDArray,
+    k: int,
+    device,
+    block: int,
+) -> NDArray[np.float32]:
+    """One GPU pass over the sources with a preallocated merge buffer."""
+    import torch
+
     sources = torch.from_numpy(np.ascontiguousarray(source_matrix)).to(device)
     candidates = torch.from_numpy(np.ascontiguousarray(candidate_matrix)).to(device)
-    best = torch.full((k, candidates.shape[0]), -1e9, dtype=torch.float32, device=device)
-    block = 2048
+    n_candidates = candidates.shape[0]
+    best = torch.full((k, n_candidates), -1e9, dtype=torch.float32, device=device)
+    # Reused across iterations: allocating the merge buffer per block fragments
+    # memory and roughly doubles the peak footprint.
+    buffer = torch.empty((k + block, n_candidates), dtype=torch.float32, device=device)
     try:
         with torch.no_grad():
             for start in range(0, sources.shape[0], block):
-                scores = sources[start : start + block] @ candidates.T
-                merged = torch.cat([best, scores], dim=0).topk(k, dim=0).values
+                stop = min(start + block, sources.shape[0])
+                rows = stop - start
+                buffer[:k] = best
+                torch.mm(sources[start:stop], candidates.T, out=buffer[k : k + rows])
+                merged = buffer[: k + rows].topk(k, dim=0).values
                 best.copy_(merged)
             result = best.mean(dim=0).cpu().numpy().astype(np.float32)
     finally:
-        del best
+        del best, buffer, sources, candidates
         torch.cuda.empty_cache()
     return result
 
