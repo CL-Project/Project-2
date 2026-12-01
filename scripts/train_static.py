@@ -107,7 +107,16 @@ def apply_overrides(config: dict[str, Any], overrides: dict[str, Any]) -> dict[s
     if not overrides:
         return config
     updated = copy.deepcopy(config)
-    known = set(updated["static"]["word2vec"]) | set(updated["static"]["fasttext"]) | {"dim", "vocab_cap"}
+    known = (
+        set(updated["static"]["word2vec"])
+        | set(updated["static"]["fasttext"])
+        | {"dim", "vocab_cap"}
+        # Sweepable in X3.1 but absent from the frozen config.  gensim's own
+        # defaults apply when they are not set, so accepting them here does not
+        # change the frozen models: the training_params echo records whatever
+        # was actually used.
+        | {"sample"}
+    )
     unknown = sorted(set(overrides) - known)
     if unknown:
         raise SystemExit(f"--set keys {unknown} are not static hyperparameters; known: {sorted(known)}")

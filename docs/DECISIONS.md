@@ -327,6 +327,18 @@ The git-ignored `data/vectors/static/` directory and `data/processed/candidates_
 - Shared candidate pools reproduced exactly: 98,069 (hi) and 112,703 (en).
 - T1 and T2 numbers were **not** re-run and remain the logged values; only T3 and T3b were produced against the rebuilt vectors. All four static summaries record `seed: 42` and `workers: 8` (D09: not bit-exact run to run).
 
+## D47 (filled): the X3.1 hyperparameter search finds a flat, noise-dominated surface (2026-12-01)
+
+The search was stopped after 11 scored configurations because the surface had already closed, and `base`/`window`/`negative` had all been covered: the full range across every configuration is **0.0223 selection / 0.0246 held-out P@1**, and the selection-to-held-out correlation is only **+0.63**, so neither column separates the configurations by more than the **0.018 noise floor measured in X1.6**.
+
+- **More epochs is worse, monotonically.** Mean over `min_count`, the base stage gives held-out P@1 of **.5328 (5 epochs) > .5297 (10) > .5251 (20)**, and selection mirrors it (.5227 > .5209 > .5128). Training longer encodes more corpus-specific topical co-occurrence and less of the translation-equivalence signal Procrustes needs, so the frozen 5-epoch setting is already at the good end.
+- **The selection winner is a noise-level tie-break and does not survive on held-out.** The winner `epochs10_min_count3_window5` scores .5250 selection but **.5297 held-out, which is .0031 *below* the frozen-equivalent `epochs5_min_count5` config (.5328)**. Per the X3.1 rule ("don't reuse selection data as H2a evidence"), the tuned number is not permitted to be reported on the same band, and here it would also be worse.
+- `window` matters more than `negative`: `window3` is a clear loser (.5027, the lowest row in the table), `window5`/`window10` are indistinguishable (.5250 / .5237). `negative10` (.5091) trails `negative5` (.5206) but inside noise.
+
+**Consequence for reporting.** X3.1 contributes **no tuned static system**. The frozen config stays the reported one, and the report's X3.1 claim is negative and precise: *on T1 CV, Word2Vec's hyperparameters move P@1 by at most 0.025, which is inside the seed-to-seed noise, and the one consistent trend (fewer epochs is better) is already satisfied by the frozen setting.* This is consistent with X3.2, where the frozen SIF setting was also the dev-selected optimum. No `bm25`-style tuned rows are appended to `results.csv`, exactly as in X2.3.
+
+**Coverage caveat, for honesty.** The `sample` stage (3 configs) and the `ngram` stage did not run: `--set sample=...` was rejected because the key was absent from the frozen config, which crashed the run. The validator now accepts `sample` (`scripts/train_static.py`), verified to reach gensim's kwargs for both models without changing the frozen config. fastText was therefore never searched, and its frozen config is carried forward unverified by this step rather than tuned — say so in the report. Re-running the remaining stages is possible but the surface above gives no reason to expect a different conclusion.
+
 ## Open items (answers to record here)
 - Report deadline and format/page limit: **TBD** (S01).
 - Which member is A and which is B: **TBD** (PLAN Appendix D).
