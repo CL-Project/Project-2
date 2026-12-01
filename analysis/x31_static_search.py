@@ -239,6 +239,7 @@ def run_stage(
     seed: int,
     threads: int,
     rows: list[dict],
+    scratch_path: Path,
 ) -> dict:
     """Train and score every candidate of one stage, returning the best overall.
 
@@ -268,6 +269,10 @@ def run_stage(
             shutil.rmtree(root, ignore_errors=True)
         row = {"system": system, "stage": stage, "config": label, **candidate, **metrics}
         rows.append(row)
+        # Flush after every configuration.  A twelve-hour search that loses its
+        # finished configurations to a crash has to start from nothing, and an
+        # interrupted run resumes from these rows via _cached().
+        pd.DataFrame(rows).to_csv(scratch_path, index=False)
         print(
             f"    selection P@1={metrics['p1_selection']:.4f}  "
             f"heldout P@1={metrics['p1_heldout']:.4f}",
@@ -310,11 +315,13 @@ def main(argv: list[str] | None = None) -> int:
         existing = pd.read_csv(previous)
         rows.extend(existing.to_dict("records"))
         print(f"resuming with {len(rows)} rows from {previous}")
+    scratch_path = args.output_dir / f"x31_search_{args.system}.csv"
     for stage in STAGE_ORDER:
         if stage not in args.stages:
             continue
         best = run_stage(
-            stage, best, system=args.system, csls_k=csls_k, seed=args.seed, threads=args.threads, rows=rows
+            stage, best, system=args.system, csls_k=csls_k, seed=args.seed,
+            threads=args.threads, rows=rows, scratch_path=scratch_path,
         )
 
     if not rows:
