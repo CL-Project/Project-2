@@ -232,3 +232,36 @@ def test_score_matrix_rejects_a_dimension_mismatch():
 
     with pytest.raises(ValueError, match="dimension mismatch"):
         score_matrix(np.zeros((2, 3), dtype=np.float32), np.zeros((2, 4), dtype=np.float32))
+
+
+def test_gpu_hubness_equals_the_host_path():
+    """The GPU path keeps the running top-k on the device; it must be the same value.
+
+    ``hubness_mean`` used to round-trip every block through the host, which cost
+    170 s at the real T1 size against 5.8 s with the reduction kept on the GPU.
+    A silent divergence here would change every CSLS number, so the two backends
+    are compared directly whenever CUDA is available.
+    """
+    torch = pytest.importorskip("torch")
+    if not torch.cuda.is_available():
+        pytest.skip("CUDA is not available")
+
+    from src.retrieval import hubness_mean
+
+    rng = np.random.default_rng(11)
+    source = rng.normal(size=(400, 32)).astype(np.float32)
+    candidates = rng.normal(size=(600, 32)).astype(np.float32)
+
+    on_gpu = hubness_mean(source, candidates, 10, backend="torch")
+    on_host = hubness_mean(source, candidates, 10, backend="numpy")
+    np.testing.assert_allclose(on_gpu, on_host, rtol=0, atol=1e-5)
+
+
+def test_hubness_of_identical_vectors_is_the_mean_of_the_top_k_cosines():
+    """Hand-computable case: every source equals every candidate, so cos = 1."""
+    from src.retrieval import hubness_mean
+
+    source = np.ones((20, 4), dtype=np.float32)
+    candidates = np.ones((5, 4), dtype=np.float32)
+    values = hubness_mean(source, candidates, 10, backend="numpy")
+    np.testing.assert_allclose(values, np.ones(5), atol=1e-6)

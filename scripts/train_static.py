@@ -18,6 +18,7 @@ import json
 import logging
 import sys
 from pathlib import Path
+from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
@@ -52,9 +53,71 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default=None,
         help="override the global seed of configs/tasks.yaml (X1.6 trains 43-45 into separate roots)",
     )
+    parser.add_argument(
+        "--set",
+        nargs="+",
+        default=None,
+        metavar="KEY=VALUE",
+        help=(
+            "override one gensim hyperparameter, e.g. --set epochs=10 window=10. "
+            "Keys are those of static.training_params; the value is parsed as int, then float, "
+            "then left as a string. Used by the X3.1 search, which trains many configurations."
+        ),
+    )
     parser.add_argument("--sanity", action="store_true", help="print nearest neighbours after training")
     parser.add_argument("--log-level", default="INFO", choices=["DEBUG", "INFO", "WARNING", "ERROR"])
     return parser.parse_args(argv)
+
+
+def parse_overrides(pairs: list[str] | None) -> dict[str, Any]:
+    """Parse ``KEY=VALUE`` overrides, coercing to int, then float, then string.
+
+    The search needs to vary ``epochs``, ``min_count``, ``window``, ``negative``,
+    ``sample`` and the fastText n-gram range without editing the config for every
+    run, and a typo in a key must fail loudly rather than being ignored.
+    """
+    overrides: dict[str, Any] = {}
+    for item in pairs or []:
+        if "=" not in item:
+            raise SystemExit(f"--set expects KEY=VALUE, got {item!r}")
+        key, _, raw = item.partition("=")
+        key = key.strip()
+        if not key:
+            raise SystemExit(f"--set has an empty key in {item!r}")
+        try:
+            value: Any = int(raw)
+        except ValueError:
+            try:
+                value = float(raw)
+            except ValueError:
+                value = raw
+        overrides[key] = value
+    return overrides
+
+
+def apply_overrides(config: dict[str, Any], overrides: dict[str, Any]) -> dict[str, Any]:
+    """Return a copy of ``config`` with ``overrides`` applied to both model blocks.
+
+    The same override is written to ``word2vec`` and ``fasttext`` so a search
+    result carries across both families, which D44 requires ("same config for
+    both languages and both models").
+    """
+    import copy
+
+    if not overrides:
+        return config
+    updated = copy.deepcopy(config)
+    known = set(updated["static"]["word2vec"]) | set(updated["static"]["fasttext"]) | {"dim", "vocab_cap"}
+    unknown = sorted(set(overrides) - known)
+    if unknown:
+        raise SystemExit(f"--set keys {unknown} are not static hyperparameters; known: {sorted(known)}")
+    for key, value in overrides.items():
+        if key in {"dim", "vocab_cap"}:
+            updated["static"][key] = value
+            continue
+        updated["static"]["word2vec"][key] = value
+        updated["static"]["fasttext"][key] = value
+    return updated
 
 
 def resolve_jobs(args: argparse.Namespace) -> list[tuple[str, str]]:
@@ -71,7 +134,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     logging.basicConfig(level=getattr(logging, args.log_level), format="%(levelname)s %(message)s")
     seed = set_global_seed(args.seed)
-    config = static.load_models_config()
+    config = apply_overrides(static.load_models_config(), parse_overrides(args.set))
     static_root = static.STATIC_ROOT if args.static_root is None else args.static_root
     if args.static_root is not None and static_root.resolve() == static.STATIC_ROOT.resolve():
         raise SystemExit(

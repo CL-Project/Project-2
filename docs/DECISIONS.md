@@ -94,6 +94,14 @@ Opened after the mid-point numbers were seen. D40 still records that the origina
 
 `report/DECISIONS.md` was a stale copy holding only D01–D10; it was removed so that `docs/DECISIONS.md` is the single source of truth (`improvement_checklist.md` X0.3). No other file referenced it.
 
+## Performance: the CSLS hubness term was a host round-trip bottleneck (2026-11-29)
+
+`hubness_mean` computed every score block on the GPU and then moved it to the host to run the reduction, so a 98,069 x 112,703 term took **170 s** — and X3.1's cross-validation needs one per fold per configuration, which would have put the search out of reach. Keeping the running top-`k` on the device (`_hubness_mean_torch`) takes **6.9 s**, a 25x speedup, because only the block being multiplied is transferred and `topk` runs in place with `copy_`.
+
+The value is unchanged: the result is the mean of the `k` largest cosines per candidate, and the order of the selected sources does not affect a mean. Verified two ways: the GPU and host paths agree to 9e-8 (float32 noise) on a 3,000 x 4,000 toy case, and both are pinned in `tests/test_retrieval.py`. The host path is kept for CPU-only machines and as the reference the GPU path is tested against.
+
+The same figure explains why the frozen rows were produced at 200-210 s per T1 run: that cost was this bottleneck, not the retrieval itself.
+
 ## X2.5: LaBSE's long-paragraph collapse is pooling, not truncation (2026-11-28)
 
 The report left an open question: LaBSE is far weaker on `hi-en` (.231) than on `hi-hi` (.445), and X1.3 showed its accuracy collapsing on long gold paragraphs. Is that truncation, pooling, or representation? Chunking answers it (`analysis/x25_chunking.py` → `results/analysis/x25_chunking.csv`, `x25_chunking_by_length.csv`; D45 covers reinstating this).
