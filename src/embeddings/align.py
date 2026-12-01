@@ -231,6 +231,189 @@ def refine_mapping(
     return current, history
 
 
+def _rcsls_block(
+    source_matrix: NDArray[np.float32],
+    target_matrix: NDArray[np.float32],
+    unit_source: NDArray[np.float32],
+    norms: NDArray[np.float32],
+    pair_rows: NDArray[np.int64],
+    pair_golds: NDArray[np.int64],
+    margin: float,
+) -> tuple[float, NDArray[np.float32]]:
+    """Return the RCSLS loss and gradient of one block of seed pairs.
+
+    For a pair ``(x, y)`` the objective term is
+
+        max(0, m + cos(xW, y_hat) + cos(x_hat, y) - 2 cos(xW, y))
+
+    with ``y_hat`` the hardest target candidate other than ``y`` and ``x_hat``
+    the hardest source candidate other than ``x``.
+
+    The gradient of ``cos(xW, y) = (xW)·y / ||xW||`` with respect to ``W`` is
+    ``(x^T y - c · x^T u) / ||xW||`` where ``u = xW / ||xW||`` and ``c = u·y``.
+    The second term is the normalisation term: it vanishes from the *value* when
+    ``||xW|| = 1`` but not from the derivative, and omitting it gives a gradient
+    whose norm is about a quarter too small.
+
+    Kept separate from :func:`rcsls` so a finite-difference gradient check can
+    drive it directly (``tests/test_align.py``).
+    """
+    block = pair_rows.size
+    position = np.arange(block)
+    mapped_pairs = unit_source[pair_rows]
+
+    forward = mapped_pairs @ target_matrix.T
+    gold_scores = forward[position, pair_golds]
+    forward[position, pair_golds] = -np.inf
+    hard_target = np.argmax(forward, axis=1)
+    max_target = forward[position, hard_target]
+
+    # cos(x'W, y) for every source candidate x' against each pair's gold target.
+    backward = unit_source @ target_matrix[pair_golds].T
+    backward[pair_rows, position] = -np.inf
+    hard_source = np.argmax(backward, axis=0)
+    max_source = backward[hard_source, position]
+
+    violations = margin + max_target + max_source - 2.0 * gold_scores
+    active = violations > 0
+    dtype = source_matrix.dtype
+    if not np.any(active):
+        return 0.0, np.zeros((source_matrix.shape[1], target_matrix.shape[1]), dtype=dtype)
+
+    own = pair_rows[active]
+    gold = pair_golds[active]
+    other_target = hard_target[active]
+    other_source = hard_source[active]
+    unit_own = unit_source[own]
+    unit_other = unit_source[other_source]
+    weight_own = (1.0 / norms[own]).astype(dtype)
+    weight_other = (1.0 / norms[other_source]).astype(dtype)
+
+    own_scaled = source_matrix[own] * weight_own[:, None]
+    other_scaled = source_matrix[other_source] * weight_other[:, None]
+
+    gradient = (
+        own_scaled.T @ (target_matrix[other_target] - max_target[active][:, None] * unit_own)
+        + other_scaled.T @ (target_matrix[gold] - max_source[active][:, None] * unit_other)
+        - 2.0 * own_scaled.T @ (target_matrix[gold] - gold_scores[active][:, None] * unit_own)
+    )
+    return float(np.sum(violations[active])), gradient.astype(dtype)
+
+
+def rcsls(
+    source_vectors: "MappingLike",
+    target_vectors: "MappingLike",
+    pairs: Sequence[tuple[str, str]],
+    mapping: ArrayLike,
+    *,
+    source_candidates: Sequence[str],
+    target_candidates: Sequence[str],
+    iterations: int = 10,
+    learning_rate: float = 0.1,
+    margin: float = 0.0,
+    batch_size: int = 2000,
+    chunk: int | None = None,
+    seed: int = 42,
+) -> tuple[NDArray[np.float32], list[float]]:
+    """Refine a Procrustes map with the RCSLS surrogate objective (X3.3).
+
+    RCSLS (Joulin et al., 2018) minimises a nearest-neighbour loss over the
+    *whole* candidate grid instead of only the seed pairs, which is what
+    ``procrustes`` and the mutual-nearest-neighbour ``refine_mapping`` miss: a
+    mapping can fit the seed dictionary and still leave thousands of candidate
+    words closer to the wrong query.  It is the alignment method behind the
+    ``ft_ref`` baseline (X1.5), so a working implementation is what makes our
+    static systems and that baseline comparable.
+
+    Each iteration samples ``batch_size`` pairs (seeded, so a run is
+    reproducible), takes one gradient step, and retracts back onto the
+    orthogonal group.  With ``margin = 0`` the loss is exactly zero on a map
+    that already ranks every seed pair first, so refinement cannot damage a good
+    map; a positive ``margin`` leaves a band of pairs active.
+
+    Everything is computed on **train-side** candidates only; the test pairs are
+    never touched.
+
+    Returns:
+        ``(mapping, history)`` where ``history`` holds the loss per iteration.
+    """
+    current = np.asarray(mapping, dtype=np.float32)
+    history: list[float] = []
+    if iterations <= 0:
+        return current, history
+
+    pairs = [
+        (source, target)
+        for source, target in pairs
+        if source in source_vectors and target in target_vectors
+    ]
+    if len(pairs) < 2:
+        raise ValueError(f"RCSLS needs at least 2 usable pairs, got {len(pairs)}")
+
+    source_words = [word for word in source_candidates if word in source_vectors]
+    target_words = [word for word in target_candidates if word in target_vectors]
+    source_index = {word: index for index, word in enumerate(source_words)}
+    target_index = {word: index for index, word in enumerate(target_words)}
+
+    source_matrix = l2_normalize(
+        np.vstack([source_vectors[word] for word in source_words]).astype(np.float32)
+    )
+    target_matrix = l2_normalize(
+        np.vstack([target_vectors[word] for word in target_words]).astype(np.float32)
+    )
+
+    pair_source = np.asarray([source_index[s] for s, _ in pairs], dtype=np.int64)
+    pair_target = np.asarray([target_index[t] for _, t in pairs], dtype=np.int64)
+
+    batch_size = max(2, min(int(batch_size), pair_source.size))
+    block_size = chunk or batch_size
+    rng = np.random.default_rng(seed)
+
+    for iteration in range(iterations):
+        mapped_all = source_matrix @ current
+        norms = np.linalg.norm(mapped_all, axis=1)
+        norms = np.where(norms > 0, norms, 1.0).astype(np.float32)
+        unit_source = (mapped_all / norms[:, None]).astype(np.float32)
+
+        if batch_size < pair_source.size:
+            picked = rng.choice(pair_source.size, size=batch_size, replace=False)
+        else:
+            picked = np.arange(pair_source.size)
+        rows = pair_source[picked]
+        golds = pair_target[picked]
+
+        loss = 0.0
+        gradient = np.zeros_like(current)
+        for start in range(0, rows.size, block_size):
+            stop = min(start + block_size, rows.size)
+            block_loss, block_gradient = _rcsls_block(
+                source_matrix,
+                target_matrix,
+                unit_source,
+                norms,
+                rows[start:stop],
+                golds[start:stop],
+                margin,
+            )
+            loss += block_loss
+            gradient += block_gradient
+
+        history.append(loss)
+        if loss == 0.0:
+            break
+        # The gradient is O(number of active pairs), so a fixed absolute step
+        # would move the matrix by more than its own Frobenius norm and destroy
+        # an already-good map.  Step a fraction of the unit direction instead.
+        gradient_norm = float(np.linalg.norm(gradient))
+        if gradient_norm == 0.0:
+            break
+        current = current - (learning_rate * gradient / gradient_norm)
+        u, _, vt = np.linalg.svd(current, full_matrices=False)
+        current = (u @ vt).astype(np.float32)
+        LOGGER.info("RCSLS iteration %d: loss %.4f", iteration + 1, loss)
+    return current, history
+
+
 def is_orthogonal(mapping: ArrayLike, tol: float = 1e-4) -> bool:
     """Return whether ``mapping`` is orthogonal within ``tol``."""
     matrix = np.asarray(mapping, dtype=np.float64)

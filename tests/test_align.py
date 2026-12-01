@@ -302,3 +302,182 @@ def test_refinement_streams_the_grid_instead_of_materialising_it():
     source = inspect.getsource(refine_mapping)
     assert "chunk" in source
     assert "@ target_matrix.T" in source
+
+
+def test_rcsls_hinge_is_large_for_a_bad_pair_and_zero_for_a_good_one():
+    """The surrogate must penalise a wrong pair and ignore a correct one.
+
+    The first version of ``rcsls`` had this backwards (``+2*gold - worst_target
+    - worst_source``), which made the loss *largest* on correct pairs and drove
+    a perfect map to top-1 0.002.  These are the two controlled cases that
+    exposed it.
+    """
+    from src.embeddings.align import _rcsls_block
+
+    dim = 4
+    # Two source words, two target words, cosine similarities chosen by hand.
+    source = np.eye(dim, dtype=np.float32)
+    target = np.eye(dim, dtype=np.float32)
+    rows = np.array([0], dtype=np.int64)
+    golds = np.array([0], dtype=np.int64)
+
+    # Perfect pair: x0 aligns with y0, and both decoys are orthogonal.
+    identity = np.eye(dim, dtype=np.float32)
+    loss_good, _ = _rcsls_block(source, target, identity, np.ones(dim, np.float32), rows, golds, 0.0)
+    assert loss_good == pytest.approx(0.0, abs=1e-6)
+
+    # Swap the decoy so the "gold" target is the worst possible match.
+    bad_target = target[[1, 0], :]
+    loss_bad, _ = _rcsls_block(source, bad_target, identity, np.ones(dim, np.float32), rows, golds, 0.0)
+    assert loss_bad > loss_good
+
+
+def test_rcsls_gradient_matches_finite_differences():
+    """The analytic gradient must match a central-difference approximation."""
+    from src.embeddings.align import _rcsls_block
+
+    rng = np.random.default_rng(7)
+    dim, vocab, n_pairs = 6, 25, 8
+    source = l2_normalize(rng.normal(size=(vocab, dim))).astype(np.float64)
+    target = l2_normalize(rng.normal(size=(vocab, dim))).astype(np.float64)
+    rows = rng.choice(vocab, n_pairs, replace=False).astype(np.int64)
+    golds = ((rows + 4) % vocab).astype(np.int64)
+    mapping = np.linalg.qr(rng.normal(size=(dim, dim)))[0]
+
+    def loss_of(matrix: np.ndarray) -> float:
+        mapped = source @ matrix
+        norms = np.maximum(np.linalg.norm(mapped, axis=1), 1e-12)
+        unit = mapped / norms[:, None]
+        return _rcsls_block(
+            source,
+            target,
+            unit,
+            norms,
+            rows,
+            golds,
+            0.0,
+        )[0]
+
+    mapped = source @ mapping
+    norms = np.linalg.norm(mapped, axis=1)
+    _, analytic = _rcsls_block(
+        source,
+        target,
+        mapped / norms[:, None],
+        norms,
+        rows,
+        golds,
+        0.0,
+    )
+
+    step = 1e-6
+    numeric = np.zeros((dim, dim))
+    for i in range(dim):
+        for j in range(dim):
+            plus = mapping.copy()
+            plus[i, j] += step
+            minus = mapping.copy()
+            minus[i, j] -= step
+            numeric[i, j] = (loss_of(plus) - loss_of(minus)) / (2 * step)
+
+    assert np.abs(analytic - numeric).max() < 1e-4
+
+
+def test_rcsls_leaves_a_perfect_map_untouched():
+    """With margin 0 a map that already ranks every seed pair first cannot move."""
+    rng = np.random.default_rng(11)
+    dim, vocab = 12, 200
+    source = _fake_vectors(rng, vocab, dim)
+    rotation = _random_rotation(rng, dim)
+    target = _fake_vectors(rng, vocab, dim)
+    for word in list(target.key_to_index):
+        target[word] = apply_mapping(source[word][None, :], rotation)[0]
+    pairs = [(f"w{index:03d}", f"w{index:03d}") for index in range(0, vocab, 2)]
+
+    mapping = procrustes(
+        np.vstack([source[a] for a, _ in pairs]),
+        np.vstack([target[b] for _, b in pairs]),
+    )
+    before = seed_accuracy(source, target, pairs, mapping)
+    assert before == pytest.approx(1.0)
+
+    from src.embeddings.align import rcsls
+
+    refined, history = rcsls(
+        source,
+        target,
+        pairs,
+        mapping,
+        source_candidates=list(source.key_to_index),
+        target_candidates=list(target.key_to_index),
+        iterations=3,
+    )
+    assert history == [0.0]
+    assert seed_accuracy(source, target, pairs, refined) == pytest.approx(before)
+    assert is_orthogonal(refined)
+
+
+def test_rcsls_improves_a_random_rotation():
+    """From a useless map the surrogate must move in the right direction."""
+    rng = np.random.default_rng(3)
+    dim, vocab = 16, 240
+    source = _fake_vectors(rng, vocab, dim)
+    rotation = _random_rotation(rng, dim)
+    target = _fake_vectors(rng, vocab, dim)
+    for word in list(target.key_to_index):
+        target[word] = apply_mapping(source[word][None, :], rotation)[0]
+    pairs = [(f"w{index:03d}", f"w{index:03d}") for index in range(0, vocab, 2)]
+
+    from src.embeddings.align import rcsls
+
+    start = _random_rotation(rng, dim)
+    before = seed_accuracy(source, target, pairs, start)
+    refined, history = rcsls(
+        source,
+        target,
+        pairs,
+        start,
+        source_candidates=list(source.key_to_index),
+        target_candidates=list(target.key_to_index),
+        iterations=40,
+        learning_rate=0.3,
+    )
+    assert history[-1] < history[0]
+    assert seed_accuracy(source, target, pairs, refined) > before
+    assert is_orthogonal(refined)
+
+
+def test_rcsls_is_deterministic_for_a_fixed_seed():
+    """Batching samples pairs, so the seed must fully determine the result."""
+    rng = np.random.default_rng(5)
+    dim, vocab = 8, 120
+    source = _fake_vectors(rng, vocab, dim)
+    target = _fake_vectors(rng, vocab, dim)
+    pairs = [(f"w{index:03d}", f"w{index:03d}") for index in range(0, vocab, 2)]
+    mapping = _random_rotation(rng, dim)
+
+    from src.embeddings.align import rcsls
+
+    first, _ = rcsls(
+        source,
+        target,
+        pairs,
+        mapping,
+        source_candidates=list(source.key_to_index),
+        target_candidates=list(target.key_to_index),
+        iterations=3,
+        batch_size=16,
+        seed=123,
+    )
+    second, _ = rcsls(
+        source,
+        target,
+        pairs,
+        mapping,
+        source_candidates=list(source.key_to_index),
+        target_candidates=list(target.key_to_index),
+        iterations=3,
+        batch_size=16,
+        seed=123,
+    )
+    np.testing.assert_allclose(first, second)
