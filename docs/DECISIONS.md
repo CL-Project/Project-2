@@ -364,6 +364,22 @@ T3 hides this because its paragraph pool is homogeneous (median 433 chars, mean 
 
 **Consequence for reporting.** Late interaction is reported for **T3 only**, as a static-family diagnostic with a stated caveat, and must not be presented as a general improvement or folded into the family comparison (D40 already keeps separate classes out of it). The report sentence is that per-word maxima recover much of the cross-lingual penalty on homogeneous paragraph pools but are length-biased and lose to plain averaging on a pool with a long tail, which is a limitation of the method rather than of static embeddings.
 
+## D49 (filled): the w2v + ft ensemble is a real gain, and it is two models against one (2026-12-01)
+
+X3.5 averages the two static CSLS similarity matrices, `w · s_w2v + (1-w) · s_ft`, and selects `w` on CV folds 1-4 with fold 5 held out, as X3.1 and X3.3 do.
+
+| weight on `w2v` | held-out fold 5 P@1 |
+|---|---|
+| 1.0 (`w2v` alone) | .5400 |
+| 0.5 (selected) | **.5748** [.5461, .6055] |
+| 0.0 (`ft` alone) | .4887 |
+
+The selected weight is `w2v=0.5`, taken by selection MRR (.6576 at 0.5 vs .6118 and .5696 for the two models alone). The curve is smooth and interior, peaking at 0.5 with 0.4 and 0.6 close behind (held-out .5707 / .5717), so it is not a grid-edge artefact — unlike the X2.3 BM25 sweep, where the optimum walked to the boundary.
+
+**Interpretation and its limit.** Ensembling beats the better single model by **+.0348** P@1 on the held-out fold, which is well outside X1.6's 0.018 noise floor. This is a legitimate static-family result, and it is also **two models against one pretrained system**, which must be labelled that way in the report: it is a model *class*, not extra data, and it does not license the claim that static embeddings close the gap to LaBSE or mE5 on their own. The honest sentence is that static alignment benefits from ensembling across training objectives — `w2v` and `ft` fail on different words — which is a property the pretrained systems do not get to use in this comparison.
+
+**Logged value.** `results.csv` records the **held-out** P@1 (.5748) with its CI, not the selection score (.5856), because the weight was chosen on the selection folds.
+
 ## Open items (answers to record here)
 - Report deadline and format/page limit: **TBD** (S01).
 - Which member is A and which is B: **TBD** (PLAN Appendix D).

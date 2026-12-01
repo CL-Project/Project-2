@@ -486,3 +486,4 @@ run_id,git_commit,timestamp,system,task,setting,metric,value,ci_low,ci_high,n_it
 20261201T220835-32d7f865,803d7ee,2026-12-01T22:08:35+00:00,w2v-late,t3b_miracl,hi-hi,Recall@1,0.28,0.2342857142857143,0.32571428571428573,350,,12.4,,"late interaction, idf from distractor shard (50000 docs)"
 20261201T220835-e5202a10,803d7ee,2026-12-01T22:08:35+00:00,w2v-late,t3b_miracl,hi-hi,Recall@10,0.58,,,350,,12.4,,"late interaction, idf from distractor shard (50000 docs)"
 20261201T220835-29b6078c,803d7ee,2026-12-01T22:08:35+00:00,w2v-late,t3b_miracl,hi-hi,MRR@10,0.3706507936507936,,,350,,12.4,,"late interaction, idf from distractor shard (50000 docs)"
+20261201T221944-4ecbf0c2,430c3c7,2026-12-01T22:19:44+00:00,w2v+ft-ens,t1_bli,hi-en_ens,P@1,0.5747950819672131,0.5461065573770492,0.6055327868852459,976,,,,"w2v_weight=0.5 selected on CV folds 1-4; value is the held-out fold 5; selection_p1=0.5856; two static models, one system"

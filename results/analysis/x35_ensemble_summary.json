@@ -1,0 +1,10 @@
+{
+  "selected_on": "selection_mrr (CV folds 1-4; fold 5 held out)",
+  "selected_w2v_weight": 0.5,
+  "heldout_p1": 0.5747950819672131,
+  "heldout_ci": [
+    0.5461065573770492,
+    0.6055327868852459
+  ],
+  "label": "ensemble of two static models; not comparable to a single pretrained system"
+}
