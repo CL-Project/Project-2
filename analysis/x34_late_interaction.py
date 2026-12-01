@@ -30,6 +30,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import types
 import sys
 import time
 from collections import Counter
@@ -51,6 +52,24 @@ from src.textproc import tokenize  # noqa: E402
 PROCESSED = REPO_ROOT / "data" / "processed"
 OUTPUT_DIR = REPO_ROOT / "results" / "analysis"
 IDF_LIMIT = 50_000
+
+
+def load_miracl_pool_cached():
+    """Load the cached T3b pool (``data/vectors/miracl_pool.jsonl``).
+
+    Rebuilding it means iterating the 506k-passage corpus, so the evaluation
+    path caches it once and every analysis reads the same pool (D21).
+    """
+    path = REPO_ROOT / "data" / "vectors" / "miracl_pool.jsonl"
+    with path.open(encoding="utf-8") as handle:
+        record = json.loads(handle.readline())
+    return types.SimpleNamespace(
+        query_texts=record["query_texts"],
+        candidate_texts=record["passage_texts"],
+        gold_indices=record["gold_indices"],
+        n_queries=len(record["query_texts"]),
+        n_candidates=len(record["passage_texts"]),
+    )
 
 
 def build_idf(lang: str, limit: int = IDF_LIMIT) -> tuple[dict[str, float], float]:
@@ -151,6 +170,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--system", default="ft", choices=sorted(static.SYSTEMS))
     parser.add_argument("--setting", default="hi-en")
+    parser.add_argument("--task", default="t3_xquad", choices=("t3_xquad", "t3b_miracl"))
     parser.add_argument("--static-root", type=Path, default=None)
     parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
     parser.add_argument("--results-dir", type=Path, default=results_log.DEFAULT_RESULTS_DIR)
@@ -161,16 +181,21 @@ def main(argv: list[str] | None = None) -> int:
 
     started = time.perf_counter()
     root = static.STATIC_ROOT if args.static_root is None else args.static_root
+    if args.task == "t3b_miracl":
+        # T3b is monolingual Hindi; the setting is fixed by the task.
+        args.setting = "hi-hi"
+        pool = load_miracl_pool_cached()
+    else:
+        # Same construction run_eval.py uses, so the pool is the shared one (D21).
+        data_config = yaml.safe_load((REPO_ROOT / "configs" / "data.yaml").read_text(encoding="utf-8"))
+        xquad_config = data_config["xquad"]
+        xquad_data = xquad.load_xquad(
+            REPO_ROOT / xquad_config["dir"],
+            expected_questions=int(xquad_config["expected_questions"]),
+            expected_paragraphs=int(xquad_config["expected_paragraphs"]),
+        )
+        pool = xquad.build_pool(xquad_data, setting=args.setting, pools=xquad.load_pools(PROCESSED))
     query_lang, document_lang = args.setting.split("-")
-    # Same construction run_eval.py uses, so the pool is the shared one (D21).
-    data_config = yaml.safe_load((REPO_ROOT / "configs" / "data.yaml").read_text(encoding="utf-8"))
-    xquad_config = data_config["xquad"]
-    xquad_data = xquad.load_xquad(
-        REPO_ROOT / xquad_config["dir"],
-        expected_questions=int(xquad_config["expected_questions"]),
-        expected_paragraphs=int(xquad_config["expected_paragraphs"]),
-    )
-    pool = xquad.build_pool(xquad_data, setting=args.setting, pools=xquad.load_pools(PROCESSED))
     print(f"pool: {pool.n_queries} queries, {pool.n_candidates} documents", flush=True)
 
     source_vectors = static.load(args.system, query_lang, static_root=root)
@@ -225,13 +250,16 @@ def main(argv: list[str] | None = None) -> int:
     print(f"scored in {time.perf_counter() - started:.0f}s", flush=True)
 
     ranks = ranks_from_scores(scores, pool.gold_indices)
+    # T3b is a ranked-retrieval task logged at 10, so emit the same cut-offs or
+    # the rows cannot be compared with the other T3b systems.
+    cut = 10 if args.task == "t3b_miracl" else 5
     recall1 = float(np.mean(ranks <= 1))
-    recall5 = float(np.mean(ranks <= 5))
-    mrr = float(np.mean(1.0 / ranks))
+    recall5 = float(np.mean(ranks <= cut))
+    mrr = float(np.mean(np.where(ranks <= cut, 1.0 / ranks, 0.0)))
     _, low, high = bootstrap_ci((ranks <= 1).astype(float), n=args.n_boot)
     print(
         f"{args.system} {args.setting} late interaction: "
-        f"Recall@1={recall1:.4f} [{low:.4f}, {high:.4f}] Recall@5={recall5:.4f} MRR={mrr:.4f}"
+        f"Recall@1={recall1:.4f} [{low:.4f}, {high:.4f}] Recall@{cut}={recall5:.4f} MRR@{cut}={mrr:.4f}"
     )
 
     row = {
@@ -246,14 +274,20 @@ def main(argv: list[str] | None = None) -> int:
         "n_candidates": pool.n_candidates,
         "runtime_s": round(time.perf_counter() - started, 1),
     }
-    pd.DataFrame([row]).to_csv(args.output_dir / f"x34_late_{args.system}_{args.setting}.csv", index=False)
+    slug = "t3b" if args.task == "t3b_miracl" else "t3"
+    pd.DataFrame([row]).to_csv(
+        args.output_dir / f"x34_late_{args.system}_{slug}_{args.setting}.csv", index=False
+    )
 
     if not args.no_log:
-        for metric, value in (("Recall@1", recall1), ("Recall@5", recall5), ("MRR", mrr)):
+        metric_names = (
+            ("Recall@1", recall1), (f"Recall@{cut}", recall5), (f"MRR@{cut}", mrr)
+        )
+        for metric, value in metric_names:
             results_log.append_result(
                 {
                     "system": f"{args.system}-late",
-                    "task": "t3_xquad",
+                    "task": args.task,
                     "setting": args.setting,
                     "metric": metric,
                     "value": value,

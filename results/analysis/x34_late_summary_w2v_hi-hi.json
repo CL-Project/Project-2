@@ -1,0 +1,7 @@
+{
+  "system": "w2v",
+  "setting": "hi-hi",
+  "recall1": 0.28,
+  "recall5": 0.58,
+  "mrr": 0.3706507936507936
+}

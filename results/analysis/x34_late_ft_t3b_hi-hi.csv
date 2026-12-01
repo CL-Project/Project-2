@@ -1,0 +1,2 @@
+system,setting,recall1,recall5,mrr,ci_low,ci_high,n_queries,n_candidates,runtime_s
+ft-late,hi-hi,0.2885714285714286,0.6057142857142858,0.392733560090703,0.24,0.33714285714285713,350,20734,12.9

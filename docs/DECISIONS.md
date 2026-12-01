@@ -339,6 +339,31 @@ The search was stopped after 11 scored configurations because the surface had al
 
 **Coverage caveat, for honesty.** The `sample` stage (3 configs) and the `ngram` stage did not run: `--set sample=...` was rejected because the key was absent from the frozen config, which crashed the run. The validator now accepts `sample` (`scripts/train_static.py`), verified to reach gensim's kwargs for both models without changing the frozen config. fastText was therefore never searched, and its frozen config is carried forward unverified by this step rather than tuned — say so in the report. Re-running the remaining stages is possible but the surface above gives no reason to expect a different conclusion.
 
+## D48 (filled): late interaction for static vectors helps T3 and hurts T3b, and the difference is a max-pooling length bias (2026-12-01)
+
+X3.4 scores documents with ColBERT-style late interaction, `Σ_i idf(q_i) · max_j cos(q_i, d_j)`, over static vectors. It is the checklist's test of the report's "averaging dilutes the query" explanation.
+
+**On T3 (XQuAD) it is a large win, in both directions and both models** (Recall@1, `ft` / `w2v`):
+
+| setting | `ft` SIF → late | `w2v` SIF → late |
+|---|---|---|
+| `hi-en` | .2160 → **.4084** (+.1924) | .2345 → **.3235** (+.0891) |
+| `hi-hi` | .4261 → **.6454** (+.2193) | .4210 → **.6092** (+.1882) |
+
+**On T3b (MIRACL) the same scoring is clearly worse** — `ft` Recall@10 .7543 → **.6057** and MRR@10 .5266 → **.3927**; `w2v` .7314 → **.5800** and .5073 → **.3707**. So a single averaged paragraph vector is better than per-word maxima there, and the "averaging dilutes the query" story does **not** generalise.
+
+**Why.** The score is a sum of per-query-word maxima with no document-length normalisation, so a long document accumulates larger maxima purely by having more chances to be close to some query word. Measured on T3b (`ft`):
+
+- score↔length correlation **+0.471** per query (mean over queries);
+- **70%** of top-1 picks fall in the longest length decile; top-1 documents average **486** tokens against gold's **111**;
+- dropping documents longer than 400 tokens (a diagnostic, not a method) lifts R@1 from **.2886 to .3314**, confirming the mechanism.
+
+T3 hides this because its paragraph pool is homogeneous (median 433 chars, mean 497). T3b's pool spans 49 to 2,491 tokens, so the bias dominates.
+
+**Rejected fix, recorded so it is not retried blindly.** Dividing the score by `len(d)^α` collapses retrieval (α=0.5 gives R@1 **.0000**, α=1 likewise), because the useful signal *is* the presence of query words and dividing by length destroys it. Switching `max_j` to `mean_j` also collapses it (.0029), so max-pooling is essential to the method — the bias is intrinsic, not a weighting accident. IDF weights change almost nothing (uniform weights give .2886, identical to IDF).
+
+**Consequence for reporting.** Late interaction is reported for **T3 only**, as a static-family diagnostic with a stated caveat, and must not be presented as a general improvement or folded into the family comparison (D40 already keeps separate classes out of it). The report sentence is that per-word maxima recover much of the cross-lingual penalty on homogeneous paragraph pools but are length-biased and lose to plain averaging on a pool with a long tail, which is a limitation of the method rather than of static embeddings.
+
 ## Open items (answers to record here)
 - Report deadline and format/page limit: **TBD** (S01).
 - Which member is A and which is B: **TBD** (PLAN Appendix D).

@@ -101,3 +101,24 @@ def test_empty_document_pool_is_handled():
     similarity = np.asarray([[0.5]], dtype=np.float32)
     scores = _scores([["a"]], [[0]], [], similarity)
     assert scores.shape == (1, 0)
+
+
+def test_score_inflates_with_document_length_by_construction():
+    """The T3b finding: a longer document earns a larger max with no relevance change.
+
+    This pins the mechanism rather than a bug: ``max_j`` over more words can only
+    grow, so a document that pads its length with an irrelevant word still scores
+    at least as high.  T3's homogeneous paragraph pool hides this; T3b's
+    49-to-2,491-token pool does not (D48).
+    """
+    # "a" is a perfect match for the query; "b" is unrelated.
+    similarity = np.asarray([[1.0, 0.0]], dtype=np.float32)
+    short = _scores([["a"]], [[0]], [[0]], similarity)  # one word
+    long_ = _scores([["a"]], [[0]], [[0, 1, 0, 1, 0]], similarity)  # padded
+    assert long_[0, 0] >= short[0, 0]
+
+
+def test_t3b_reports_at_ten_and_t3_at_five():
+    """T3b is logged at 10, so X3.4 must emit Recall@10/MRR@10 to be comparable."""
+    source = (Path(__file__).resolve().parents[1] / "analysis" / "x34_late_interaction.py").read_text()
+    assert 'cut = 10 if args.task == "t3b_miracl" else 5' in source

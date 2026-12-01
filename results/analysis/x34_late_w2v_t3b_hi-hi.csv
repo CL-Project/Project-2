@@ -1,0 +1,2 @@
+system,setting,recall1,recall5,mrr,ci_low,ci_high,n_queries,n_candidates,runtime_s
+w2v-late,hi-hi,0.28,0.58,0.3706507936507936,0.2342857142857143,0.32571428571428573,350,20734,12.4
