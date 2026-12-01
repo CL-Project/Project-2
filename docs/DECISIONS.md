@@ -94,6 +94,19 @@ Opened after the mid-point numbers were seen. D40 still records that the origina
 
 `report/DECISIONS.md` was a stale copy holding only D01–D10; it was removed so that `docs/DECISIONS.md` is the single source of truth (`improvement_checklist.md` X0.3). No other file referenced it.
 
+## X3.2: the frozen SIF setting is already the dev-selected optimum (2026-11-29)
+
+Grid over `a` in {1e-1, 1e-2, **1e-3**, 1e-4, 1e-5} x components removed {0, 1, 2, 3}, selected on FLORES **dev** and reported on **devtest** (D42), on the frozen vectors (`analysis/x32_sif_tuning.py` → `results/analysis/x32_sif_grid_{ft,w2v}.csv`).
+
+| system | selected on dev | frozen default | devtest Acc@1 |
+|---|---|---|---|
+| `ft` | components 1, `a` = 1e-3 | identical | 0.848 |
+| `w2v` | components 1, `a` = 1e-3 | identical | 0.795 |
+
+**The default wins on both systems, so SIF needs no tuning and no tuned row is added.** `fit_pc` and `remove_projection` were extended to top-k components as the item asked (tested, and backwards compatible), but removing a second or third component never helps: at `a=1e-3` the devtest Acc@1 is 0.848 with one component, 0.844 with two and 0.842 with three for `ft`. The surface is sharply peaked in `a` and flat in the component count — 1e-3 gives 0.848 against 0.731 at 1e-2 and 0.786 at 1e-4 — which is a useful report point: the SIF smoothing constant is a real hyperparameter that a coarse grid would miss, while extra anisotropy removal is not.
+
+Note the selected setting is the frozen one *and* the dev/devtest numbers agree to within 0.014, so the choice is not an artefact of the selection split.
+
 ## Performance: the CSLS hubness term was a host round-trip bottleneck (2026-11-29)
 
 `hubness_mean` computed every score block on the GPU and then moved it to the host to run the reduction, so a 98,069 x 112,703 term took **170 s** — and X3.1's cross-validation needs one per fold per configuration, which would have put the search out of reach. Keeping the running top-`k` on the device (`_hubness_mean_torch`) takes **6.9 s**, a 25x speedup, because only the block being multiplied is transferred and `topk` runs in place with `copy_`.

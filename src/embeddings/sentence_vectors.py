@@ -198,35 +198,61 @@ def compose_average(
     return normalized, CompositionStats(len(token_lists), n_oov, n_empty, n_words)
 
 
-def fit_pc(matrix: np.ndarray) -> np.ndarray:
-    """Return the first principal component (unit vector) of an uncentered matrix.
+def fit_pc(matrix: np.ndarray, n_components: int = 1) -> np.ndarray:
+    """Return the top principal component(s) of an uncentered matrix (X3.2).
 
     Computed from the eigen-decomposition of ``X^T X``, which is 300x300, instead
-    of an SVD of the full matrix: same answer, far cheaper.
+    of an SVD of the full matrix: same answer, far cheaper.  With
+    ``n_components > 1`` the return is ``(d, n_components)`` in descending
+    eigenvalue order, so ``remove_projection`` can strip several directions.
+
+    Removing more than the first component is the X3.2 knob: the shared direction
+    that dominates sentence vectors is the first one, but a second or third may
+    still carry pure anisotropy.
     """
     values = np.asarray(matrix, dtype=np.float64)
     if values.ndim != 2 or values.shape[0] < 2:
         raise ValueError("matrix must be 2-D with at least two rows")
+    if n_components < 1:
+        raise ValueError("n_components must be >= 1")
+    if n_components > values.shape[1]:
+        raise ValueError(
+            f"cannot remove {n_components} components from a {values.shape[1]}-dimensional matrix"
+        )
     # Drop all-zero rows so empty sentences do not bias the component.
     nonzero = np.any(values != 0.0, axis=1)
     values = values[nonzero]
     if values.shape[0] < 2:
         raise ValueError("matrix has fewer than two non-zero rows")
     eigenvalues, eigenvectors = np.linalg.eigh(values.T @ values)
-    component = eigenvectors[:, int(np.argmax(eigenvalues))]
-    norm = np.linalg.norm(component)
-    if norm == 0:
+    order = np.argsort(eigenvalues)[::-1][:n_components]
+    components = eigenvectors[:, order]
+    norms = np.linalg.norm(components, axis=0, keepdims=True)
+    if np.any(norms == 0):
         raise ValueError("degenerate principal component")
-    return (component / norm).astype(np.float32)
+    components = components / norms
+    if n_components == 1:
+        return components[:, 0].astype(np.float32)
+    return components.astype(np.float32)
 
 
 def remove_projection(matrix: np.ndarray, pc: np.ndarray) -> np.ndarray:
-    """Remove the projection of every row on ``pc``."""
+    """Remove the projection of every row on ``pc``.
+
+    ``pc`` may be one vector or a ``(d, k)`` matrix of orthonormal components
+    (X3.2), in which case all of them are removed.
+    """
     values = np.asarray(matrix, dtype=np.float32)
     component = np.asarray(pc, dtype=np.float32)
-    if component.ndim != 1 or component.shape[0] != values.shape[1]:
-        raise ValueError("pc must be a 1-D vector matching the matrix width")
-    return values - np.outer(values @ component, component)
+    if component.ndim == 1:
+        if component.shape[0] != values.shape[1]:
+            raise ValueError("pc must be a 1-D vector matching the matrix width")
+        return values - np.outer(values @ component, component)
+    if component.ndim != 2 or component.shape[0] != values.shape[1]:
+        raise ValueError(
+            f"pc must be a 1-D vector or a ({values.shape[1]}, k) matrix, got {component.shape}"
+        )
+    return values - (values @ component) @ component.T
 
 
 _SENTENCE_SPLIT = re.compile(r"[\n]+")

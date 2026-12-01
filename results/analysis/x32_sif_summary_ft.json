@@ -1,0 +1,14 @@
+{
+  "system": "ft",
+  "static_root": "frozen",
+  "selected_on": "dev_mrr",
+  "selected": {
+    "n_components": 1,
+    "a": 0.001
+  },
+  "default": {
+    "n_components": 1,
+    "a": 0.001
+  },
+  "devtest_spread": 0.30533596837944665
+}

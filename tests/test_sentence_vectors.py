@@ -163,3 +163,51 @@ def test_sample_fit_paragraphs_rejects_an_empty_shard(tmp_path):
     path.write_text("train\t1\tt\t0\tonly training text here\n", encoding="utf-8")
     with pytest.raises(ValueError, match="no fit-shard paragraphs"):
         sample_fit_paragraphs(path, shard="fit")
+
+
+# --- X3.2: top-k principal components -----------------------------------------
+
+
+def test_fit_pc_returns_the_requested_number_of_components():
+    rng = np.random.default_rng(0)
+    matrix = rng.normal(size=(200, 16)).astype(np.float32)
+    single = fit_pc(matrix)
+    assert single.shape == (16,)
+    triple = fit_pc(matrix, n_components=3)
+    assert triple.shape == (16, 3)
+
+
+def test_first_of_several_components_matches_the_single_one():
+    """``n_components=1`` and the first column of ``k=3`` must be the same direction."""
+    rng = np.random.default_rng(1)
+    matrix = rng.normal(size=(150, 12)).astype(np.float32)
+    single = fit_pc(matrix)
+    multiple = fit_pc(matrix, n_components=3)
+    # Sign is arbitrary in an eigendecomposition, so compare magnitudes.
+    np.testing.assert_allclose(np.abs(multiple[:, 0]), np.abs(single), atol=1e-5)
+
+
+def test_removing_more_components_leaves_less_energy():
+    rng = np.random.default_rng(2)
+    matrix = rng.normal(size=(200, 10)).astype(np.float32)
+    one = remove_projection(matrix, fit_pc(matrix, n_components=1))
+    three = remove_projection(matrix, fit_pc(matrix, n_components=3))
+    assert np.linalg.norm(three) < np.linalg.norm(one)
+
+
+def test_removed_vectors_are_orthogonal_to_every_component():
+    rng = np.random.default_rng(3)
+    matrix = rng.normal(size=(120, 8)).astype(np.float32)
+    components = fit_pc(matrix, n_components=2)
+    residual = remove_projection(matrix, components)
+    np.testing.assert_allclose(residual @ components, 0.0, atol=1e-4)
+
+
+def test_fit_pc_rejects_more_components_than_dimensions():
+    with pytest.raises(ValueError, match="cannot remove"):
+        fit_pc(np.zeros((10, 4), dtype=np.float32), n_components=5)
+
+
+def test_fit_pc_rejects_a_non_positive_count():
+    with pytest.raises(ValueError, match="n_components must be >= 1"):
+        fit_pc(np.ones((10, 4), dtype=np.float32), n_components=0)
