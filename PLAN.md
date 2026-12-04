@@ -40,21 +40,21 @@ Legend: **Owner** A / B is a *suggested* split of the two members (the humans de
 - [x] S31 T3 static systems
 - [x] S32 Checkpoint 3: freeze experiments
 - [x] S33 (optional) T3b MIRACL-hi
-- [ ] S34 Gap analysis (H1)
-- [ ] S35 A2 frequency and OOV bins
-- [ ] S36 A1 morphology with Stanza
-- [ ] S37 A4 vocabulary layers
-- [ ] S38 A5 named-entity density
-- [ ] S39 A6 word shuffling (H3)
+- [x] S34 Gap analysis (H1)
+- [x] S35 A2 frequency and OOV bins
+- [x] S36 A1 morphology with Stanza
+- [x] S37 A4 vocabulary layers
+- [x] S38 A5 named-entity density
+- [x] S39 A6 word shuffling (H3)
 - [ ] S40 (H) A3 polysemy probe set
-- [ ] S41 H2 verdict and hypothesis table
-- [ ] S42 (optional) A7 query type and length
-- [ ] S43 Failure sampling export
+- [x] S41 H2 verdict and hypothesis table
+- [x] S42 (optional) A7 query type and length
+- [x] S43 Failure sampling export
 - [ ] S44 (H) Manual taxonomy labeling
-- [ ] S45 Taxonomy aggregation and figures
-- [ ] S46 Report assets script
-- [ ] S47 Report writing
-- [ ] S48 README and contributions
+- [x] S45 Taxonomy aggregation and figures
+- [x] S46 Report assets script
+- [x] S47 Report writing
+- [x] S48 README and contributions
 - [ ] S49 Final QA and submission
 
 ## 0. Pre-registered design summary

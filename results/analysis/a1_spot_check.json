@@ -1,0 +1,215 @@
+{
+  "n_sampled": 30,
+  "words": [
+    {
+      "word": "व्यवसायी",
+      "upos": "NOUN",
+      "lemma": "व्यवसायी",
+      "feats": "Case=Acc|Gender=Masc|Number=Sing|Person=3",
+      "inflected": false
+    },
+    {
+      "word": "रज़ा",
+      "upos": "PROPN",
+      "lemma": "रज़ा",
+      "feats": "Case=Nom|Gender=Masc|Number=Sing|Person=3",
+      "inflected": false
+    },
+    {
+      "word": "टिम",
+      "upos": "PROPN",
+      "lemma": "टिम",
+      "feats": "Case=Nom|Gender=Masc|Number=Sing|Person=3",
+      "inflected": false
+    },
+    {
+      "word": "परतों",
+      "upos": "NOUN",
+      "lemma": "परत",
+      "feats": "Case=Acc|Gender=Fem|Number=Plur|Person=3",
+      "inflected": true
+    },
+    {
+      "word": "ऑक्सीकरण",
+      "upos": "NOUN",
+      "lemma": "ऑक्सीकरण",
+      "feats": "Case=Nom|Gender=Masc|Number=Sing|Person=3",
+      "inflected": false
+    },
+    {
+      "word": "वन्यजीव",
+      "upos": "NOUN",
+      "lemma": "वन्यजीव",
+      "feats": "Case=Nom|Gender=Masc|Number=Sing|Person=3",
+      "inflected": false
+    },
+    {
+      "word": "डालना",
+      "upos": "VERB",
+      "lemma": "डालना",
+      "feats": "Gender=Masc|Number=Sing|VerbForm=Inf|Voice=Act",
+      "inflected": false
+    },
+    {
+      "word": "जरुरी",
+      "upos": "ADJ",
+      "lemma": "जरुरी",
+      "feats": "",
+      "inflected": false
+    },
+    {
+      "word": "रो",
+      "upos": "NOUN",
+      "lemma": "रोना",
+      "feats": "Case=Nom|Gender=Masc|Number=Sing|Person=3",
+      "inflected": true
+    },
+    {
+      "word": "पर्दे",
+      "upos": "NOUN",
+      "lemma": "पर्दा",
+      "feats": "Case=Acc|Gender=Masc|Number=Sing|Person=3",
+      "inflected": true
+    },
+    {
+      "word": "उभरा",
+      "upos": "VERB",
+      "lemma": "उभरना",
+      "feats": "Aspect=Perf|Gender=Masc|Number=Sing|VerbForm=Part|Voice=Act",
+      "inflected": true
+    },
+    {
+      "word": "जटिलताओं",
+      "upos": "NOUN",
+      "lemma": "जटिलता",
+      "feats": "Case=Acc|Gender=Fem|Number=Plur|Person=3",
+      "inflected": true
+    },
+    {
+      "word": "अनुवादक",
+      "upos": "NOUN",
+      "lemma": "अनुवादक",
+      "feats": "Case=Nom|Gender=Masc|Number=Sing|Person=3",
+      "inflected": false
+    },
+    {
+      "word": "नारा",
+      "upos": "NOUN",
+      "lemma": "नारा",
+      "feats": "Case=Nom|Gender=Masc|Number=Sing|Person=3",
+      "inflected": false
+    },
+    {
+      "word": "प्रीमियम",
+      "upos": "NOUN",
+      "lemma": "प्रीमियम",
+      "feats": "Case=Nom|Gender=Masc|Number=Sing|Person=3",
+      "inflected": false
+    },
+    {
+      "word": "उर्वर",
+      "upos": "NOUN",
+      "lemma": "उर्वर",
+      "feats": "Case=Nom|Gender=Masc|Number=Sing|Person=3",
+      "inflected": false
+    },
+    {
+      "word": "मोटरसाइकिल",
+      "upos": "NOUN",
+      "lemma": "मोटरसाइकिल",
+      "feats": "Case=Nom|Gender=Fem|Number=Sing|Person=3",
+      "inflected": false
+    },
+    {
+      "word": "कागज़",
+      "upos": "NOUN",
+      "lemma": "कागज",
+      "feats": "Case=Acc|Gender=Masc|Number=Sing|Person=3",
+      "inflected": true
+    },
+    {
+      "word": "शुभारंभ",
+      "upos": "NOUN",
+      "lemma": "शुभारंभ",
+      "feats": "Case=Nom|Gender=Masc|Number=Sing|Person=3",
+      "inflected": false
+    },
+    {
+      "word": "अवगत",
+      "upos": "ADJ",
+      "lemma": "अवगत",
+      "feats": "",
+      "inflected": false
+    },
+    {
+      "word": "ऋणात्मक",
+      "upos": "ADJ",
+      "lemma": "ऋणात्मक",
+      "feats": "",
+      "inflected": false
+    },
+    {
+      "word": "रांची",
+      "upos": "PROPN",
+      "lemma": "रांची",
+      "feats": "Case=Acc|Gender=Masc|Number=Sing|Person=3",
+      "inflected": false
+    },
+    {
+      "word": "जीप",
+      "upos": "NOUN",
+      "lemma": "जीप",
+      "feats": "Case=Nom|Gender=Fem|Number=Sing|Person=3",
+      "inflected": false
+    },
+    {
+      "word": "ब्रायंट",
+      "upos": "PROPN",
+      "lemma": "ब्रायंट",
+      "feats": "Case=Nom|Gender=Masc|Number=Sing|Person=3",
+      "inflected": false
+    },
+    {
+      "word": "पंचांग",
+      "upos": "NOUN",
+      "lemma": "पंचांग",
+      "feats": "Case=Acc|Gender=Masc|Number=Sing|Person=3",
+      "inflected": false
+    },
+    {
+      "word": "हुक्म",
+      "upos": "NOUN",
+      "lemma": "हुक्म",
+      "feats": "Case=Acc|Gender=Masc|Number=Sing|Person=3",
+      "inflected": false
+    },
+    {
+      "word": "अंगूर",
+      "upos": "NOUN",
+      "lemma": "अंगूर",
+      "feats": "Case=Acc|Gender=Masc|Number=Sing|Person=3",
+      "inflected": false
+    },
+    {
+      "word": "जश्न",
+      "upos": "NOUN",
+      "lemma": "जश्न",
+      "feats": "Case=Acc|Gender=Masc|Number=Sing|Person=3",
+      "inflected": false
+    },
+    {
+      "word": "पीयूष",
+      "upos": "PROPN",
+      "lemma": "पीयूष",
+      "feats": "Case=Nom|Gender=Masc|Number=Sing|Person=3",
+      "inflected": false
+    },
+    {
+      "word": "लौटे",
+      "upos": "VERB",
+      "lemma": "लौटना",
+      "feats": "Aspect=Perf|Gender=Masc|Number=Plur|VerbForm=Part|Voice=Act",
+      "inflected": true
+    }
+  ]
+}

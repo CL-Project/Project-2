@@ -1,0 +1,29 @@
+{
+  "verdict": "not supported",
+  "gaps": {
+    "T1": 0.1344,
+    "T2": 0.1065,
+    "T3": -0.0034
+  },
+  "ordered": false,
+  "adjacent": [
+    {
+      "comparison": "T2_minus_T1",
+      "value": -0.027910069980014496,
+      "ci_low": -0.060309573995210836,
+      "ci_high": 0.006338759532720027,
+      "excludes_zero": false,
+      "method": "unpaired_combination_of_paired_gaps"
+    },
+    {
+      "comparison": "T3_minus_T2",
+      "value": -0.10988200158112026,
+      "ci_low": -0.1449347055895529,
+      "ci_high": -0.0768278042924487,
+      "excludes_zero": true,
+      "method": "unpaired_combination_of_paired_gaps"
+    }
+  ],
+  "best_static": "w2v",
+  "best_pretrained": "labse"
+}

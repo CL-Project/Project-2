@@ -100,19 +100,48 @@ mE5 0.597, BM25+MT 0.399, `ft_ref` 0.244, `w2v` 0.234, LaBSE 0.231, MuRIL 0.098.
 0.416, MuRIL 0.296. LaBSE's paragraph-level result was checked against gold-only retrieval
 and shuffled-gold controls before being logged (see `docs/DECISIONS.md` D37).
 
+**Analysis (RQ2).** The H1 gap-by-granularity analysis (`results/analysis/gaps.csv`) puts
+the best-system gap at .134 (T1), .107 (T2) and -.003 (T3): the gap does not widen with
+granularity, so H1 is **not supported**. On inflected forms (`analysis/a1_morphology.py`)
+fastText is .040 above Word2Vec with a paired interval that contains zero, so H2b is **not
+supported**. Frequency bins, vocabulary layers, entity density, word shuffling and the
+hypothesis table are in `results/analysis/`; the failure taxonomy sampling is in
+`analysis/taxonomy/` for human labelling. The full report is `report/hi_en_retrieval_report.tex`.
+
 ## Repository layout
 - `configs/` dataset, model and task settings
-- `scripts/` runnable entry points
+- `scripts/` runnable entry points (`run_all.sh` is the ordered pipeline)
 - `src/` library code (text processing, metrics, retrieval, embeddings, tasks)
 - `tests/` unit tests
-- `analysis/` linguistic analyses and the polysemy probe set
-- `results/` result CSVs and plots
-- `docs/` decision log, data card, contributions
-- `report/` LaTeX report
+- `analysis/` linguistic analyses (A1-A8), the gap and hypothesis steps, and the polysemy probe set
+- `results/` result CSVs, per-query files, analysis outputs and plots
+- `docs/` decision log, data card, results, tuning findings (`TUNING_FINDINGS.md`), contributions, AI-use log
+- `report/` LaTeX report and its generated assets
 - `data/` downloaded and processed data (git-ignored)
 
+## Reproduce (analysis and report)
+```bash
+# linguistic analyses and hypotheses (read results/per_item/, no retraining)
+uv run python analysis/s34_gaps.py
+uv run python analysis/a2_frequency.py
+uv run python analysis/a1_morphology.py
+uv run python analysis/a4_vocab_layers.py
+uv run python analysis/a5_entity_density.py
+uv run python analysis/a6_shuffling.py --tasks t2_flores t3_xquad
+uv run python analysis/a7_query_type.py
+uv run python analysis/s41_hypotheses.py
+uv run python analysis/s43_failure_sample.py    # exports failures for human labelling
+uv run python analysis/a8_taxonomy.py            # aggregates once labels exist
+
+# report assets and the report
+uv run python scripts/make_report_assets.py
+# compile report/hi_en_retrieval_report.tex with XeLaTeX or LuaLaTeX (Devanagari)
+```
+`scripts/run_all.sh` runs the entire pipeline in order, from download to report assets.
+
 ## Contributions
-TODO: per-member contribution statement.
+Per-member contributions are recorded in [`docs/CONTRIBUTIONS.md`](docs/CONTRIBUTIONS.md).
+The AI-use statement is in [`docs/AI_USE_LOG.md`](docs/AI_USE_LOG.md).
 
 ## References
 - Conneau et al. (2018). Word Translation Without Parallel Data.

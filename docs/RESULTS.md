@@ -494,3 +494,89 @@ paragraphs, where a length bonus cannot apply, the frozen `b=0.75` is better
 (0.832 versus 0.761), and the whole gain sits in the longest bucket (0.634
 versus 0.927). It is a length artefact of the D33 pool mismatch, not relevance.
 `baselines.bm25` is unchanged and no `bm25-tuned` rows are logged.
+
+## Analyses (S34 to S45)
+
+Every analysis reads the frozen per-item files and the cached embeddings; none
+retrains anything, so no frozen number can change. Outputs are in
+`results/analysis/` and `results/plots/`; commands are in the README and
+`scripts/run_all.sh`.
+
+### H1 gap by granularity (S34, D50, D51)
+
+Best static `w2v`, best pretrained `labse` (D07 rule on T2 MRR). Top-1 gaps with
+paired 95% intervals:
+
+| task | best pretrained | best static | gap | 95% CI |
+| --- | --- | --- | ---: | --- |
+| T1 | LaBSE | w2v | +0.134 | [+0.102, +0.165] |
+| T2 | LaBSE | w2v | +0.107 | [+0.094, +0.120] |
+| T3 | LaBSE | w2v | −0.003 | [−0.036, +0.026] |
+
+The gap does not widen; the ordering is reversed, so **H1 is not supported**. The
+full 2x2 grid (`gaps_grid.csv`) shows the T3 gap is −0.003 against LaBSE but
++0.362 against mE5, so the paragraph result depends heavily on which pretrained
+model is chosen. Translate-test gaps are reported separately
+(`gaps_translate_test.csv`) and are not pooled into the verdict.
+
+### A2 frequency (S35, D54)
+
+P@1 rises with frequency for every system; the very-frequent cross-validated band
+is the closest static-versus-pretrained comparison (w2v .528 vs LaBSE .566, paired
++0.037 [0.018, 0.055]). The interval excludes zero, so **H2a is not supported**.
+Source-side OOV is zero by construction; ~2.7% of gold translations fall outside
+the shared English pool (`a2_oov_rates.csv`).
+
+### A1 morphology (S36, D52, D53)
+
+On the Stanza-defined inflected subset (n=225) fastText is +0.040 P@1 over w2v with
+a paired interval [−0.018, 0.093], so **H2b is not supported**. Stanza labels are
+indicative; a 30-word spot check is exported for a human.
+
+### A4 vocabulary layers (S37, D55)
+
+Etymology layers from Kaikki: Sanskritic 381, Perso-Arabic 91, English 64, other
+loan 4, unknown 918 (63%, reported not guessed). The static-versus-pretrained
+ordering is stable across layers.
+
+### A5 entity density (S38)
+
+Entity density does not hurt T2: the encoders are at ceiling in every bin and the
+static systems are slightly better on entity-dense sentences.
+
+### A6 word shuffling (S39, D56)
+
+Shuffle effect = shuffled − re-joined, averaged over 5 seeds (1 for `bm25_mt`,
+which re-translates each shuffle).
+
+| task | system | shuffle effect | 95% CI |
+| --- | --- | ---: | --- |
+| T2 | w2v / ft / ft_ref | 0.000 | [0, 0] |
+| T2 | LaBSE | −0.0005 | [−0.0015, 0.0000] |
+| T2 | mE5 | −0.0044 | [−0.0068, −0.0022] |
+| T2 | MuRIL | −0.3463 | [−0.3662, −0.3268] |
+| T2 | bm25_mt (MT, separate) | −0.1603 | [−0.1772, −0.1439] |
+| T3 | w2v / ft / ft_ref | 0.000 | [0, 0] |
+| T3 | LaBSE | −0.0018 | [−0.0173, 0.0145] |
+| T3 | mE5 | −0.1289 | [−0.1486, −0.1097] |
+| T3 | MuRIL | −0.0647 | [−0.0792, −0.0519] |
+
+Bag-of-words drop is exactly zero (asserted). The pretrained drop depends on the
+encoder and the granularity, so **H3 is supported** with that qualification.
+
+### A3 polysemy probe (S40, D57)
+
+Human-owned; validated and scored only on `verified` rows. At submission the probe
+has no verified rows, so it reports the pipeline and validation rules, not a
+result.
+
+### Failure taxonomy (S43, S45)
+
+`analysis/s43_failure_sample.py` exports 50 T2 and 25 T3 top-1 failures for the
+best static system (LaBSE has zero T2 failures, a real ceiling result) plus 25 T3
+failures for LaBSE, with empty label columns and a 20-item overlap file for
+Cohen's kappa. The two systems' T3 failure sets overlap on only 1 of ~49 items,
+which is itself informative. Labels are human work; `a8_taxonomy.py` aggregates
+them and reports unlabelled rows rather than guessing. At submission no row is
+labelled, so it lists the files and stops.
+
