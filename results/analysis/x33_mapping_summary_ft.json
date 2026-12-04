@@ -1,0 +1,13 @@
+{
+  "system": "ft",
+  "selected_on": "selection_mrr (CV folds 1-4; fold 5 held out)",
+  "selected": {
+    "variant": "frozen",
+    "csls_k": 20
+  },
+  "frozen": {
+    "variant": "frozen",
+    "csls_k": 10
+  },
+  "heldout_gain": 0.0010245901639344135
+}

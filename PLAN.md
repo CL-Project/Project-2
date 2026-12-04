@@ -286,7 +286,7 @@ For `labse`, `me5`, `muril`: encode questions (`kind="query"`) and both pools (`
 
 ### S32 Checkpoint 3: freeze experiments
 **Owner:** both | **End of week 3 at the latest**
-All systems x T1 to T3 in one table, every cell with a CI. **Freeze**: from here on, no new systems and no re-runs except bug fixes recorded in `docs/DECISIONS.md`. Tag the commit `experiments-frozen`. Re-apply the cut list if behind.
+All systems x T1 to T3 in one table, every cell with a CI. **Freeze**: from here on, no new systems and no re-runs except bug fixes recorded in `docs/DECISIONS.md`. Tag the commit `experiments-frozen`. Re-apply the cut list if behind. This set is the `frozen` track; D41 later opens a second phase of separately tagged `tuned`/`extended` rows that never modify it.
 
 ### S33 (optional) T3b MIRACL-hi
 **Owner:** B | **Est.:** 4 to 6 h | **Only after S32**

@@ -161,10 +161,6 @@ Cross-lingual penalty on T3 (Recall@1, en–en minus hi–en; current values fro
 - **D45**: Chunked-paragraph encoding reinstated (it was cut item 3 in Appendix C), if X2.5 is done.
 - **D46**: Any external-data scale-up is `extended` and breaks D12 by construction; T3b overlap result and its handling (X1.7).
 
-## Replacement text for Section 4 of the report
-
-> **4 Evaluation protocol.** Every metric is reported with a 95% percentile bootstrap interval, 1,000 resamples, seed 42. The resampling unit is the query, except on T3, where it is the gold paragraph because about five questions share one (D43). Differences between systems use a paired bootstrap on the same units. Four decisions were fixed before any number was produced: one candidate pool per language and task; one Procrustes map per direction; the SIF component fitted only on held-out text; and the rule that picks the best static and best pretrained system. After the mid-point results were seen we opened a second phase (D41). Rows labelled *frozen* follow the four original decisions unchanged. Rows labelled *tuned* keep the system but change settings selected on development data only: MUSE-train cross-validation, FLORES dev, or the held-out folds of a cross-fit on XQuAD and MIRACL (D42, D44); candidate pools and query sets are unchanged. Rows labelled *extended* add components or change the system class (query translation, lexical hybrid, reranking, fine-tuning, additional training data) and are reported in separate tables. The original selection rule is applied to the frozen rows, and we additionally report all four static-by-pretrained pairings. Every post-mid-point change is listed in the decision log with its date and rationale (D41–D46), and the tuning effort per system is recorded in Table X.
-
 ---
 
 ## Not checked, and left out

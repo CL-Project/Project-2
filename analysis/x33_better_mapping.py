@@ -1,6 +1,7 @@
 """X3.3: does a better mapping help the static systems on T1?
 
-Three changes are tried in the order the checklist gives, each on top of the last:
+The variants are tried in the order the checklist gives, each step on top of the
+previous best:
 
 1. **Clean the seed dictionary.**  22.8% of the `hi-en` MUSE train pairs are
    one-to-one; the rest share a source or a target, and shared targets are
@@ -8,7 +9,12 @@ Three changes are tried in the order the checklist gives, each on top of the las
 2. **Centre before fitting** (normalise, centre, normalise).
 3. **Iterative refinement**: induce a dictionary from mutual nearest neighbours
    on the shared candidate pools and refit, twice.
-4. **CSLS k** in {5, 10, 20} is swept at the end on top of the best mapping.
+4. **RCSLS** (`align.rcsls`) on top of the frozen Procrustes map.  With
+   ``margin = 0`` the surrogate is exactly the pairwise ranking loss, so a map
+   that already ranks a seed pair first contributes nothing and the ones that do
+   not are pulled in.  As with the other variants, every gradient step is fit
+   on train folds only and the held-out fold is scored by a map that never saw it.
+5. **CSLS k** in {5, 10, 20} is swept at the end on top of the best mapping.
 
 Everything is selected on the **MUSE-train cross-validation** (folds 1-4), never
 on test pairs, FLORES, XQuAD or MIRACL (D10, D42).  Fold 5 is held out and
@@ -22,6 +28,8 @@ Usage::
 
     uv run python analysis/x33_better_mapping.py --system ft
     uv run python analysis/x33_better_mapping.py --system w2v --static-root ~/x31-.../final
+    uv run python analysis/x33_better_mapping.py --system ft --variants frozen rcsls_10 \\
+        --save-mapping-dir data/vectors/mappings
 """
 
 from __future__ import annotations
@@ -60,8 +68,41 @@ VARIANTS = (
     {"name": "clean_centred", "clean": "one_to_one", "centred": True, "refine": 0},
     {"name": "refined", "clean": "none", "centred": False, "refine": 2},
     {"name": "clean_centred_refined", "clean": "one_to_one", "centred": True, "refine": 2},
+    # RCSLS on top of the frozen map: the checklist's step 3, and the only
+    # variant that optimises retrieval over the whole candidate grid.  Step size
+    # matters: the update moves the matrix by `learning_rate` in Frobenius norm,
+    # so the 0.1 default needed ~100 iterations to match 1.0 in 50.  The
+    # diagnostic trace (fixed-pair loss 0.164 -> 0.031, seed top-1 .326 -> .359)
+    # is what these four settings sample.
+    {"name": "rcsls_10", "clean": "none", "centred": False, "refine": 0, "rcsls": 10},
+    {
+        "name": "rcsls_50_lr0p3",
+        "clean": "none",
+        "centred": False,
+        "refine": 0,
+        "rcsls": 50,
+        "learning_rate": 0.3,
+    },
+    {
+        "name": "rcsls_50_lr1p0",
+        "clean": "none",
+        "centred": False,
+        "refine": 0,
+        "rcsls": 50,
+        "learning_rate": 1.0,
+    },
+    {
+        "name": "rcsls_100_lr1p0",
+        "clean": "none",
+        "centred": False,
+        "refine": 0,
+        "rcsls": 100,
+        "learning_rate": 1.0,
+    },
 )
 CSLS_K_GRID = (5, 10, 20)
+DEFAULT_LEARNING_RATE = 0.1
+DEFAULT_MARGIN = 0.0
 
 
 def load_candidates(lang: str) -> list[str]:
@@ -106,6 +147,18 @@ def build_mapping(
             source_candidates=source_candidates,
             target_candidates=target_candidates,
             iterations=variant["refine"],
+        )
+    if variant.get("rcsls"):
+        mapping, history = align.rcsls(
+            source_vectors,
+            target_vectors,
+            usable,
+            mapping,
+            source_candidates=source_candidates,
+            target_candidates=target_candidates,
+            iterations=variant["rcsls"],
+            learning_rate=variant.get("learning_rate", DEFAULT_LEARNING_RATE),
+            margin=variant.get("margin", DEFAULT_MARGIN),
         )
     if not align.is_orthogonal(mapping):
         raise RuntimeError(f"{variant['name']}: mapping is not orthogonal")
@@ -163,6 +216,64 @@ def cv_ranks(
     return {"all": ranks, "selection": selection, "heldout": heldout}
 
 
+def variant_columns(variant: dict) -> dict:
+    """Return the CSV columns that describe a mapping variant."""
+    return {
+        "variant": variant["name"],
+        "clean": variant["clean"],
+        "centred": variant["centred"],
+        "refine": variant["refine"],
+        "rcsls_iter": variant.get("rcsls", 0),
+        "rcsls_lr": variant.get("learning_rate", np.nan) if variant.get("rcsls") else np.nan,
+        "rcsls_margin": variant.get("margin", np.nan) if variant.get("rcsls") else np.nan,
+    }
+
+
+def score_columns(ranks: dict[str, np.ndarray]) -> dict:
+    """Return the selection/held-out metrics computed from a rank array."""
+    return {
+        "selection_p1": float(np.mean(ranks["selection"] <= 1)),
+        "selection_mrr": float(np.mean(1.0 / ranks["selection"])),
+        "heldout_p1": float(np.mean(ranks["heldout"] <= 1)),
+        "heldout_mrr": float(np.mean(1.0 / ranks["heldout"])),
+        "n_selection": int(ranks["selection"].size),
+        "n_heldout": int(ranks["heldout"].size),
+    }
+
+
+def save_direction_mapping(
+    system: str,
+    setting: str,
+    variant: dict,
+    *,
+    destination: Path,
+    seed: int,
+    static_root: Path | str | None = None,
+) -> Path:
+    """Fit ``variant`` on all of ``setting``'s train pairs and save the matrix.
+
+    The evaluation directions (``hi-en`` and ``en-hi``) use different MUSE
+    dictionaries, so a better map has to be exported once per direction
+    (D01).  The saved file is what ``run_eval.py --mapping-dir`` reads.
+    """
+    source_lang, target_lang = setting.split("-")
+    source_vectors = static.load(system, source_lang, static_root=static_root)
+    target_vectors = static.load(system, target_lang, static_root=static_root)
+    pairs = align.read_pairs(MUSE_DIR / f"{setting}.0-5000.txt")
+    mapping, audit = build_mapping(
+        variant,
+        source_vectors=source_vectors,
+        target_vectors=target_vectors,
+        pairs=pairs,
+        source_candidates=load_candidates(source_lang),
+        target_candidates=load_candidates(target_lang),
+    )
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    np.save(destination, mapping)
+    print(f"  saved {setting} mapping ({audit['n_pairs']} pairs, seed {seed}) -> {destination}")
+    return destination
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run the mapping variants and the CSLS sweep, selecting on CV folds 1-4."""
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -172,9 +283,30 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
     parser.add_argument("--results-dir", type=Path, default=results_log.DEFAULT_RESULTS_DIR)
     parser.add_argument("--skip-csls-sweep", action="store_true")
+    parser.add_argument(
+        "--variants",
+        nargs="+",
+        default=None,
+        help="only run these variant names (default: all; e.g. 'frozen rcsls_10')",
+    )
+    parser.add_argument(
+        "--save-mapping-dir",
+        type=Path,
+        default=None,
+        help="directory to save the selected map for both directions, for run_eval --mapping-dir",
+    )
     parser.add_argument("--no-log", action="store_true")
     args = parser.parse_args(argv)
     args.output_dir.mkdir(parents=True, exist_ok=True)
+
+    selected_variants = [
+        variant for variant in VARIANTS if args.variants is None or variant["name"] in args.variants
+    ]
+    if not selected_variants:
+        raise SystemExit(f"no variant matches --variants {' '.join(args.variants)}")
+    unknown = set(args.variants or ()) - {variant["name"] for variant in VARIANTS}
+    if unknown:
+        raise SystemExit(f"unknown variants: {sorted(unknown)}")
 
     root = static.STATIC_ROOT if args.static_root is None else args.static_root
     source_vectors = static.load(args.system, "hi", static_root=root)
@@ -193,7 +325,7 @@ def main(argv: list[str] | None = None) -> int:
 
     rows: list[dict] = []
     best: tuple[str, float, dict] | None = None
-    for variant in VARIANTS:
+    for variant in selected_variants:
         started = time.perf_counter()
         # Report the mapping fitted on all train pairs for its size; the CV below
         # refits per fold, which is what the numbers come from.
@@ -220,19 +352,11 @@ def main(argv: list[str] | None = None) -> int:
         row = {
             "system": args.system,
             "static_root": "frozen" if args.static_root is None else str(args.static_root),
-            "variant": variant["name"],
-            "clean": variant["clean"],
-            "centred": variant["centred"],
-            "refine": variant["refine"],
+            **variant_columns(variant),
             "csls_k": 10,
             "n_pairs": audit["n_pairs"],
             "refine_history": json.dumps(audit["refine_history"]),
-            "selection_p1": float(np.mean(ranks["selection"] <= 1)),
-            "selection_mrr": float(np.mean(1.0 / ranks["selection"])),
-            "heldout_p1": float(np.mean(ranks["heldout"] <= 1)),
-            "heldout_mrr": float(np.mean(1.0 / ranks["heldout"])),
-            "n_selection": int(ranks["selection"].size),
-            "n_heldout": int(ranks["heldout"].size),
+            **score_columns(ranks),
             "runtime_s": round(time.perf_counter() - started, 1),
         }
         rows.append(row)
@@ -268,19 +392,11 @@ def main(argv: list[str] | None = None) -> int:
                 {
                     "system": args.system,
                     "static_root": "frozen" if args.static_root is None else str(args.static_root),
-                    "variant": variant["name"],
-                    "clean": variant["clean"],
-                    "centred": variant["centred"],
-                    "refine": variant["refine"],
+                    **variant_columns(variant),
                     "csls_k": csls_k,
                     "n_pairs": np.nan,
                     "refine_history": "",
-                    "selection_p1": float(np.mean(ranks["selection"] <= 1)),
-                    "selection_mrr": float(np.mean(1.0 / ranks["selection"])),
-                    "heldout_p1": float(np.mean(ranks["heldout"] <= 1)),
-                    "heldout_mrr": float(np.mean(1.0 / ranks["heldout"])),
-                    "n_selection": int(ranks["selection"].size),
-                    "n_heldout": int(ranks["heldout"].size),
+                    **score_columns(ranks),
                     "runtime_s": round(time.perf_counter() - started, 1),
                 }
             )
@@ -300,21 +416,45 @@ def main(argv: list[str] | None = None) -> int:
         f"selected on CV folds 1-4: variant={chosen.variant} csls_k={int(chosen.csls_k)} "
         f"(selection P@1 {chosen.selection_p1:.4f}, heldout P@1 {chosen.heldout_p1:.4f})"
     )
-    frozen = table[(table.variant == "frozen") & (table.csls_k == 10)].iloc[0]
-    print(
-        f"frozen baseline: selection P@1 {frozen.selection_p1:.4f}, heldout P@1 {frozen.heldout_p1:.4f}"
-    )
+    frozen_rows = table[(table.variant == "frozen") & (table.csls_k == 10)]
+    frozen = frozen_rows.iloc[0] if len(frozen_rows) else None
+    if frozen is not None:
+        print(
+            f"frozen baseline: selection P@1 {frozen.selection_p1:.4f}, heldout P@1 {frozen.heldout_p1:.4f}"
+        )
 
+    chosen_variant = next(variant for variant in VARIANTS if variant["name"] == chosen.variant)
     summary = {
         "system": args.system,
         "selected_on": "selection_mrr (CV folds 1-4; fold 5 held out)",
-        "selected": {"variant": str(chosen.variant), "csls_k": int(chosen.csls_k)},
+        "selected": {
+            "variant": str(chosen.variant),
+            "csls_k": int(chosen.csls_k),
+            **{
+                key: value
+                for key, value in variant_columns(chosen_variant).items()
+                if key != "variant"
+            },
+        },
         "frozen": {"variant": "frozen", "csls_k": 10},
-        "heldout_gain": float(chosen.heldout_p1 - frozen.heldout_p1),
+        "heldout_gain": (
+            float(chosen.heldout_p1 - frozen.heldout_p1) if frozen is not None else None
+        ),
     }
     (args.output_dir / f"x33_mapping_summary_{args.system}.json").write_text(
         json.dumps(summary, indent=2) + "\n", encoding="utf-8"
     )
+
+    if args.save_mapping_dir is not None:
+        for setting in (SETTING, "en-hi"):
+            save_direction_mapping(
+                args.system,
+                setting,
+                chosen_variant,
+                destination=args.save_mapping_dir / f"{args.system}_{setting}.npy",
+                seed=args.seed,
+                static_root=root,
+            )
 
     if not args.no_log:
         for row in rows:
@@ -329,7 +469,9 @@ def main(argv: list[str] | None = None) -> int:
                     "runtime_s": row["runtime_s"],
                     "notes": (
                         f"variant={row['variant']} clean={row['clean']} centred={row['centred']} "
-                        f"refine={row['refine']} csls_k={row['csls_k']} "
+                        f"refine={row['refine']} rcsls_iter={row['rcsls_iter']} "
+                        f"rcsls_lr={row['rcsls_lr']} rcsls_margin={row['rcsls_margin']} "
+                        f"csls_k={row['csls_k']} "
                         f"selected_on=folds1-4 heldout_p1={row['heldout_p1']:.4f}"
                     ),
                 },

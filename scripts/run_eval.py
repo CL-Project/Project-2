@@ -398,7 +398,28 @@ def static_vectors(system: str, lang: str, *, with_subwords: bool = False, stati
 
 
 def direction_mapping(args: argparse.Namespace, system: str, setting: str, source_lang: str, target_lang: str):
-    """Fit the direction's Procrustes mapping from the MUSE train pairs."""
+    """Load the direction's saved mapping, or fit Procrustes from the MUSE train pairs.
+
+    A saved mapping comes from ``analysis/x33_better_mapping.py
+    --save-mapping-dir`` (X3.3) and replaces the frozen Procrustes map for the
+    same direction.  D01 still holds: one map per direction, fitted on that
+    direction's train pairs.
+    """
+    import numpy as np
+
+    mapping_dir = getattr(args, "mapping_dir", None)
+    if mapping_dir is not None:
+        path = Path(mapping_dir) / f"{system}_{setting}.npy"
+        if not path.exists():
+            raise SystemExit(f"--mapping-dir is set but {path} does not exist")
+        mapping = np.load(path).astype(np.float32)
+        if mapping.ndim != 2 or mapping.shape[0] != mapping.shape[1]:
+            raise SystemExit(f"{path}: expected a square matrix, got shape {mapping.shape}")
+        if not align.is_orthogonal(mapping):
+            raise SystemExit(f"{path}: mapping is not orthogonal")
+        LOGGER.info("%s %s: loaded mapping from %s", system, setting, path)
+        return mapping, None
+
     source_vectors = static_vectors(system, source_lang, static_root=args.static_root)
     target_vectors = static_vectors(system, target_lang, static_root=args.static_root)
     pairs = align.read_pairs(MUSE_DIR / f"{setting}.0-5000.txt")
@@ -407,6 +428,13 @@ def direction_mapping(args: argparse.Namespace, system: str, setting: str, sourc
         raise RuntimeError("Procrustes returned a non-orthogonal mapping")
     LOGGER.info("%s %s: mapping fitted on %d seed pairs", system, setting, n_used)
     return mapping, n_used
+
+
+def mapping_notes(args: argparse.Namespace, n_used: int | None) -> dict[str, Any]:
+    """Return the notes that record which mapping a run used."""
+    if getattr(args, "mapping_dir", None) is not None:
+        return {"mapping": "saved", "mapping_dir": str(args.mapping_dir)}
+    return {"mapping": "procrustes", "mapping_pairs": n_used}
 
 
 def t1_vectors(args: argparse.Namespace, setting: str, pool: bli.BLIPool):
@@ -425,7 +453,7 @@ def t1_vectors(args: argparse.Namespace, setting: str, pool: bli.BLIPool):
             mapping, n_used = direction_mapping(args, args.system, setting, source_lang, target_lang)
             query = align.apply_mapping(static.vector_matrix(source_vectors, pool.query_words), mapping)
             source = align.apply_mapping(static.vector_matrix(source_vectors, source_candidates), mapping)
-            notes = {"mapping_pairs": n_used}
+            notes = mapping_notes(args, n_used)
         candidates = align.l2_normalize(static.vector_matrix(target_vectors, pool.candidate_words))
         return query, candidates, source, notes
 
@@ -710,7 +738,7 @@ def run_t2_static(args: argparse.Namespace, setting: str, pool: parallel.Paralle
     else:
         mapping, n_used = direction_mapping(args, args.system, setting, source_lang, target_lang)
         source_mapping, target_mapping = mapping, None
-        notes = {"mapping_pairs": n_used}
+        notes = mapping_notes(args, n_used)
 
     query_vectors, query_stats = sif_matrix(
         args.system,
@@ -955,7 +983,7 @@ def run_t3_static(
         mapping, n_used = direction_mapping(args, args.system, setting, query_lang, doc_lang)
         query_mapping = mapping
         doc_mapping = None
-        notes = {"mapping_pairs": n_used}
+        notes = mapping_notes(args, n_used)
 
     query_vectors, query_stats = t3_paragraph_matrix(
         args.system,
@@ -1347,6 +1375,16 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "--mapping-dir",
+        type=Path,
+        default=None,
+        help=(
+            "directory of saved mapping matrices named <system>_<setting>.npy "
+            "(from analysis/x33_better_mapping.py --save-mapping-dir); replaces the "
+            "frozen Procrustes map and namespaces the SIF/CSLS caches by its digest (X3.3)"
+        ),
+    )
+    parser.add_argument(
         "--mt-model",
         default=None,
         help=(
@@ -1369,21 +1407,41 @@ def _cache_system(args: argparse.Namespace, name: str) -> str:
     return f"{slug}__{name}" if slug else name
 
 
+def _mapping_digest(mapping_dir: Path) -> str:
+    """Return a short digest of the saved mapping matrices in ``mapping_dir``.
+
+    The cached CSLS hubness terms and SIF principal components are fitted in the
+    mapped space, so a different map must not reuse them (X3.3).
+    """
+    digest = hashlib.sha256()
+    for path in sorted(Path(mapping_dir).glob("*.npy")):
+        digest.update(path.name.encode("utf-8"))
+        digest.update(path.read_bytes())
+    return digest.hexdigest()[:8]
+
+
 def static_cache_slug(args: argparse.Namespace) -> str:
-    """Return a cache-name prefix for the static root (empty for the frozen root).
+    """Return a cache-name prefix for the static root and the saved mapping.
 
     The CSLS ``r_S`` vectors and the SIF principal components depend on the
     trained vectors, not only on the system name.  Keying them without the root
     would let a retrained model silently reuse the frozen model's cached terms
     (X0.4).  The prefix is ``<basename>-<path digest>`` because two search roots
     can easily share a basename such as ``static``.
+
+    A saved mapping (``--mapping-dir``) changes the space those terms are fitted
+    in, so its digest is appended as ``map-<digest>`` for the same reason.
     """
+    parts: list[str] = []
     root = static.STATIC_ROOT if args.static_root is None else Path(args.static_root)
     resolved = root.resolve()
-    if resolved == static.STATIC_ROOT.resolve():
-        return ""
-    digest = hashlib.sha256(str(resolved).encode("utf-8")).hexdigest()[:8]
-    return f"{resolved.name}-{digest}"
+    if resolved != static.STATIC_ROOT.resolve():
+        digest = hashlib.sha256(str(resolved).encode("utf-8")).hexdigest()[:8]
+        parts.append(f"{resolved.name}-{digest}")
+    mapping_dir = getattr(args, "mapping_dir", None)
+    if mapping_dir is not None:
+        parts.append(f"map-{_mapping_digest(Path(mapping_dir))}")
+    return "-".join(parts)
 
 
 def _note_string(args: argparse.Namespace, notes: dict[str, Any]) -> str:

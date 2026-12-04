@@ -43,7 +43,7 @@ Suggested workstreams (`PLAN.md` Appendix D) — the humans decide who is A and 
 | S29 | T3 BM25 baselines | B | `run_eval.py --task t3_xquad` BM25 path (`bm25` en-en/hi-hi, `bm25_mt` hi-en), `tests/test_run_eval_t3.py`; `en-en` Recall@5 = 0.924 clears the sanity bar |
 | S30 | T3 encoders | B | T3 encoder path (query/passage kinds, per-pool truncation counts); LaBSE weak result investigated and recorded as D37 |
 | S31 | T3 static systems | A | Paragraph-level SIF PC (20,000 `fit`-shard paragraphs, D35), query-side mapping (D36), four settings for `w2v`/`ft`/`ft_ref` plus the plain-average ablation |
-| S32 | Checkpoint 3 | A | Checkpoint 3 tables in `docs/RESULTS.md`, freeze recorded as D40, experiment set frozen |
+| S32 | Checkpoint 3 | A | Checkpoint 3 tables in `docs/RESULTS.md`, freeze recorded as D40 (the `frozen` track); D41 opens the second phase without altering it |
 | S33 | T3b MIRACL-hi (optional) | B | `src/tasks/miracl.py`, `tests/test_miracl.py` (13 tests), MIRACL download group, T3b runner; pool of 734 relevant + 20,000 sampled passages, MRR@10/Recall@10 for six systems |
 
 ## Statement for the report
