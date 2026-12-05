@@ -221,6 +221,44 @@ def hypotheses_table() -> str | None:
     return "\n".join(lines) + "\n"
 
 
+def taxonomy_table() -> str | None:
+    """Return a LaTeX table of failure-category counts per system and task."""
+    path = ANALYSIS_DIR / "taxonomy_counts.csv"
+    if not path.exists():
+        return None
+    counts = pd.read_csv(path)
+    if counts.empty or "count" not in counts.columns:
+        return None
+    pivot = counts.pivot_table(index="category", columns=["task", "system"], values="count", fill_value=0)
+    pivot = pivot[pivot.sum(axis=1) > 0]
+    if pivot.empty:
+        return None
+    columns = list(pivot.columns)
+    header = "Category & " + " & ".join(f"{task.split('_')[0]} {system}" for task, system in columns) + " \\\\"
+    column_spec = "@{}l" + "r" * len(columns) + "@{}"
+    lines = [
+        "\\begin{table}[t]",
+        "\\centering",
+        "\\small",
+        "\\begin{tabular}{" + column_spec + "}",
+        "\\toprule",
+        header,
+        "\\midrule",
+    ]
+    for category, row in pivot.iterrows():
+        cells = [str(category)] + [str(int(value)) for value in row.to_numpy()]
+        lines.append(" & ".join(cells) + " \\\\")
+    lines += [
+        "\\bottomrule",
+        "\\end{tabular}",
+        "\\caption{Sampled top-1 failures by primary category. Automated labels over the "
+        "fixed codebook; see the text for the reproducibility caveat.}",
+        "\\label{tab:taxonomy}",
+        "\\end{table}",
+    ]
+    return "\n".join(lines) + "\n"
+
+
 def copy_figures(output: Path) -> list[str]:
     """Copy the PDF plots the report includes; return the names copied."""
     copied = []
@@ -267,6 +305,11 @@ def main(argv: list[str] | None = None) -> int:
     if hypotheses:
         (args.output_dir / "hypotheses_table.tex").write_text(hypotheses, encoding="utf-8")
         written.append("hypotheses_table.tex")
+
+    taxonomy = taxonomy_table()
+    if taxonomy:
+        (args.output_dir / "taxonomy_table.tex").write_text(taxonomy, encoding="utf-8")
+        written.append("taxonomy_table.tex")
 
     copied = copy_figures(args.output_dir)
     print(f"wrote {args.output_dir}:")

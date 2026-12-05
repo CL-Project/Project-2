@@ -241,8 +241,20 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 0
 
-    overlap = args.taxonomy_dir / "overlap_for_kappa.csv"
-    kappa = kappa_from_overlap(overlap) if overlap.exists() else {"n_items": 0, "kappa": None, "note": "overlap file absent"}
+    # Prefer the labelled long-format overlap (overlap_labels.csv, two rows per
+    # item keyed by annotator) produced by s44_taxonomy_prep.py; fall back to the
+    # raw overlap_for_kappa.csv if the long file is absent.
+    long_overlap = args.taxonomy_dir / "overlap_labels.csv"
+    raw_overlap = args.taxonomy_dir / "overlap_for_kappa.csv"
+    if long_overlap.exists():
+        overlap_path = long_overlap
+    else:
+        overlap_path = raw_overlap
+    kappa = (
+        kappa_from_overlap(overlap_path)
+        if overlap_path.exists()
+        else {"n_items": 0, "kappa": None, "note": "overlap file absent"}
+    )
     pd.DataFrame([kappa]).to_csv(args.kappa_output, index=False)
     print(f"wrote {args.kappa_output}: {kappa}")
     if kappa.get("kappa") is not None and kappa["kappa"] < 0.4:

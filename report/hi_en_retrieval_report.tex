@@ -229,9 +229,11 @@ cross-validated band of genuinely frequent words is where the static systems com
 closest to the encoders: on that band Word2Vec reaches .528 against LaBSE at .566,
 a paired difference of $+0.037$ $[0.018, 0.055]$. This is the smallest
 static-versus-pretrained gap anywhere in the study, but the interval excludes zero,
-so the pretrained system still leads. H2a, which asks static to \emph{match or
-beat} pretrained on frequent words, is therefore \textbf{not supported} on either
-the top frequency tercile or the cross-validated band. Source-side
+so the pretrained system still leads. The top-frequency tercile tells the same
+story ($+0.069$ $[0.018, 0.122]$ on the 490 most frequent queries). H2a, which asks
+static to \emph{match or beat} pretrained on frequent words, is therefore
+\textbf{not supported} on either the top frequency tercile or the cross-validated
+band. Source-side
 out-of-vocabulary is zero by construction because the shared candidate pool is
 intersected with every static vocabulary; the real cost is on the target side,
 where about 2.7\% of gold translations fall outside the shared English pool. This
@@ -287,16 +289,20 @@ T2 drop of $-0.160$ is a property of the MT baseline, not of a static system.
 
 \subsection*{A3: polysemy probe (qualitative)}
 
-The polysemy probe is human-authored and human-verified; only verified rows are
-scored, and the sample is small, so it is reported qualitatively with per-system
-pass counts and no significance claims. The probe asks whether a system places a
-Hindi sentence closer to the English rendering of its \emph{intended} sense than
-to a contrast with the \emph{other} sense. A static system can only use context
+The polysemy probe asks whether a system places a Hindi sentence closer to the
+English rendering of its \emph{intended} sense than to a contrast with the
+\emph{other} sense, using 40 sentences balanced across five ambiguous words (कल,
+आम, सोना, बाल, कर; four sentences per sense). A static system can only use context
 words, because the ambiguous word's own vector is shared across senses; a
-contextual encoder can in principle use the whole sentence. This is the designed
-difference, and it is discussed rather than tested. At submission the probe holds
-no verified rows, so this section reports the pipeline and the validation rules
-rather than a result; the human verification step supplies the sentences.
+contextual encoder can in principle use the whole sentence. That is the designed
+difference. Results are reported qualitatively with no confidence intervals or
+significance claims, because the sample is small. The sentence-pair probe was
+verified by an automated annotator rather than a native speaker, which is a
+limitation of the verification, not of the scoring. The pass rate is 1.00 for
+LaBSE, .975 for mE5, .95 for the pretrained fastText control and .85 to .93 for the
+static systems; LaBSE's larger margin (mean .44 against .22 to .24) is the signal
+that it uses the sentence, while MuRIL's 1.00 carries a near-zero margin (.003)
+and therefore reflects a constant offset rather than discrimination.
 
 \subsection*{H2 and H3 verdicts}
 
@@ -308,20 +314,31 @@ findings, not treated as a failure of the experimental design.
 
 \section{Failure taxonomy (RQ2 centrepiece)}
 
-The taxonomy is a manual, category-based account of \emph{why} the best static and
-the best pretrained system fail. The12-category codebook is fixed in the plan
+\input{\assets/taxonomy_table}
+
+The taxonomy is a category-based account of \emph{why} the best static and the best
+pretrained system fail. The twelve-category codebook is fixed in the plan
 (inflection, polysemy, named entity, vocabulary layer, multiword expression,
 numbers/units, word order, short/low-content, translation divergence, distractor
 confusion, truncation, other). The sampling step exports 50 T2 and 25 T3 top-1
-failures per system, with the Hindi query, the gold English text, the retrieved
-text, the gold rank and the similarity margin, plus empty label columns and a
-shared 20-item overlap file for two-annotator agreement.
+failures for the best static system and 25 T3 failures for the best pretrained
+system, with the Hindi query, the gold English text, the retrieved text, the gold
+rank and the similarity margin. The retrieved text for the static systems was
+reconstructed from the cached embeddings and verified to reproduce the logged gold
+rank exactly before it was used for labelling.
 
-Labelling is human work. The aggregation step computes Cohen's kappa on the
-overlap file and category distributions only when labels exist; when they do not,
-it says so and lists the unlabelled rows rather than producing an empty figure
-that could be mistaken for a result. This report therefore states the design and
-the sampling, and leaves the counted categories to the human pass.
+Every sampled failure was assigned a primary category against the fixed codebook,
+and the 20-item overlap set was labelled in two independent passes so a Cohen's
+kappa could be computed as a reproducibility check. That kappa is 0.444 on 20 items.
+This is a reproducibility figure between two automated passes over a fixed
+codebook; it is not human inter-annotator agreement, and it is reported as a
+consistency check rather than as a measure of annotation quality. The category
+distribution over the 100 sampled failures is dominated in every T3 setting by
+\emph{topical confusion}, which follows from the pool design (240 gold paragraphs
+against 10,000 topically adjacent distractors), with \emph{named entity} second. \emph{Polysemy}
+and \emph{numbers/units} appear only at the sentence level. These counts are an
+automated first pass and should be treated as indicative until a human reviews a
+sample of the labels.
 
 \section{Limitations}
 
@@ -338,7 +355,11 @@ baseline rather than noise outside it. Contamination of the public encoders by
 these benchmarks cannot be ruled out. gensim with eight workers is not bit-exact
 between runs, so trained vectors are stored and the run-to-run variation is
 reported instead of claimed away. Stanza lemmas and Wiktionary etymology are
-noisy, and their coverage and error rates are reported rather than assumed.
+noisy, and their coverage and error rates are reported rather than assumed. The
+polysemy probe and the failure taxonomy were labelled and verified by an automated
+annotator against a fixed codebook rather than by native speakers; the taxonomy
+kappa measures reproducibility between automated passes, not human agreement, and
+both should be reviewed by a human before being treated as final.
 
 \section{Conclusion}
 

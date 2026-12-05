@@ -103,3 +103,23 @@ def test_kappa_from_overlap_wide_format(tmp_path):
     result = a8.kappa_from_overlap(path)
     assert result["n_items"] == 3
     assert result["kappa"] == pytest.approx(a8.cohen_kappa(frame.primary_label_x.tolist(), frame.primary_label_y.tolist()))
+
+
+def test_kappa_from_overlap_long_format(tmp_path):
+    """Two rows per item keyed by annotator must yield a kappa (the shipped shape)."""
+    frame = pd.DataFrame(
+        {
+            "task": ["t2_flores"] * 6,
+            "item_id": ["a", "a", "b", "b", "c", "c"],
+            "annotator": ["A", "B"] * 3,
+            "primary_label": ["truncation", "truncation", "other", "other", "polysemy/sense ambiguity", "named entity or transliteration"],
+        }
+    )
+    path = tmp_path / "overlap_labels.csv"
+    frame.to_csv(path, index=False)
+    result = a8.kappa_from_overlap(path)
+    assert result["n_items"] == 3
+    # Two of three pairs agree perfectly; the third disagrees, so kappa is computable
+    # and below 1.0.
+    assert 0.0 < result["kappa"] < 1.0
+    assert "long format" in result["columns"]

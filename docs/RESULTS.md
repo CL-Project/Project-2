@@ -580,3 +580,46 @@ which is itself informative. Labels are human work; `a8_taxonomy.py` aggregates
 them and reports unlabelled rows rather than guessing. At submission no row is
 labelled, so it lists the files and stops.
 
+
+### A3 polysemy probe (AI-verified, D61)
+
+The 40 probe rows (कल, आम, सोना, बाल, कर; 4 per sense) were verified by an AI
+annotator at the humans' request, not by a native speaker, so the numbers below are
+an AI verification of the probe, not a human one. Scored qualitatively, no CIs:
+
+| system | n | passed | pass rate | mean margin |
+|---|---:|---:|---:|---:|
+| LaBSE | 40 | 40 | 1.000 | .438 |
+| MuRIL | 40 | 40 | 1.000 | .003 |
+| mE5 | 40 | 39 | .975 | .093 |
+| ft_ref | 40 | 38 | .950 | .230 |
+| ft | 40 | 37 | .925 | .244 |
+| w2v | 40 | 34 | .850 | .220 |
+
+MuRIL's 1.000 is not discrimination: its margins are near-constant (.003), so it
+sits just above the decision boundary for every item. The informative contrast is
+LaBSE (.438) versus the static systems (.22 to .24): the contextual encoder uses
+the sentence, the averaging systems only the context words, which is the designed
+difference. `results/analysis/polysemy.csv`, `polysemy_summary.csv`.
+
+### Failure taxonomy (AI-labelled, D60)
+
+All 219 taxonomy rows are labelled (AI, codebook-checked) and aggregated by
+`analysis/a8_taxonomy.py`. The overlap set has two independent AI passes; Cohen's
+kappa is **0.444** on n=20, which is AI-vs-AI reproducibility, **not** human
+inter-annotator agreement. Category counts over the 100 sampled failures:
+
+| category | T2 w2v | T3 w2v | T3 LaBSE |
+|---|---:|---:|---:|
+| distractor near-duplicate / topical confusion | 25 | 15 | 16 |
+| named entity or transliteration | 16 | 10 | 9 |
+| polysemy / sense ambiguity | 4 | 0 | 0 |
+| numbers, dates or units | 3 | 0 | 0 |
+| short or low-content sentence | 1 | 0 | 0 |
+| translation divergence | 1 | 0 | 0 |
+
+T3 failures are dominated by topical confusion, which follows from the pool design
+(240 gold + 10,000 topically adjacent distractors, D33); named entities are the
+second category in every setting. The polysemy and number categories appear only at
+the sentence level. `results/analysis/taxonomy_counts.csv`,
+`taxonomy_exemplars.csv`, `taxonomy_kappa.csv`, `results/plots/taxonomy_distribution.*`.

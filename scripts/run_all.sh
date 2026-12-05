@@ -59,11 +59,14 @@ uv run python analysis/a4_vocab_layers.py
 uv run python analysis/a5_entity_density.py
 uv run python analysis/a6_shuffling.py --tasks t2_flores t3_xquad
 uv run python analysis/a7_query_type.py
-# S40 probe scoring needs human-verified rows; the script validates and scores them.
+# S40 probe: a3 validates and scores the verified rows (D61).
 uv run python analysis/a3_polysemy.py
 uv run python analysis/s41_hypotheses.py
-# S43 exports the failures for human labelling; S45 aggregates once labels exist.
+# S43 samples failures; S44 prepares and (in this project) applies AI labels; S45 aggregates.
 uv run python analysis/s43_failure_sample.py
+uv run python analysis/s44_taxonomy_prep.py
+uv run python analysis/s44_apply_labels.py
+uv run python analysis/taxonomy/validate_labels.py
 uv run python analysis/a8_taxonomy.py
 
 echo "== 7. tables and report assets (S46) =="

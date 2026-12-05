@@ -1,0 +1,37 @@
+task,system,category,count,n_labelled
+t3_xquad,labse,inflection/morphology,0,25
+t3_xquad,labse,polysemy/sense ambiguity,0,25
+t3_xquad,labse,named entity or transliteration,9,25
+t3_xquad,labse,vocabulary layer mismatch,0,25
+t3_xquad,labse,"multiword expression, light verb or idiom",0,25
+t3_xquad,labse,"numbers, dates or units",0,25
+t3_xquad,labse,word order or syntactic divergence,0,25
+t3_xquad,labse,short or low-content sentence,0,25
+t3_xquad,labse,translation divergence,0,25
+t3_xquad,labse,distractor near-duplicate or topical confusion,16,25
+t3_xquad,labse,truncation,0,25
+t3_xquad,labse,other,0,25
+t2_flores,w2v,inflection/morphology,0,50
+t2_flores,w2v,polysemy/sense ambiguity,4,50
+t2_flores,w2v,named entity or transliteration,16,50
+t2_flores,w2v,vocabulary layer mismatch,0,50
+t2_flores,w2v,"multiword expression, light verb or idiom",0,50
+t2_flores,w2v,"numbers, dates or units",3,50
+t2_flores,w2v,word order or syntactic divergence,0,50
+t2_flores,w2v,short or low-content sentence,1,50
+t2_flores,w2v,translation divergence,1,50
+t2_flores,w2v,distractor near-duplicate or topical confusion,25,50
+t2_flores,w2v,truncation,0,50
+t2_flores,w2v,other,0,50
+t3_xquad,w2v,inflection/morphology,0,25
+t3_xquad,w2v,polysemy/sense ambiguity,0,25
+t3_xquad,w2v,named entity or transliteration,10,25
+t3_xquad,w2v,vocabulary layer mismatch,0,25
+t3_xquad,w2v,"multiword expression, light verb or idiom",0,25
+t3_xquad,w2v,"numbers, dates or units",0,25
+t3_xquad,w2v,word order or syntactic divergence,0,25
+t3_xquad,w2v,short or low-content sentence,0,25
+t3_xquad,w2v,translation divergence,0,25
+t3_xquad,w2v,distractor near-duplicate or topical confusion,15,25
+t3_xquad,w2v,truncation,0,25
+t3_xquad,w2v,other,0,25

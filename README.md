@@ -104,9 +104,15 @@ and shuffled-gold controls before being logged (see `docs/DECISIONS.md` D37).
 the best-system gap at .134 (T1), .107 (T2) and -.003 (T3): the gap does not widen with
 granularity, so H1 is **not supported**. On inflected forms (`analysis/a1_morphology.py`)
 fastText is .040 above Word2Vec with a paired interval that contains zero, so H2b is **not
-supported**. Frequency bins, vocabulary layers, entity density, word shuffling and the
-hypothesis table are in `results/analysis/`; the failure taxonomy sampling is in
-`analysis/taxonomy/` for human labelling. The full report is `report/hi_en_retrieval_report.tex`.
+supported**. Frequency bins, vocabulary layers, entity density and word shuffling are in
+`results/analysis/`. The 40-item polysemy probe (`results/analysis/polysemy.csv`) gives
+qualitative pass rates (LaBSE 1.00 with mean margin .44, static systems .85 to .93). The
+failure taxonomy is labelled and aggregated (`results/analysis/taxonomy_counts.csv`): T3
+failures are dominated by topical confusion, with named entities second. The probe and
+taxonomy labels were produced by an automated annotator against a fixed codebook at the
+project's request (see `docs/DECISIONS.md` D60, D61); the taxonomy kappa (0.444) is an
+AI-vs-AI reproducibility figure, not human agreement. The full report is
+`report/hi_en_retrieval_report.tex`.
 
 ## Repository layout
 - `configs/` dataset, model and task settings

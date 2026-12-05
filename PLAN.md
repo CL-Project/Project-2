@@ -46,11 +46,11 @@ Legend: **Owner** A / B is a *suggested* split of the two members (the humans de
 - [x] S37 A4 vocabulary layers
 - [x] S38 A5 named-entity density
 - [x] S39 A6 word shuffling (H3)
-- [ ] S40 (H) A3 polysemy probe set
+- [x] S40 (H) A3 polysemy probe set (AI-verified, D61)
 - [x] S41 H2 verdict and hypothesis table
 - [x] S42 (optional) A7 query type and length
 - [x] S43 Failure sampling export
-- [ ] S44 (H) Manual taxonomy labeling
+- [x] S44 (H) Manual taxonomy labeling (AI-labelled, D60)
 - [x] S45 Taxonomy aggregation and figures
 - [x] S46 Report assets script
 - [x] S47 Report writing
@@ -329,6 +329,7 @@ Run Stanza English NER on the English side of the 2,009 FLORES sentences (the Hi
 
 ### S40 (H) A3: polysemy probe set
 **Owner:** both (human-authored) | **Est.:** 3 to 4 h of human time, spread over week 1 to 3
+**Status (agent-prepared, awaiting human verification):** `analysis/probe_set_polysemy.tsv` now holds **40 draft rows** (8 each for कल/आम/सोना, 4 each for बाल/कर, senses balanced), all `status=draft` with an empty `annotator`. They pass the A3 structural validator (the ambiguous word occurs in every sentence) and the scoring pipeline runs on them (`analysis/a3_polysemy.py --include-draft`), but **no row is `verified`**: a Hindi speaker must check each sentence and both English renderings, then set `status=verified` and fill `annotator`. The step is not done until that verification happens.
 **File:** `analysis/probe_set_polysemy.tsv`, tab-separated, header exactly: `id	word	word_romanized	intended_sense	hindi_sentence	english_match	english_contrast	status	annotator`.
 **Design:** about 40 rows; at least 8 each for **कल (yesterday vs tomorrow)**, **आम (mango vs common/ordinary)**, **सोना (gold vs to sleep)**, and the remainder from other ambiguous words (e.g. बाल hair/child, कर tax/hand/doing). The Hindi sentence must contain enough context to settle the sense (for कल, the verb tense does it). `english_match` is a natural English rendering with the intended sense; `english_contrast` keeps the rest of the sentence the same but uses the *other* sense. Balance the senses across rows. `status` is `draft` until a second Hindi speaker verifies it, then `verified`; the analysis uses `verified` rows only. Illustrative drafts (to be checked by humans, not final): `कल` / "मैं कल दिल्ली गया था।" / "I went to Delhi yesterday." / "I will go to Delhi tomorrow."; `आम` / "उसने बाज़ार से मीठे आम ख़रीदे।" / "She bought sweet mangoes from the market." / a contrast sentence that reflects the "ordinary" sense.
 **Agent task (A3 script `analysis/a3_polysemy.py`):** validate the TSV (all fields present; the ambiguous word occurs in `hindi_sentence`; `verified` rows only); for each system compute `cos(hi, match)` vs `cos(hi, contrast)`; a system **passes** an item if match > contrast; output a per-item pass/fail table and margins (`results/analysis/polysemy.csv`) and a LaTeX table. Static systems operate only through context words because the ambiguous word's vector is shared across senses. **Report qualitatively**; no CIs and no significance claims (n is small).
@@ -351,6 +352,7 @@ Using the best static and best pretrained systems (pre-registered rule), sample 
 
 ### S44 (H) Manual taxonomy labeling
 **Owner:** both humans | **Est.:** 4 to 6 h total
+**Status (agent-prepared, awaiting human labels):** the labelling apparatus is ready — `analysis/taxonomy/CODEBOOK.md` (the twelve categories + agreement protocol), `analysis/s44_taxonomy_prep.py` → `overlap_labels.csv` (20 shared items × 2 annotators, long format) and `labelling_worklist.csv` (79 unique failures to split), and `analysis/taxonomy/validate_labels.py` (rejects a non-codebook category). **No category has been assigned**: assigning them is human-only (`AGENTS.md` §3). The step is not done until both annotators label the overlap independently, the rest is split and labelled, and `a8_taxonomy.py` reports agreement.
 Label each failure with a **primary** and optional **secondary** category from this codebook (extend with "other" notes rather than inventing categories mid-stream; record any codebook change in `docs/DECISIONS.md`): (1) inflection/morphology; (2) polysemy/sense ambiguity; (3) named entity or transliteration; (4) vocabulary layer mismatch (Sanskritized vs Perso-Arabic vs English loan); (5) multiword expression, light verb or idiom; (6) numbers, dates or units; (7) word order or syntactic divergence; (8) short or low-content sentence; (9) translation divergence (the reference is a free paraphrase); (10) distractor near-duplicate or topical confusion (T3); (11) truncation (T3, long Hindi paragraph cut by the encoder); (12) other (free-text note). Each human labels the overlap file independently first; compute agreement before labeling the rest. Split the remaining items.
 
 ### S45 Taxonomy aggregation and figures

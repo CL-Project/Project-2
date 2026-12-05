@@ -97,19 +97,38 @@ def h1_row(*, n_boot: int, seed: int) -> dict:
 
 
 def h2a_row(*, n_boot: int, seed: int) -> dict:
-    """Return the H2a verdict: static matches/beats pretrained on frequent words."""
+    """Return the H2a verdict: static matches/beats pretrained on frequent words.
+
+    ``top_tercile`` is restricted to the **high** frequency bin (the top tercile of
+    the common-set queries by Hindi corpus count), which is the same 490-word set
+    the bin analysis and the report use, not the full common set.  ``very_frequent``
+    is the S24 cross-validated band.  Both bands use A2's own bin assignment so the
+    two analyses cannot drift apart.
+    """
     path = ANALYSIS_DIR / "a2_frequency_bins.csv"
     if not path.exists():
         raise SystemExit(f"{path} missing; run analysis/a2_frequency.py first")
-    table = pd.read_csv(path)
+    from analysis.a2_frequency import assign_tercile, read_counts, tercile_edges
+
     best_static = _best_by_t2(STATIC_FAMILY)
     best_pretrained = _best_by_t2(PRETRAINED_FAMILY)
 
+    # The high frequency bin: recompute A2's tercile edges over the common query set
+    # and keep only the words in the top tercile.
+    static_full = _top1(best_static, "t1_bli", "hi-en")
+    pretrained_full = _top1(best_pretrained, "t1_bli", "hi-en")
+    common = static_full.index.intersection(pretrained_full.index)
+    counts = read_counts("hi")
+    low_edge, high_edge = tercile_edges(counts, list(common))
+    high_words = [word for word in common if assign_tercile(counts.get(word, 0), low_edge, high_edge) == "high"]
+
     details = {}
     supported_bands = []
-    for band, setting in (("top_tercile", "hi-en"), ("very_frequent", "hi-en_cvfreq")):
-        static = _top1(best_static, "t1_bli", setting)
-        pretrained = _top1(best_pretrained, "t1_bli", setting)
+    bands = (
+        ("top_tercile", static_full.loc[high_words], pretrained_full.loc[high_words]),
+        ("very_frequent", _top1(best_static, "t1_bli", "hi-en_cvfreq"), _top1(best_pretrained, "t1_bli", "hi-en_cvfreq")),
+    )
+    for band, static, pretrained in bands:
         joined = pd.concat([static.rename("s"), pretrained.rename("p")], axis=1, join="inner")
         mean, low, high, _ = paired_bootstrap_diff(
             joined["p"].to_numpy(), joined["s"].to_numpy(), n=n_boot, seed=seed
