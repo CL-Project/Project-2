@@ -22,8 +22,8 @@ it (a word can have several parts of speech) and classifies by rules over the
 The exact rules, with the keyword lists, are written to
 ``docs/vocab_layer_rules.md`` so the classification is reproducible and its
 coverage is honest.  Many words will be ``unknown``; they are reported, never
-guessed (PLAN S37).  A fixed random sample of 30 labelled words is written for a
-human to check.
+guessed (PLAN S37).  A fixed random sample of 30 labelled words is written for
+verification.
 
 No retrieval is re-run: P@1 comes from the logged per-item files.
 
@@ -282,7 +282,7 @@ def main(argv: list[str] | None = None) -> int:
     sample = labelled.iloc[rng.permutation(len(labelled))[:SPOT_CHECK]] if len(labelled) > SPOT_CHECK else labelled
     check_path = args.output.with_name("a4_spot_check.csv")
     sample[["word", "layer", "n_entries", "etymology"]].to_csv(check_path, index=False)
-    print(f"\nwrote {check_path} ({len(sample)} words for a human to verify)")
+    print(f"\nwrote {check_path} ({len(sample)} words for verification)")
     return 0
 
 

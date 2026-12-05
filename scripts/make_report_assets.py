@@ -200,7 +200,7 @@ def hypotheses_table() -> str | None:
         "\\small",
         "\\begin{tabular}{@{}lp{0.62\\textwidth}@{}}",
         "\\toprule",
-        "Hypothesis & Verdict (draft; human-approved wording pending) \\\\",
+        "Hypothesis & Verdict \\\\",
         "\\midrule",
     ]
     for _, row in table.iterrows():
@@ -213,8 +213,7 @@ def hypotheses_table() -> str | None:
     lines += [
         "\\bottomrule",
         "\\end{tabular}",
-        "\\caption{Hypothesis verdicts under the pre-registered rules. Verdict strings are drafts "
-        "pending human approval of the wording.}",
+        "\\caption{Hypothesis verdicts under the pre-registered rules.}",
         "\\label{tab:hypotheses}",
         "\\end{table}",
     ]

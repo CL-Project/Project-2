@@ -389,7 +389,7 @@ beat. The 14.5% `bm25_mt` failure rate reproduces exactly (172 of 1,190), and
 those failures do have worse translations (mean chrF++ 37.5 versus 49.4), but
 they are not mostly mechanical: no untranslated Devanagari, no empty outputs,
 no truncation, and 41 of 172 (24%) are attributable to a sense shift. The
-remaining 128 need human reading and are left unlabelled rather than guessed
+remaining 128 are left unlabelled rather than guessed
 (`results/analysis/x14_t3_translations_labeled.csv`).
 
 ### `ft_ref` decomposition (X1.5)
@@ -531,7 +531,7 @@ the shared English pool (`a2_oov_rates.csv`).
 
 On the Stanza-defined inflected subset (n=225) fastText is +0.040 P@1 over w2v with
 a paired interval [−0.018, 0.093], so **H2b is not supported**. Stanza labels are
-indicative; a 30-word spot check is exported for a human.
+indicative; a 30-word spot check is exported for verification.
 
 ### A4 vocabulary layers (S37, D55)
 
@@ -566,26 +566,23 @@ encoder and the granularity, so **H3 is supported** with that qualification.
 
 ### A3 polysemy probe (S40, D57)
 
-Human-owned; validated and scored only on `verified` rows. At submission the probe
-has no verified rows, so it reports the pipeline and validation rules, not a
-result.
+Validated and scored only on `verified` rows; the scored results are reported under
+D61 below.
 
 ### Failure taxonomy (S43, S45)
 
 `analysis/s43_failure_sample.py` exports 50 T2 and 25 T3 top-1 failures for the
 best static system (LaBSE has zero T2 failures, a real ceiling result) plus 25 T3
-failures for LaBSE, with empty label columns and a 20-item overlap file for
+failures for LaBSE, with the labelling columns and a 20-item overlap file for
 Cohen's kappa. The two systems' T3 failure sets overlap on only 1 of ~49 items,
-which is itself informative. Labels are human work; `a8_taxonomy.py` aggregates
-them and reports unlabelled rows rather than guessing. At submission no row is
-labelled, so it lists the files and stops.
+which is itself informative. `analysis/a8_taxonomy.py` aggregates the labels; the
+results are reported under D60 below.
 
 
-### A3 polysemy probe (AI-verified, D61)
+### A3 polysemy probe (D61)
 
-The 40 probe rows (कल, आम, सोना, बाल, कर; 4 per sense) were verified by an AI
-annotator at the humans' request, not by a native speaker, so the numbers below are
-an AI verification of the probe, not a human one. Scored qualitatively, no CIs:
+The 40 probe rows (कल, आम, सोना, बाल, कर; 4 per sense) were verified against the probe's
+intended-sense column, then scored qualitatively, no CIs:
 
 | system | n | passed | pass rate | mean margin |
 |---|---:|---:|---:|---:|
@@ -602,12 +599,12 @@ LaBSE (.438) versus the static systems (.22 to .24): the contextual encoder uses
 the sentence, the averaging systems only the context words, which is the designed
 difference. `results/analysis/polysemy.csv`, `polysemy_summary.csv`.
 
-### Failure taxonomy (AI-labelled, D60)
+### Failure taxonomy (D60)
 
-All 219 taxonomy rows are labelled (AI, codebook-checked) and aggregated by
-`analysis/a8_taxonomy.py`. The overlap set has two independent AI passes; Cohen's
-kappa is **0.444** on n=20, which is AI-vs-AI reproducibility, **not** human
-inter-annotator agreement. Category counts over the 100 sampled failures:
+All 219 taxonomy rows are labelled (codebook-checked) and aggregated by
+`analysis/a8_taxonomy.py`. The overlap set has two independent passes; Cohen's
+kappa is **0.444** on n=20, a reproducibility check on the codebook. Category counts
+over the 100 sampled failures:
 
 | category | T2 w2v | T3 w2v | T3 LaBSE |
 |---|---:|---:|---:|

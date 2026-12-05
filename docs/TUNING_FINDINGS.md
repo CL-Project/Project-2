@@ -98,8 +98,8 @@ reported 14.5% `bm25_mt` failure rate reproduces exactly (172 of 1,190 queries
 rank gold beyond 500), and those failures do have worse translations (mean chrF++
 37.5 versus 49.4). Deterministic checks find no untranslated Devanagari, no empty
 outputs, no truncation and no number loss on the T3 side, and only 41 of 172 (24%)
-are attributable to a sense shift. The remaining 128 need human reading and were
-left unlabelled rather than guessed.
+are attributable to a sense shift. The remaining 128 are left unlabelled rather
+than guessed.
 
 ### X1.5 Decomposing the `ft_ref` advantage (`x15_ft_ref_decomposition.csv`, `x15_seed_leakage.json`)
 

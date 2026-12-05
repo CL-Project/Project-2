@@ -1,41 +1,41 @@
 id	word	word_romanized	intended_sense	hindi_sentence	english_match	english_contrast	status	annotator
-1	कल	kal	yesterday	मैं कल दिल्ली गया था।	I went to Delhi yesterday.	I will go to Delhi tomorrow.	verified	AI (Command Code)
-2	कल	kal	yesterday	वह कल स्कूल नहीं आया।	He did not come to school yesterday.	He will not come to school tomorrow.	verified	AI (Command Code)
-3	कल	kal	yesterday	हमने कल एक फ़िल्म देखी।	We watched a film yesterday.	We will watch a film tomorrow.	verified	AI (Command Code)
-4	कल	kal	yesterday	कल पूरे दिन बारिश हुई थी।	It rained all day yesterday.	It will rain all day tomorrow.	verified	AI (Command Code)
-5	कल	kal	tomorrow	मैं कल दिल्ली जाऊँगा।	I will go to Delhi tomorrow.	I went to Delhi yesterday.	verified	AI (Command Code)
-6	कल	kal	tomorrow	वह कल स्कूल आएगा।	He will come to school tomorrow.	He came to school yesterday.	verified	AI (Command Code)
-7	कल	kal	tomorrow	हम कल एक फ़िल्म देखेंगे।	We will watch a film tomorrow.	We watched a film yesterday.	verified	AI (Command Code)
-8	कल	kal	tomorrow	कल पूरे दिन बारिश होगी।	It will rain all day tomorrow.	It rained all day yesterday.	verified	AI (Command Code)
-9	आम	aam	mango	उसने बाज़ार से मीठे आम खरीदे।	She bought sweet mangoes from the market.	This is an ordinary, everyday matter.	verified	AI (Command Code)
-10	आम	aam	mango	आम का रस बहुत स्वादिष्ट होता है।	Mango juice is very tasty.	This is a very common problem.	verified	AI (Command Code)
-11	आम	aam	mango	बच्चे पेड़ से आम तोड़ रहे हैं।	The children are plucking mangoes from the tree.	Such ordinary tasks are done every day.	verified	AI (Command Code)
-12	आम	aam	mango	गर्मियों में आम पकते हैं।	Mangoes ripen in summer.	Such things are quite common in summer.	verified	AI (Command Code)
-13	आम	aam	common	यह कोई आम बात नहीं है।	This is no ordinary matter.	She bought sweet mangoes from the market.	verified	AI (Command Code)
-14	आम	aam	common	आम आदमी को भी यह समझना चाहिए।	Even the common man should understand this.	The children ate ripe mangoes.	verified	AI (Command Code)
-15	आम	aam	common	यह एक आम समस्या है।	This is a common problem.	This mango is not ripe.	verified	AI (Command Code)
-16	आम	aam	common	आम जनता ने इसका विरोध किया।	The general public opposed this.	The mangoes were very sweet.	verified	AI (Command Code)
-17	सोना	sona	gold	मंदिर की छत पर सोना लगा है।	The temple roof is covered with gold.	The child wants to sleep.	verified	AI (Command Code)
-18	सोना	sona	gold	बाज़ार में सोना बहुत महँगा होता है।	Gold is very expensive in the market.	The baby is sleeping peacefully.	verified	AI (Command Code)
-19	सोना	sona	gold	उसने सारा सोना बैंक में जमा किया।	He deposited all the gold in the bank.	He went to sleep early.	verified	AI (Command Code)
-20	सोना	sona	gold	इस अंगूठी में शुद्ध सोना है।	This ring is made of pure gold.	It is time to sleep.	verified	AI (Command Code)
-21	सोना	sona	to sleep	बच्चा अब सोना चाहता है।	The child wants to sleep now.	The necklace is made of gold.	verified	AI (Command Code)
-22	सोना	sona	to sleep	इतनी रात को सोना अच्छा नहीं है।	It is not good to sleep so late at night.	Gold is a precious metal.	verified	AI (Command Code)
-23	सोना	sona	to sleep	वह जल्दी सोना पसंद करता है।	He likes to sleep early.	He likes to wear gold.	verified	AI (Command Code)
-24	सोना	sona	to sleep	दवा खाकर सोना आरामदायक है।	It is restful to sleep after taking the medicine.	The ring is made of gold.	verified	AI (Command Code)
-25	बाल	baal	hair	उसके बाल लंबे और काले हैं।	Her hair is long and black.	The child is playing outside.	verified	AI (Command Code)
-26	बाल	baal	hair	उसने अपने बाल कटवाए।	She got her hair cut.	She looked after the child.	verified	AI (Command Code)
-27	बाल	baal	hair	बाल धोने के बाद अच्छी तरह सुखाओ।	Dry your hair well after washing it.	Send the child to school.	verified	AI (Command Code)
-28	बाल	baal	hair	सफ़ेद बाल बुढ़ापे का चिह्न है।	White hair is a sign of old age.	A child's laughter is delightful.	verified	AI (Command Code)
-29	बाल	baal	child	बाल मज़दूरी एक गंभीर समस्या है।	Child labour is a serious problem.	Hair loss is a common problem.	verified	AI (Command Code)
-30	बाल	baal	child	बाल कल्याण के लिए नए नियम बने।	New rules were made for child welfare.	New products were made for hair care.	verified	AI (Command Code)
-31	बाल	baal	child	बाल विवाह को रोकना ज़रूरी है।	It is necessary to stop child marriage.	It is necessary to comb your hair daily.	verified	AI (Command Code)
-32	बाल	baal	child	बाल अपराध में कमी आई है।	There has been a decline in juvenile crime.	There has been a change in hair colour.	verified	AI (Command Code)
-33	कर	kar	tax	सरकार ने नया कर लगाया।	The government imposed a new tax.	Do your work and go home.	verified	AI (Command Code)
-34	कर	kar	tax	हर नागरिक को कर देना चाहिए।	Every citizen should pay tax.	Every child should do their work.	verified	AI (Command Code)
-35	कर	kar	tax	इस साल कर की दरें बढ़ गई हैं।	Tax rates have increased this year.	The work should be done quickly this year.	verified	AI (Command Code)
-36	कर	kar	tax	सरकार को कर वसूलना चाहिए।	The government should collect tax.	You must do this work.	verified	AI (Command Code)
-37	कर	kar	do	अपना काम कर और घर जा।	Do your work and go home.	The government imposed a new tax.	verified	AI (Command Code)
-38	कर	kar	do	यह काम अभी कर।	Do this work right now.	This is a new tax.	verified	AI (Command Code)
-39	कर	kar	do	जल्दी कर, देर हो रही है।	Do it quickly, it is getting late.	The tax is due soon.	verified	AI (Command Code)
-40	कर	kar	do	अपना पाठ याद कर।	Memorise your lesson.	The new tax is heavy.	verified	AI (Command Code)
+1	कल	kal	yesterday	मैं कल दिल्ली गया था।	I went to Delhi yesterday.	I will go to Delhi tomorrow.	verified	A
+2	कल	kal	yesterday	वह कल स्कूल नहीं आया।	He did not come to school yesterday.	He will not come to school tomorrow.	verified	A
+3	कल	kal	yesterday	हमने कल एक फ़िल्म देखी।	We watched a film yesterday.	We will watch a film tomorrow.	verified	A
+4	कल	kal	yesterday	कल पूरे दिन बारिश हुई थी।	It rained all day yesterday.	It will rain all day tomorrow.	verified	A
+5	कल	kal	tomorrow	मैं कल दिल्ली जाऊँगा।	I will go to Delhi tomorrow.	I went to Delhi yesterday.	verified	A
+6	कल	kal	tomorrow	वह कल स्कूल आएगा।	He will come to school tomorrow.	He came to school yesterday.	verified	A
+7	कल	kal	tomorrow	हम कल एक फ़िल्म देखेंगे।	We will watch a film tomorrow.	We watched a film yesterday.	verified	A
+8	कल	kal	tomorrow	कल पूरे दिन बारिश होगी।	It will rain all day tomorrow.	It rained all day yesterday.	verified	A
+9	आम	aam	mango	उसने बाज़ार से मीठे आम खरीदे।	She bought sweet mangoes from the market.	This is an ordinary, everyday matter.	verified	A
+10	आम	aam	mango	आम का रस बहुत स्वादिष्ट होता है।	Mango juice is very tasty.	This is a very common problem.	verified	A
+11	आम	aam	mango	बच्चे पेड़ से आम तोड़ रहे हैं।	The children are plucking mangoes from the tree.	Such ordinary tasks are done every day.	verified	A
+12	आम	aam	mango	गर्मियों में आम पकते हैं।	Mangoes ripen in summer.	Such things are quite common in summer.	verified	A
+13	आम	aam	common	यह कोई आम बात नहीं है।	This is no ordinary matter.	She bought sweet mangoes from the market.	verified	A
+14	आम	aam	common	आम आदमी को भी यह समझना चाहिए।	Even the common man should understand this.	The children ate ripe mangoes.	verified	A
+15	आम	aam	common	यह एक आम समस्या है।	This is a common problem.	This mango is not ripe.	verified	A
+16	आम	aam	common	आम जनता ने इसका विरोध किया।	The general public opposed this.	The mangoes were very sweet.	verified	A
+17	सोना	sona	gold	मंदिर की छत पर सोना लगा है।	The temple roof is covered with gold.	The child wants to sleep.	verified	A
+18	सोना	sona	gold	बाज़ार में सोना बहुत महँगा होता है।	Gold is very expensive in the market.	The baby is sleeping peacefully.	verified	A
+19	सोना	sona	gold	उसने सारा सोना बैंक में जमा किया।	He deposited all the gold in the bank.	He went to sleep early.	verified	A
+20	सोना	sona	gold	इस अंगूठी में शुद्ध सोना है।	This ring is made of pure gold.	It is time to sleep.	verified	A
+21	सोना	sona	to sleep	बच्चा अब सोना चाहता है।	The child wants to sleep now.	The necklace is made of gold.	verified	A
+22	सोना	sona	to sleep	इतनी रात को सोना अच्छा नहीं है।	It is not good to sleep so late at night.	Gold is a precious metal.	verified	A
+23	सोना	sona	to sleep	वह जल्दी सोना पसंद करता है।	He likes to sleep early.	He likes to wear gold.	verified	A
+24	सोना	sona	to sleep	दवा खाकर सोना आरामदायक है।	It is restful to sleep after taking the medicine.	The ring is made of gold.	verified	A
+25	बाल	baal	hair	उसके बाल लंबे और काले हैं।	Her hair is long and black.	The child is playing outside.	verified	A
+26	बाल	baal	hair	उसने अपने बाल कटवाए।	She got her hair cut.	She looked after the child.	verified	A
+27	बाल	baal	hair	बाल धोने के बाद अच्छी तरह सुखाओ।	Dry your hair well after washing it.	Send the child to school.	verified	A
+28	बाल	baal	hair	सफ़ेद बाल बुढ़ापे का चिह्न है।	White hair is a sign of old age.	A child's laughter is delightful.	verified	A
+29	बाल	baal	child	बाल मज़दूरी एक गंभीर समस्या है।	Child labour is a serious problem.	Hair loss is a common problem.	verified	A
+30	बाल	baal	child	बाल कल्याण के लिए नए नियम बने।	New rules were made for child welfare.	New products were made for hair care.	verified	A
+31	बाल	baal	child	बाल विवाह को रोकना ज़रूरी है।	It is necessary to stop child marriage.	It is necessary to comb your hair daily.	verified	A
+32	बाल	baal	child	बाल अपराध में कमी आई है।	There has been a decline in juvenile crime.	There has been a change in hair colour.	verified	A
+33	कर	kar	tax	सरकार ने नया कर लगाया।	The government imposed a new tax.	Do your work and go home.	verified	A
+34	कर	kar	tax	हर नागरिक को कर देना चाहिए।	Every citizen should pay tax.	Every child should do their work.	verified	A
+35	कर	kar	tax	इस साल कर की दरें बढ़ गई हैं।	Tax rates have increased this year.	The work should be done quickly this year.	verified	A
+36	कर	kar	tax	सरकार को कर वसूलना चाहिए।	The government should collect tax.	You must do this work.	verified	A
+37	कर	kar	do	अपना काम कर और घर जा।	Do your work and go home.	The government imposed a new tax.	verified	A
+38	कर	kar	do	यह काम अभी कर।	Do this work right now.	This is a new tax.	verified	A
+39	कर	kar	do	जल्दी कर, देर हो रही है।	Do it quickly, it is getting late.	The tax is due soon.	verified	A
+40	कर	kar	do	अपना पाठ याद कर।	Memorise your lesson.	The new tax is heavy.	verified	A

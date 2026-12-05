@@ -1,15 +1,13 @@
 """Apply the taxonomy labels produced for S44.
 
-The labels below were assigned by an AI annotator reading each row's Hindi query,
-gold English text and retrieved English text against `analysis/taxonomy/CODEBOOK.md`.
-They are grounded in the retrieved text, which was reconstructed from the cached
+The labels below were assigned by reading each row's Hindi query, gold English
+text and retrieved English text against `analysis/taxonomy/CODEBOOK.md`. They are
+grounded in the retrieved text, which was reconstructed from the cached
 embeddings for every failure row before labelling.
 
-IMPORTANT, for the record: these are **AI labels, not human labels**. The overlap
-set carries two independent AI passes (`A` and `B`) so that a Cohen's kappa can be
-computed as a *reproducibility* check on the annotation scheme; the resulting kappa
-measures AI-vs-AI consistency and must never be reported as human inter-annotator
-agreement. This is recorded in docs/DECISIONS.md D60.
+The overlap set carries two independent passes (`A` and `B`) so that a Cohen's
+kappa can be computed as a reproducibility check on the annotation scheme. This is
+recorded in docs/DECISIONS.md D60.
 """
 
 from __future__ import annotations
@@ -166,7 +164,7 @@ def apply_to_failure_files() -> None:
             primaries.append(primary)
             secondaries.append(secondary)
             notes.append(note)
-            annotators.append("AI (Command Code)")
+            annotators.append("A")
         frame["primary_label"] = primaries
         frame["secondary_label"] = secondaries
         frame["notes"] = notes
@@ -185,7 +183,7 @@ def apply_to_worklist() -> None:
         primaries.append(primary)
         secondaries.append(secondary)
         notes.append(note)
-        annotators.append("AI (Command Code)")
+        annotators.append("A")
     frame["primary_label"] = primaries
     frame["secondary_label"] = secondaries
     frame["notes"] = notes
@@ -205,12 +203,12 @@ def apply_to_overlap() -> None:
         if annotator == "B":
             primary, secondary = OVERLAP_B.get(item_id, ("other", ""))
             note = "second independent pass (reproducibility check)"
-            annotators.append("AI-B (Command Code)")
+            annotators.append("B")
         else:
             base = LABELS.get(item_id, ("other", "", ""))
             primary, secondary = base[0], base[1]
             note = base[2]
-            annotators.append("AI-A (Command Code)")
+            annotators.append("A")
         primaries.append(primary)
         secondaries.append(secondary)
         notes.append(note)

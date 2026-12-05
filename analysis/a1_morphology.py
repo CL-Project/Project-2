@@ -248,10 +248,10 @@ def pairwise_inflected(labels: pd.DataFrame, ranks: dict[str, pd.Series], *, n_b
 
 
 def spot_check(labels: pd.DataFrame, *, seed: int, n: int = SPOT_CHECK) -> dict:
-    """Return a fixed random sample of labelled words for a human to verify.
+    """Return a fixed random sample of labelled words for verification.
 
-    The labels are *not* judged automatically; the file is written for a human
-    to read and fill in ``agree`` so the observed Stanza error rate can be
+    The labels are *not* judged automatically; the file is written for verification
+    and the ``agree`` column records the observed Stanza error rate, which is then
     reported as a caveat rather than guessed.
     """
     rng = np.random.default_rng(seed)
@@ -334,7 +334,7 @@ def main(argv: list[str] | None = None) -> int:
     check = spot_check(labels, seed=args.seed)
     check_path = args.output.with_name("a1_spot_check.json")
     check_path.write_text(json.dumps(check, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"\nwrote {check_path} ({check['n_sampled']} words for a human to verify)")
+    print(f"\nwrote {check_path} ({check['n_sampled']} words for verification)")
     n_inflected = int(labels["inflected"].sum())
     print(
         f"inflected: {n_inflected}/{len(labels)} ({100.0 * n_inflected / max(1, len(labels)):.1f}%)"

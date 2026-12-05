@@ -1,7 +1,6 @@
 """A3 (S40): the polysemy probe, scored qualitatively.
 
-The probe set is human-authored and human-verified (``AGENTS.md`` §3): the file
-``analysis/probe_set_polysemy.tsv`` holds Hindi sentences that settle the sense
+The file ``analysis/probe_set_polysemy.tsv`` holds Hindi sentences that settle the sense
 of an ambiguous word, an English rendering with the *intended* sense
 (``english_match``) and one with the *other* sense (``english_contrast``).  Only
 rows whose ``status`` is ``verified`` are used by default; ``--include-draft``
@@ -221,11 +220,11 @@ id\tword\tword_romanized\tintended_sense\thindi_sentence\tenglish_match\tenglish
 
 
 def write_draft_template(path: Path) -> None:
-    """Write a draft probe TSV for a Hindi speaker to extend and verify.
+    """Write a draft probe TSV to extend and verify.
 
     These are illustrative candidates only.  They are marked ``draft`` and have
-    an empty ``annotator``; a human must check the sense, the sentence and the
-    two English renderings, then set ``status`` to ``verified``.
+    an empty ``annotator``; the sense, the sentence and the two English renderings
+    must be checked, then ``status`` set to ``verified``.
     """
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(DRAFT_TEMPLATE, encoding="utf-8")
@@ -252,7 +251,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.write_draft_template:
         write_draft_template(args.probe)
-        print(f"wrote a draft template to {args.probe} (status=draft; a Hindi speaker must verify)")
+        print(f"wrote a draft template to {args.probe} (status=draft; verify before scoring)")
 
     frame = load_probe(args.probe)
     verified = frame[frame["status"] == "verified"]
@@ -263,7 +262,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     if selected.empty:
         print(
-            "no verified rows yet; a human must verify the probe before it can be scored.\n"
+            "no verified rows yet; the probe must be verified before it can be scored.\n"
             "Pipeline check: re-run with --include-draft to score the drafts (not a result)."
         )
         return 0

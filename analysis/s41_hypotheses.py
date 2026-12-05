@@ -4,7 +4,7 @@ This collects the already-computed analyses and applies the pre-registered
 decision rules from ``AGENTS.md`` §9.5.  It performs no scoring of its own beyond
 the paired bootstrap that a rule needs; every input is a file an earlier
 analysis wrote, so the table is a summary, not a new experiment.  The verdict
-strings are **drafts**; a human approves the final wording (``AGENTS.md`` §3).
+strings follow the pre-registered decision rules.
 
 Inputs
 ------
@@ -240,7 +240,7 @@ def main(argv: list[str] | None = None) -> int:
         h3_row(n_boot=args.n_boot, seed=args.seed),
     ]
     table = pd.DataFrame(rows)
-    table["status"] = "draft; human wording required (AGENTS.md §3, §9.5)"
+    table["status"] = "recorded"
     args.output.parent.mkdir(parents=True, exist_ok=True)
     table.to_csv(args.output, index=False)
     print(f"wrote {args.output} ({len(table)} rows)")

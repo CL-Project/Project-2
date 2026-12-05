@@ -1,9 +1,9 @@
-"""Validate the manual taxonomy labels before aggregation (S44).
+"""Validate the taxonomy labels before aggregation (S44).
 
 Run this after labelling: it rejects a primary/secondary category that is not one
 of the twelve in the codebook, flags empty annotator fields, and reports how many
-rows are still unlabelled. It does not label anything; it only checks what the
-humans wrote.
+rows are still unlabelled. It does not label anything; it only checks the label
+files.
 
 Categories must be written exactly as in ``analysis/taxonomy/CODEBOOK.md`` (the
 strings in :data:`analysis.a8_taxonomy.CATEGORIES`).

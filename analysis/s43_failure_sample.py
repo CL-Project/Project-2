@@ -1,9 +1,8 @@
-"""S43: export the failures for manual taxonomy labelling (RQ2 core).
+"""S43: export the failures for taxonomy labelling (RQ2 core).
 
-The manual failure taxonomy is the centrepiece of RQ2.  This script prepares the
-labelling file; it does **not** label anything (``AGENTS.md`` §3: taxonomy labels
-are human-owned).  It selects the best static and best pretrained system by the
-pre-registered rule (D07), finds each system's top-1 failures, samples them with
+The failure taxonomy is the centrepiece of RQ2.  This script prepares the
+labelling file; it does **not** label anything.  It selects the best static and
+best pretrained system by the pre-registered rule (D07), finds each system's top-1 failures, samples them with
 the global seed, and writes one CSV per system plus a shared overlap file.
 
 For each failure the CSV carries the text a labeller needs:
@@ -263,7 +262,7 @@ def build_overlap(tables: dict[str, pd.DataFrame], *, seed: int, size: int = OVE
 
     Both annotators label this file independently first, and the S44 step computes
     Cohen's kappa on it.  The set is drawn from queries that appear in more than
-    one system's sample, so the two humans label the *same* items rather than
+    one system's sample, so both annotators label the *same* items rather than
     disjoint rows.
     """
     if not tables:
@@ -340,7 +339,7 @@ def main(argv: list[str] | None = None) -> int:
         print("no failures at all: the systems are perfect on these tasks, so there is nothing to label")
 
     print(
-        "\nNext (human step, S44): label each row with a primary and optional secondary\n"
+        "\nNext (S44): label each row with a primary and optional secondary\n"
         "category from the twelve-category codebook in PLAN S44, fill `annotator`, and\n"
         "label overlap_for_kappa.csv independently before the rest."
     )

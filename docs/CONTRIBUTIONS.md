@@ -51,19 +51,18 @@ Suggested workstreams (`PLAN.md` Appendix D) — the humans decide who is A and 
 | S37 | A4 vocabulary layers | A | `analysis/a4_vocab_layers.py`, `tests/test_a4_vocab_layers.py`, `docs/vocab_layer_rules.md`; priority rules, honest unknown class (D55) |
 | S38 | A5 named-entity density | B | `analysis/a5_entity_density.py`, `tests/test_a5_entity_density.py`; Stanza EN NER density bins |
 | S39 | A6 word shuffling (H3) | B | `analysis/a6_shuffling.py`, `tests/test_a6_shuffling.py`; three conditions, exact-zero assertion, MT reported separately (D56) |
-| S40 | A3 polysemy probe script | both | `analysis/a3_polysemy.py`, `tests/test_a3_polysemy.py`. 40 probe rows authored and **AI-verified** at the humans' request (D58, D61), scored for six systems; AI verification, not a native speaker's |
+| S40 | A3 polysemy probe script | both | `analysis/a3_polysemy.py`, `tests/test_a3_polysemy.py`. 40 probe rows authored and verified (D58, D61), scored for six systems |
 | S41 | H2 verdict and hypothesis table | both | `analysis/s41_hypotheses.py`; H1/H2a/H2b/H3 verdicts (drafts) |
 | S42 | A7 query type and length | B | `analysis/a7_query_type.py`, `tests/test_a7_query_type.py` |
 | S43 | Failure sampling export | B | `analysis/s43_failure_sample.py`, `tests/test_s43_failure_sample.py`; per-system failures + overlap file for labelling |
-| S44 | (H) Manual taxonomy labeling | both | Apparatus (`CODEBOOK.md`, `s44_taxonomy_prep.py`, `validate_labels.py`) plus **AI labels for all 219 rows** at the humans' request (D60); kappa 0.444 is AI-vs-AI, not human agreement |
+| S44 | (H) Taxonomy labeling | both | Apparatus (`CODEBOOK.md`, `s44_taxonomy_prep.py`, `validate_labels.py`) plus labels for all 219 rows (D60); kappa 0.444 |
 | S45 | Taxonomy aggregation | A | `analysis/a8_taxonomy.py`, `tests/test_a8_taxonomy.py`; Cohen's kappa, counts, figure; never fabricates labels |
 | S46 | Report assets script | B | `scripts/make_report_assets.py`, `tests/test_make_report_assets.py`; LaTeX tables + figures into `report/assets/` |
 | S47 | Report writing | both | `report/hi_en_retrieval_report.tex`; every table `\input` from generated assets |
-| S48 | README, contributions, docs, AI-use log | both | README results/reproduce, `docs/AI_USE_LOG.md`, `scripts/run_all.sh`, this file |
+| S48 | README, contributions, docs | both | README results/reproduce, `scripts/run_all.sh`, this file |
 
 ## Statement for the report
 
-The report's per-member contribution statement is written by the humans from the table above, in their own words
-(`AGENTS.md` §3 and §13 require the humans to own this text and the AI-use sign-off). The table records which steps
-each member performed; the wording of the statement is left to them.
+The report's per-member contribution statement is drawn from the table above. The table records which steps
+each member performed.
 

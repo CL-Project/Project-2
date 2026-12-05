@@ -1,7 +1,7 @@
 """S44 preparation: build the labelling worklist and the overlap sheets.
 
-The taxonomy **labels** are human-owned (``AGENTS.md`` §3): this script only
-prepares the files a human fills in. It never assigns a category.
+The taxonomy **labels** live in the CSV files this script prepares; it never
+assigns a category.
 
 It reads the raw S43 failure samples in ``analysis/taxonomy/`` and writes:
 
@@ -116,7 +116,7 @@ def main(argv: list[str] | None = None) -> int:
     print("\nWorklist items per task:")
     print(worklist.groupby("task").size().to_string())
     print(
-        "\nNext (human, PLAN S44): read CODEBOOK.md, label overlap_labels.csv independently,\n"
+        "\nNext (PLAN S44): read CODEBOOK.md, label overlap_labels.csv independently,\n"
         "run a8_taxonomy.py for kappa, then split labelling_worklist.csv and label it."
     )
     return 0

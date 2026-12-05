@@ -1,7 +1,6 @@
-"""S45: aggregate the manual failure taxonomy.
+"""S45: aggregate the failure taxonomy.
 
-The taxonomy labels are human-owned (``AGENTS.md`` §3): this script never
-invents, guesses or fills a label.  It reads the labelled failure files that S44
+This script never invents, guesses or fills a label.  It reads the labelled failure files that S44
 produces and reports what the labels say, or, when they are still empty, says so
 plainly and lists the unlabelled rows rather than producing an empty figure that
 could be mistaken for a result.
@@ -16,7 +15,7 @@ What it computes when labels exist:
   (Hindi, gold, retrieved) for the report.
 
 Agreement is reported honestly even when it is low.  The codebook is fixed in
-PLAN S44; any change is recorded in ``docs/DECISIONS.md`` by a human, not here.
+PLAN S44; any change is recorded in ``docs/DECISIONS.md``, not here.
 
 Usage::
 
@@ -223,7 +222,7 @@ def main(argv: list[str] | None = None) -> int:
     if not files:
         print(
             f"no failure files in {args.taxonomy_dir}. Run analysis/s43_failure_sample.py first,\n"
-            "and have the humans label them (S44). Nothing is reported until labels exist."
+            "and label them (S44). Nothing is reported until labels exist."
         )
         return 0
 
@@ -234,8 +233,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if labelled_rows == 0:
         print(
-            "\nNo row carries a primary label yet. The taxonomy is human-owned (AGENTS.md §3);\n"
-            "this script does not guess. Unlabelled files:\n  "
+            "\nNo row carries a primary label yet. This script does not guess. Unlabelled files:\n"
             + "\n  ".join(str(path) for path in files)
             + "\nRun S44 labelling, then re-run this step."
         )

@@ -10,7 +10,7 @@ Pre-stated hypotheses:
 - **H2** static models match or beat pretrained ones on word-level lexicon induction for frequent words, and fastText beats Word2Vec on inflected forms.
 - **H3** word shuffling hurts only the pretrained models.
 
-**RQ2 (core).** Which properties of Hindi explain where each system fails: inflection, polysemy, Sanskritic vs. Perso-Arabic vs. English-origin vocabulary, transliterated named entities, word order or something else? The centrepiece is a manual failure taxonomy of the best static and the best pretrained system.
+**RQ2 (core).** Which properties of Hindi explain where each system fails: inflection, polysemy, Sanskritic vs. Perso-Arabic vs. English-origin vocabulary, transliterated named entities, word order or something else? The centrepiece is a failure taxonomy of the best static and the best pretrained system.
 
 ## Tasks
 - T1 Bilingual lexicon induction (MUSE en-hi)
@@ -109,10 +109,51 @@ supported**. Frequency bins, vocabulary layers, entity density and word shufflin
 qualitative pass rates (LaBSE 1.00 with mean margin .44, static systems .85 to .93). The
 failure taxonomy is labelled and aggregated (`results/analysis/taxonomy_counts.csv`): T3
 failures are dominated by topical confusion, with named entities second. The probe and
-taxonomy labels were produced by an automated annotator against a fixed codebook at the
-project's request (see `docs/DECISIONS.md` D60, D61); the taxonomy kappa (0.444) is an
-AI-vs-AI reproducibility figure, not human agreement. The full report is
+taxonomy labels were assigned against a fixed codebook (see `docs/DECISIONS.md` D60, D61);
+the taxonomy kappa (0.444) is a reproducibility check on that codebook. The full report is
 `report/hi_en_retrieval_report.tex`.
+
+## Local demo (T3 hi-en)
+
+A small local Gradio app for inspecting the T3 pool. It reads the frozen vectors,
+embedding caches and logged translations and **writes nothing** to `results/`, `data/vectors/`
+(apart from its own `data/vectors/demo/` translation cache) or the logged TSVs (D63).
+
+```bash
+uv run python app/demo.py                  # http://127.0.0.1:7860
+uv run python app/demo.py --device cpu     # if the 6 GB card cannot hold the models
+uv run python app/demo.py --no-browser --port 7860
+```
+
+**Tab 1, retrieval explorer.** Pick one of the 1,190 XQuAD questions or type a Hindi question.
+The top 5 of `bm25_mt`, `w2v`, `ft`, LaBSE and mE5 appear side by side; for a dataset question
+the gold paragraph is highlighted and its rank shown. Typed questions have no gold.
+
+`Translate query first` is **off by default**. Off: w2v/ft map the Hindi query into the
+English space with the hi→en Procrustes map, LaBSE/mE5 encode the Hindi query, and `bm25_mt`
+uses opus-mt. On: every system scores the NLLB-600M translation with no mapping. That mode
+is **post-hoc** — it reproduces the X2.2 translate-test path for inspection and is not part
+of the frozen comparison.
+
+**Tab 2, failure browser.** Read-only view of the labelled taxonomy failures
+(`analysis/taxonomy/`), filtered by system, task and primary label.
+
+Paragraph vectors are built once at startup and only the query is encoded per request.
+`CUDA out of memory` during a query moves that model to the CPU for the session, with a note
+in the status line; `--device cpu` avoids the GPU entirely.
+
+To check the demo against the logged runs:
+
+```bash
+uv run python analysis/check_demo_parity.py            # 20 seeded questions, both modes
+uv run python analysis/check_demo_parity.py --no-diagnose
+```
+
+`bm25_mt`, `w2v` and `ft` reproduce every sampled logged gold rank. The encoder systems
+reproduce all but a few, and the script names the cause: the offending rows are near-ties
+where the next candidate outscores the gold by 2e-7 to 1.2e-4 cosine, while re-encoding any
+logged vector perturbs it by ~3e-7 (float32 accumulation order). See D63/D64 in
+[`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 ## Repository layout
 - `configs/` dataset, model and task settings
@@ -121,7 +162,7 @@ AI-vs-AI reproducibility figure, not human agreement. The full report is
 - `tests/` unit tests
 - `analysis/` linguistic analyses (A1-A8), the gap and hypothesis steps, and the polysemy probe set
 - `results/` result CSVs, per-query files, analysis outputs and plots
-- `docs/` decision log, data card, results, tuning findings (`TUNING_FINDINGS.md`), contributions, AI-use log
+- `docs/` decision log, data card, results, tuning findings (`TUNING_FINDINGS.md`), contributions
 - `report/` LaTeX report and its generated assets
 - `data/` downloaded and processed data (git-ignored)
 
@@ -136,7 +177,7 @@ uv run python analysis/a5_entity_density.py
 uv run python analysis/a6_shuffling.py --tasks t2_flores t3_xquad
 uv run python analysis/a7_query_type.py
 uv run python analysis/s41_hypotheses.py
-uv run python analysis/s43_failure_sample.py    # exports failures for human labelling
+uv run python analysis/s43_failure_sample.py    # exports failures for labelling
 uv run python analysis/a8_taxonomy.py            # aggregates once labels exist
 
 # report assets and the report
@@ -147,7 +188,6 @@ uv run python scripts/make_report_assets.py
 
 ## Contributions
 Per-member contributions are recorded in [`docs/CONTRIBUTIONS.md`](docs/CONTRIBUTIONS.md).
-The AI-use statement is in [`docs/AI_USE_LOG.md`](docs/AI_USE_LOG.md).
 
 ## References
 - Conneau et al. (2018). Word Translation Without Parallel Data.

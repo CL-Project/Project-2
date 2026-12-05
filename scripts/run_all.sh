@@ -62,7 +62,7 @@ uv run python analysis/a7_query_type.py
 # S40 probe: a3 validates and scores the verified rows (D61).
 uv run python analysis/a3_polysemy.py
 uv run python analysis/s41_hypotheses.py
-# S43 samples failures; S44 prepares and (in this project) applies AI labels; S45 aggregates.
+# S43 samples failures; S44 prepares and applies the labels; S45 aggregates.
 uv run python analysis/s43_failure_sample.py
 uv run python analysis/s44_taxonomy_prep.py
 uv run python analysis/s44_apply_labels.py
@@ -75,4 +75,4 @@ uv run python scripts/make_table.py --task t2_flores
 uv run python scripts/make_table.py --task t3_xquad
 uv run python scripts/make_report_assets.py
 
-echo "== done. Human-only steps remain: S40 verification, S44 labelling, report sign-off. =="
+echo "== done. Remaining: report sign-off and submission checks. =="

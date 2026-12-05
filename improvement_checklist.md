@@ -171,4 +171,4 @@ Cross-lingual penalty on T3 (Recall@1, en–en minus hi–en; current values fro
 - Model ids, licences and loading details for NLLB, IndicTrans2 and any reranker come from my memory of their cards. Verify them before relying on them.
 - I ran no experiments, so none of these items has a measured gain yet. The reference points quoted are existing rows only.
 
-**Considered and left out:** pseudo-relevance feedback (another tuned parameter, uncertain gain), LLM-based query translation (hard to reproduce, different system class), CBOW and embedding-dimension sweeps (little value for the cost), fine-tuning mE5 (same system-class issue as X4.2 with more compute).
+**Considered and left out:** pseudo-relevance feedback (another tuned parameter, uncertain gain), neural query translation (hard to reproduce, different system class), CBOW and embedding-dimension sweeps (little value for the cost), fine-tuning mE5 (same system-class issue as X4.2 with more compute).

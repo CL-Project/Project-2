@@ -33,8 +33,7 @@ English text and the retrieved English text in the row.
 2. Compute Cohen's kappa on the overlap primary labels with
    `uv run python analysis/a8_taxonomy.py`. Report the value honestly, even if
    low; if it is below about 0.4, revise the codebook wording before continuing.
-3. Split the remaining worklist rows between the two annotators (the split is a
-   human decision), fill `annotator` on every row, then re-run the aggregation.
+3. Split the remaining worklist rows between the two annotators, fill `annotator` on every row, then re-run the aggregation.
 
 ## File layout
 

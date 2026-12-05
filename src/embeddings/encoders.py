@@ -126,8 +126,38 @@ def encoder_settings(system: str, config: dict[str, Any] | None = None) -> Encod
     )
 
 
+_DEVICE_OVERRIDE: str | None = None
+
+
+def set_device_override(device: str | None) -> None:
+    """Pin encoder device placement, or restore the automatic choice with ``None``.
+
+    The interactive demo uses this to fall back to CPU after a GPU
+    out-of-memory error (``AGENTS.md`` §4, 6 GB card).  The default is ``None``,
+    which leaves every evaluation path exactly as before: encoders then pick
+    CUDA when it is available.  The override applies to encoders constructed
+    afterwards; release an existing encoder with :func:`release` so the next
+    call rebuilds it on the requested device.
+    """
+    global _DEVICE_OVERRIDE
+    if device not in (None, "cpu", "cuda"):
+        raise ValueError(f"device override must be None, 'cpu' or 'cuda', got {device!r}")
+    _DEVICE_OVERRIDE = device
+
+
+def device_override() -> str | None:
+    """Return the current device override (``None`` means automatic)."""
+    return _DEVICE_OVERRIDE
+
+
 def _device() -> str:
-    """Return ``"cuda"`` when a GPU is available, else ``"cpu"``."""
+    """Return ``"cuda"`` when a GPU is available, else ``"cpu"``.
+
+    A device override set by :func:`set_device_override` wins over the
+    availability check.
+    """
+    if _DEVICE_OVERRIDE is not None:
+        return _DEVICE_OVERRIDE
     try:
         import torch
     except ImportError:  # pragma: no cover - torch is a hard dependency

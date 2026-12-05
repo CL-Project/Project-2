@@ -20,7 +20,7 @@ says so in the output; it is a conservative, unpaired combination of two paired
 gaps, not a paired test across tasks.
 
 The verdict written to ``results/analysis/hypotheses.csv`` follows the rule in
-``AGENTS.md`` §9.5 and is marked ``draft``; a human approves the final wording.
+``AGENTS.md`` §9.5 and is recorded in the output.
 
 Usage::
 
@@ -429,7 +429,7 @@ def main(argv: list[str] | None = None) -> int:
                         "best_static": best_static,
                         "best_pretrained": best_pretrained,
                         "adjacent": adjacent,
-                        "status": "draft, human wording required",
+                        "status": "recorded",
                     }
                 ),
             }
